@@ -1,22 +1,21 @@
 # Mavi Kalkan Simülatörü
 
-Mavi Kalkan projesinin ("Müsilaj yüzeye çıkmadan önce") tarayıcıda çalışan simülasyonu. Wokwi devresinde potansiyometreyle elle verilen su değerlerinin yerine canlı bir deniz modeli kullanır.
+Mavi Kalkan, yapay zekâ destekli bir müsilaj erken uyarı ve takip sistemidir. Bu depo, sistemin nasıl çalışacağını tarayıcıda gösteren simülasyonu içerir.
 
 `index.html` dosyasını tarayıcıda açmanız yeterli. Kurulum gerekmez.
 
 ## Ne gösterir
 
-- **Dört deniz, gerçek değerler:** Marmara (İzmit Körfezi), Karadeniz (Trabzon, Ganita sahili), Ege (İzmir Körfezi) ve Akdeniz (Mersin Körfezi). Her denizin tuzluluğu, aylık yüzey suyu sıcaklığı ve azot düzeyi bilimsel yayınlardan ve ÇŞB izleme raporlarından alındı. Kaynaklar sayfadaki "Denizlerin gerçek değerleri" tablosunda.
-- **Canlı devre şeması:** Wokwi devresi (Raspberry Pi Pico, 3 potansiyometre, HC-SR04, röle, servo) simülasyonla birlikte çalışır. Düğmeler sensör değerine göre döner, acil durumda röle ışığı yanar ve servo 90°'ye döner.
+- **Uzman şamandıralar:** Her şamandıra tek bir değişkeni ölçer: sıcaklık (SIC-01), pH (PH-02), azot (AZT-03), fosfat (FOS-04) ve çözünmüş oksijen (ÇO-05). Aynı bölgedeki beş şamandıra 12 saatte bir aynı anda ölçer; her ölçüm konum ve zamanla kaydedilir.
+- **Karar sistemi:** Ölçümler önce kural kontrollerinden geçer (fiziksel aralık, 3 gün değişmeyen değer, oksijenin doygunluğa göre tutarlılığı). Sonra her değişkeni ayrı bir analiz modülü değerlendirir ve merkezi karar bunları, sıcaklık × azot etkileşimiyle birlikte birleştirir.
+- **24 · 48 · 72 saatlik tahmin:** Son 3 günün eğilimi ileriye taşınır. Zamanı gelen her tahmin gerçekleşen riskle karşılaştırılır ve tahmin hatası gösterilir.
+- **Erken uyarı:** Şimdiki risk ya da bir tahmin iki ölçüm üst üste %60'ı aşarsa ekiplere haber verilir. Denize otomatik olarak hiçbir madde bırakılmaz.
+- **Bölgesel risk haritası:** Dört şamandıra grubu (istasyon, dere ağzı, kıyıdan 2 km, açık deniz 5 km). Ölçülen bölgeler düz, aralarında enterpolasyonla tahmin edilen alanlar taralı gösterilir.
+- **Karşılaştırmalı deney:** Aynı suda üç durum yan yana çalışır: Mavi Kalkan yok, çalışıyor ve arızalı. Arıza olarak iletişim kesintisi, takılı kalan ÇO şamandırası (kural kontrolü yakalar) ya da düşük okuyan azot şamandırası (kural kontrolü yakalayamaz) seçilebilir.
+- **Dört deniz, gerçek değerler:** Marmara (İzmit Körfezi), Karadeniz (Trabzon, Ganita sahili), Ege (İzmir Körfezi) ve Akdeniz (Mersin Körfezi). Tuzluluk, aylık yüzey suyu sıcaklığı ve azot düzeyi bilimsel yayınlardan ve ÇŞB izleme raporlarından alındı. Kaynaklar sayfadaki "Denizlerin gerçek değerleri" tablosunda.
 
-- **Karşılaştırmalı deney:** Aynı deniz koşullarında üç kesit yan yana çalışır.
-  - **Devre yok:** Müsilaj dipte kuluçkaya yatar, yükselir ve yüzeyde tabaka oluşturur.
-  - **Devre çalışıyor:** Şamandıra eşikleri (sıcaklık > 22 °C, azot > 60 mg/L, ÇO < 4 mg/L) 3 günlük trendle doğrular. Ekibe GPS koordinatlı haber verilir. USV-01 gelir, santrifüj filtre ve bakteri dozu uygular. Müsilaj yüzeye çıkmaz.
-  - **Devre arızalı:** Sensör takılması, USV/röle/servo arızası ya da güç kesintisi seçilebilir. Müsilaj yine oluşur.
-- **Tek senaryo:** Tek bir kesitte devreyi simülasyon sürerken kurup kaldırabilir ya da arızalandırabilirsiniz.
-- **Seri monitör:** `main.py` çıktısıyla aynı biçimde `[TEKNİK RAPOR]`, `[SİSTEM UYARISI]` ve `[ACİL DURUM]` satırları.
-- **Deney sonucu:** Erken uyarı süresi (Mavi Kalkan uyarısı ile devresiz denizde müsilajın yüzeye çıkışı arasındaki fark) ve maliyet karşılaştırması.
+## Varsayımlar
 
-Azot gerçek deniz birimiyle (çözünmüş anorganik azot, µmol/L) ölçülür ve simülasyondaki eşik 5 µmol/L'dir. Wokwi kodundaki `azot > 60.0` (mg/L) deniz suyunda görülmeyecek kadar yüksektir; bu düzey ancak arıtılmamış atık suda görülür.
-
-Model eğitim amaçlıdır. Katsayılar temsilîdir ve gerçek ölçümlerle kalibre edilmemiştir.
+- Simülasyondaki "yapay zekâ" eğitilmiş bir model değildir. Analiz modülleri ve merkezi karar, ağırlıkları elle seçilmiş bir risk puanı ve son 3 günün doğrusal eğilimiyle temsil edilir. Gerçek sistemde modüller ölçüm verisiyle eğitilmeli ve tahmin başarısı gerçek verilerle gösterilmelidir.
+- Uyarıdan sonraki ekip önlemi bir varsayımdır: kıyıdan gelen besin yükü deşarj denetimiyle %45 azalır ve ekip teknesi su kolonundaki kümeleri toplar. Sayfadan "önlem alınmaz" seçeneğiyle uyarının tek başına müsilajı durdurmadığı görülebilir.
+- Deniz modelinin katsayıları müsilaj oluşumunun bilinen koşullarını temsil edecek şekilde seçildi; gerçek ölçümlerle kalibre edilmedi. Trabzon için azot yükü doğrudan ölçüm değil, dere ve açık deniz değerlerinden yapılmış bir tahmindir.

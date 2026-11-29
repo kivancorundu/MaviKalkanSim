@@ -3,7 +3,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  /* Düzen: sunumdaki gece-mavisi kimlik. Üstte başlık, ortada canlı deniz kesitleri + sağda devre paneli, altta seri monitör. */
+  /* Düzen: sunumdaki gece-mavisi kimlik. Üstte deniz seçimi, ortada canlı deniz kesitleri, risk haritası ve karar sistemi; sağda ayarlar, altta merkez kaydı. */
   :root {
     --gece: #04070d;
     --panel: #0a111c;
@@ -96,7 +96,7 @@
   .kart { display: grid; gap: 8px; padding: 10px; border-radius: var(--r); border: 1px solid var(--cizgi); background: var(--panel); cursor: pointer; text-align: left; min-width: 0; }
   .kart[aria-pressed="true"] { border-color: var(--mavi); box-shadow: 0 0 0 1px var(--mavi) inset; }
   .kart-bas { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .kart-bas h3 { margin: 0; font-family: var(--f-baslik); font-size: 22px; font-weight: 600; line-height: 1.1; }
+  .kart-bas h3 { margin: 0; font-family: var(--f-baslik); font-size: 20px; font-weight: 600; line-height: 1.1; }
   .kart .kesit { aspect-ratio: 4 / 3; }
   .kart-alt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .olcu { display: grid; gap: 1px; }
@@ -128,7 +128,7 @@
   .kpi p { margin: 0; font-size: 13px; color: var(--soluk); }
 
   /* Tek senaryo göstergeleri */
-  .gostergeler { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .gostergeler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .gosterge { background: var(--panel); border: 1px solid var(--cizgi); border-radius: var(--r); padding: 12px; display: grid; gap: 6px; min-width: 0; }
   .gosterge-bas { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
   .gosterge-deger { font-family: var(--f-mono); font-size: 22px; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -173,40 +173,72 @@
   .deniz .risk.uyari { color: var(--uyari); }
   .deniz .risk.iyi { color: var(--iyi); }
 
-  /* Devre şeması */
-  .sema-kap { overflow-x: auto; }
-  #semaDurum { justify-self: start; }
-  .sema { display: block; width: 100%; min-width: 560px; height: auto; }
-  .sema text { fill: var(--soluk); font-family: var(--f-mono); font-size: 11px; }
-  .sema text.baslik { fill: var(--ink); font-size: 12px; }
-  .sema text.deger { fill: var(--mavi-acik); font-size: 12px; }
-  .sema text.hata { fill: var(--kritik); }
-  .sema .kablo { fill: none; stroke-width: 2.4; stroke-linecap: round; opacity: 0.85; transition: stroke-width 0.2s; }
-  .sema .kablo.okunuyor { stroke-width: 4.5; opacity: 1; }
-  .sema .ortu rect { fill: rgba(4, 7, 13, 0.78); }
-  .sema .ortu text { fill: var(--ink); font-family: var(--f-govde); font-size: 15px; }
+  /* Karar sistemi */
+  .karar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .karar-sutun { display: grid; gap: 8px; align-content: start; min-width: 0; }
+  .karar-sutun h3 { margin: 0; }
+  .satirlar { list-style: none; margin: 0; padding: 0; display: grid; }
+  .satirlar li { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--cizgi); }
+  .satirlar li:first-child { border-top: 0; }
+  .satirlar .nokta { width: 8px; height: 8px; border-radius: 50%; background: var(--renk, var(--sonuk)); }
+  .satirlar b { display: block; font-size: 12.5px; font-weight: 500; }
+  .satirlar small { display: block; font-size: 11.5px; color: var(--sonuk); }
+  .satirlar em { font-style: normal; font-family: var(--f-mono); font-size: 12px; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .satirlar li.kritik small { color: var(--kritik); }
+  .satirlar li.uyari small { color: var(--uyari); }
+  #kuralListe li.iyi .nokta { background: var(--iyi); }
+  #kuralListe li.uyari .nokta { background: var(--uyari); }
+  #kuralListe li.kritik .nokta { background: var(--kritik); }
+  #samandiraListe li.kritik .nokta { box-shadow: 0 0 0 2px var(--panel), 0 0 0 3.5px var(--kritik); }
+  #samandiraListe li.kapali { opacity: 0.5; }
+  .cubuklar { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .cubuklar li { display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: 2px 8px; align-items: center; font-size: 12.5px; }
+  .cubuklar li span { grid-column: 1 / -1; }
+  .cubuklar small { color: var(--sonuk); }
+  .cubuklar i { display: block; height: 6px; border-radius: 3px; background: var(--panel2); overflow: hidden; }
+  .cubuklar i b { display: block; height: 100%; border-radius: 3px; }
+  .cubuklar em { font-style: normal; font-family: var(--f-mono); font-size: 11.5px; text-align: right; color: var(--soluk); }
+  .cubuklar li.dis em { color: var(--uyari); }
+  .risk-ust { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .risk-ust strong { font-family: var(--f-baslik); font-size: 44px; line-height: 1; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+  .tahmin { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .tahmin > div { display: grid; justify-items: center; gap: 3px; }
+  .tahmin .sutun { position: relative; width: 100%; height: 84px; background: var(--panel2); border-radius: 4px; overflow: hidden; display: flex; align-items: flex-end; }
+  .tahmin .sutun b { display: block; width: 100%; }
+  .tahmin .esik60, .tahmin .esik30 { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--soluk); }
+  .tahmin .esik60 { bottom: 60%; opacity: 0.7; }
+  .tahmin .esik30 { bottom: 30%; opacity: 0.3; }
+  .tahmin em { font-style: normal; font-family: var(--f-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .tahmin small { font-size: 11px; color: var(--sonuk); }
+
+  /* Risk haritası */
+  .ufuklar { display: flex; border: 1px solid var(--cizgi); border-radius: var(--r); overflow: hidden; }
+  .ufuklar button { border: 0; background: var(--panel); padding: 6px 10px; cursor: pointer; font-family: var(--f-mono); font-size: 12px; color: var(--soluk); }
+  .ufuklar button + button { border-left: 1px solid var(--cizgi); }
+  .ufuklar button[aria-pressed="true"] { background: var(--mavi-zemin); color: var(--mavi-acik); }
+  .harita { aspect-ratio: 16 / 7; max-width: 100%; border-radius: var(--r); overflow: hidden; border: 1px solid var(--cizgi); }
+  .harita canvas { width: 100%; height: 100%; display: block; }
+  .harita-alt { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 12.5px; color: var(--soluk); }
+  .olcek { display: flex; align-items: center; gap: 6px; }
+  .olcek i { display: inline-block; width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #46c98b, #f0b43c, #ff5f57); }
+  .lejant-oge { display: inline-flex; align-items: center; gap: 6px; }
+  .lejant-oge i { display: inline-block; width: 18px; height: 12px; border-radius: 2px; background: #c9a54a; }
+  .lejant-oge i.tarali { background: repeating-linear-gradient(135deg, rgba(201, 165, 74, 0.55) 0 3px, rgba(4, 7, 13, 0.7) 3px 5px); }
+  .bolgeler { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .bolgeler li { background: var(--panel2); border-radius: var(--r); padding: 8px 10px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; align-items: baseline; min-width: 0; }
+  .bolgeler b { font-family: var(--f-mono); font-size: 16px; grid-row: span 3; }
+  .bolgeler span { font-size: 13px; }
+  .bolgeler em { font-style: normal; font-family: var(--f-mono); font-size: 12px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .bolgeler em.kritik { color: var(--kritik); }
+  .bolgeler em.uyari { color: var(--uyari); }
+  .bolgeler em.iyi { color: var(--iyi); }
+  .bolgeler small { font-size: 11.5px; color: var(--sonuk); }
 
   .gercek th[scope="row"] { color: var(--soluk); white-space: nowrap; }
   .gercek td { min-width: 190px; }
   .gercek a { color: var(--mavi-acik); }
   .gercek ul { margin: 0; padding-left: 16px; display: grid; gap: 2px; font-size: 12.5px; }
   .not { font-size: 12.5px; color: var(--soluk); margin: 0; }
-
-  .bilesen { list-style: none; margin: 0; padding: 0; display: grid; }
-  .bilesen li { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--cizgi); }
-  .bilesen li:first-child { border-top: 0; }
-  .bilesen .nokta { width: 8px; height: 8px; border-radius: 50%; background: var(--sonuk); }
-  .bilesen .iyi .nokta { background: var(--iyi); }
-  .bilesen .uyari .nokta { background: var(--uyari); }
-  .bilesen .kritik .nokta { background: var(--kritik); }
-  .bilesen .aktif .nokta { background: var(--mavi); box-shadow: 0 0 0 3px var(--mavi-zemin); }
-  .bilesen .kapali .nokta { background: transparent; border: 1px solid var(--sonuk); }
-  .bilesen b { display: block; font-size: 13px; font-weight: 500; }
-  .bilesen small { display: block; font-size: 11.5px; color: var(--sonuk); }
-  .bilesen em { font-style: normal; font-family: var(--f-mono); font-size: 12px; text-align: right; color: var(--soluk); font-variant-numeric: tabular-nums; }
-  .bilesen .kritik em { color: var(--kritik); }
-  .bilesen .aktif em { color: var(--mavi-acik); }
-  .bilesen .uyari em { color: var(--uyari); }
 
   /* Konsol */
   .konsol { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 22px; }
@@ -242,6 +274,9 @@
 
   footer { border-top: 1px solid var(--cizgi); padding-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
 
+  @media (max-width: 1240px) {
+    .karar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 1060px) {
     .yerlesim { grid-template-columns: minmax(0, 1fr); }
     .yan { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
@@ -255,10 +290,12 @@
     .uclu { grid-template-columns: minmax(0, 1fr); }
     .sonuc, .konsol { grid-template-columns: minmax(0, 1fr); }
     .gostergeler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bolgeler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .harita { aspect-ratio: 4 / 3; }
     .kesit.genis { aspect-ratio: 4 / 3; }
   }
   @media (max-width: 520px) {
-    .yontem { grid-template-columns: minmax(0, 1fr); }
+    .yontem, .karar { grid-template-columns: minmax(0, 1fr); }
     .bas-ust .cizgi, .bas-ust .sag { display: none; }
     .gun { min-width: 0; flex: 1; }
   }
@@ -266,26 +303,26 @@
 
 <div class="sar" lang="tr">
   <header class="bas">
-    <div class="bas-ust kas"><span>Erken uyarı &amp; otonom müdahale</span><i class="cizgi"></i><span class="sag">Deniz savunma sistemi · simülasyon</span></div>
+    <div class="bas-ust kas"><span>Yapay zekâ destekli erken uyarı ve takip</span><i class="cizgi"></i><span class="sag">Müsilaj risk tahmini · simülasyon</span></div>
     <div class="bas-ana">
       <div>
         <h1>Mavi Kalkan</h1>
         <p class="slogan">Müsilaj yüzeye çıkmadan önce.</p>
-        <p class="giris">Wokwi devresinde su değerlerini potansiyometreyle veriyorduk. Burada değerler dört denizin gerçek ölçümlerinden ve bu değerlerle çalışan canlı bir deniz modelinden geliyor. Bir deniz ve ay seçin, aynı suda üç durumu yan yana izleyin: devre yokken müsilaj oluşur, devre çalışırken kuluçkada yakalanıp yok edilir, devre arızalanınca yine oluşur.</p>
+        <p class="giris">Her biri tek bir değişkeni ölçen uzman şamandıralar aynı bölgede yan yana durur ve 12 saatte bir aynı anda ölçer. Merkezi sistem ölçümleri kural kontrollerinden geçirir, her değişkeni ayrı bir modülde değerlendirir ve 24, 48, 72 saatlik müsilaj riskini tahmin eder. Risk yükselirken ekiplere haber verir. Bir deniz ve ay seçin, aynı suda üç durumu yan yana izleyin.</p>
       </div>
       <dl class="kunye">
         <dt>Deniz</dt><dd id="kDeniz">Marmara Denizi</dd>
-        <dt>İstasyon</dt><dd id="kIstasyon">#NODE-MARMARA-04 · İzmit Körfezi</dd>
+        <dt>Bölge</dt><dd id="kIstasyon">#NODE-MARMARA-04 · İzmit Körfezi</dd>
         <dt>Konum</dt><dd id="kKonum">40.7350° K, 29.7500° D</dd>
-        <dt>Eşikler</dt><dd>Sıcaklık &gt; 22 °C · Azot (ÇAİ) &gt; 5 µmol/L · ÇO &lt; 4 mg/L</dd>
-        <dt>Doğrulama</dt><dd>3 günlük trend filtresi</dd>
+        <dt>Ölçüm</dt><dd>5 uzman şamandıra · 12 saatte bir eş zamanlı</dd>
+        <dt>Tahmin</dt><dd>24 · 48 · 72 saat</dd>
         <dt>Takım</dt><dd>Mavi Kalkan · Robotekno Koleji</dd>
       </dl>
     </div>
   </header>
 
   <section class="denizler" aria-labelledby="denizBaslik">
-    <div class="blok-bas"><h2 id="denizBaslik" class="kas">Şamandıranın kurulduğu deniz</h2><span class="kas" id="denizAyEtiket">Temmuz koşulları</span></div>
+    <div class="blok-bas"><h2 id="denizBaslik" class="kas">Şamandıra grubunun kurulduğu deniz</h2><span class="kas" id="denizAyEtiket">Temmuz koşulları</span></div>
     <div class="deniz-liste" id="denizListe" role="radiogroup" aria-labelledby="denizBaslik"></div>
   </section>
 
@@ -304,7 +341,7 @@
         <button type="button" data-hiz="8" aria-pressed="false">8×</button>
       </div>
       <div class="gun">
-        <div class="gun-yazi"><b id="gunYazi">Gün 0.0</b> <span>/ 75 günlük deney</span></div>
+        <div class="gun-yazi"><b id="gunYazi">Gün 0,0</b> <span>/ 75 günlük deney</span></div>
         <div class="ilerleme"><i id="gunCubuk"></i></div>
       </div>
     </div>
@@ -319,12 +356,32 @@
           <div class="blok-bas">
             <h2 id="grafikBaslik">Müsilaj birikimi: aynı deniz, üç durum</h2>
             <div class="lejant">
-              <span><i style="background: var(--kritik)"></i>Devre yok</span>
-              <span><i style="background: var(--mavi)"></i>Devre çalışıyor</span>
-              <span><i style="background: repeating-linear-gradient(90deg, var(--uyari) 0 5px, transparent 5px 8px)"></i>Devre arızalı</span>
+              <span><i style="background: var(--kritik)"></i>Mavi Kalkan yok</span>
+              <span><i style="background: var(--mavi)"></i>Mavi Kalkan çalışıyor</span>
+              <span><i style="background: repeating-linear-gradient(90deg, var(--uyari) 0 5px, transparent 5px 8px)"></i>Mavi Kalkan arızalı</span>
             </div>
           </div>
           <div class="grafik"><canvas id="karsiGrafik" aria-label="Üç senaryonun müsilaj indeksi zaman grafiği"></canvas></div>
+        </div>
+
+        <div class="blok" id="haritaBlok">
+          <div class="blok-bas">
+            <h2>Bölgesel risk haritası</h2>
+            <div class="ufuklar" role="group" aria-label="Haritadaki zaman">
+              <button type="button" data-ufuk="0" aria-pressed="true">Şimdi</button>
+              <button type="button" data-ufuk="1" aria-pressed="false">24 sa</button>
+              <button type="button" data-ufuk="2" aria-pressed="false">48 sa</button>
+              <button type="button" data-ufuk="3" aria-pressed="false">72 sa</button>
+            </div>
+          </div>
+          <div class="harita"><canvas id="harita" aria-label="Dört şamandıra grubunun ölçtüğü ve aradaki alanlar için tahmin edilen müsilaj riski"></canvas></div>
+          <div class="harita-alt">
+            <div class="olcek"><span>Düşük</span><i></i><span>Yüksek</span></div>
+            <span class="lejant-oge"><i class="duz"></i>Ölçülen bölge</span>
+            <span class="lejant-oge"><i class="tarali"></i>Tahmin edilen alan</span>
+          </div>
+          <ul class="bolgeler" id="bolgeListe"></ul>
+          <p class="not">Dört şamandıra grubu aynı ağda çalışır. Gruplar arasındaki alanda ölçüm yoktur; buradaki risk, en yakın grupların değerlerinden ters mesafe ağırlıklı enterpolasyonla tahmin edilir ve taralı gösterilir.</p>
         </div>
 
         <div class="blok">
@@ -332,8 +389,8 @@
           <div class="sonuc">
             <ul id="sonucListe"></ul>
             <div class="kpi">
-              <div><span class="kas">Erken uyarı süresi</span><strong id="kpiUyari">—</strong><p id="kpiUyariNot">Mavi Kalkan uyarısı ile devresiz denizde müsilajın yüzeye çıkışı arasındaki fark.</p></div>
-              <div><span class="kas">Müdahale maliyeti</span><strong>450 bin TL</strong><p id="kpiMaliyet">Yüzeydeki krize müdahale 2,5–15 milyon TL tutar. Erken müdahalede USV yeterli; doğrudan tasarruf %80'in üzerinde.</p></div>
+              <div><span class="kas">Erken uyarı süresi</span><strong id="kpiUyari">—</strong><p id="kpiUyariNot">Mavi Kalkan uyarısı ile sistemsiz denizde müsilajın yüzeye çıkışı arasındaki fark.</p></div>
+              <div><span class="kas">Tahmin hatası</span><strong id="kpiHata">—</strong><p id="kpiHataNot">24, 48 ve 72 saatlik risk tahminlerinin, zamanı gelince gerçekleşen riskten ortalama sapması (0–100 puan).</p></div>
             </div>
           </div>
         </div>
@@ -341,38 +398,64 @@
 
       <section id="gorunumTek" role="tabpanel" aria-labelledby="sekmeTek" class="sahne-alani" hidden>
         <div class="kesit genis">
-          <canvas id="tekSahne" aria-label="Deniz kesiti: şamandıra, sensör hattı, USV ve müsilaj durumu"></canvas>
+          <canvas id="tekSahne" aria-label="Deniz kesiti: uzman şamandıralar, ekip teknesi ve müsilaj durumu"></canvas>
           <div class="kesit-ust" id="tekUst"></div>
           <div class="kesit-alt" id="tekAlt"></div>
         </div>
         <div class="gostergeler" id="gostergeler"></div>
+        <p class="not">Göstergeler denizin gerçek durumunu gösterir. Karar sistemi ise yalnızca şamandıraların ölçtüğünü görür; arızalı bir şamandıra yanlış değer gönderebilir.</p>
       </section>
 
-      <section class="blok" id="semaBlok">
-        <div class="blok-bas"><h2>Devre şeması</h2><span class="kas" id="semaOdak">Wokwi · Devre çalışıyor</span></div>
-        <span class="cip" id="semaDurum">main.py</span>
-        <div class="sema-kap"><svg class="sema" id="sema" viewBox="0 0 760 300" role="img" aria-label="Wokwi devresinin canlı şeması: Raspberry Pi Pico, üç potansiyometre, ultrasonik sensör, röle ve servo"></svg></div>
-        <p class="not" id="semaNot">Pico her yarım günde potansiyometreleri sırayla okur. Düğmeler sensörün okuduğu değere göre döner. Acil durumda röle ışığı yanar, servo 90°'ye döner.</p>
+      <section class="blok" id="kararBlok">
+        <div class="blok-bas"><h2>Karar sistemi</h2><span class="kas" id="kararOdak">Mavi Kalkan çalışıyor</span></div>
+        <div class="karar">
+          <div class="karar-sutun">
+            <h3 class="kas">1 · Şamandıralar</h3>
+            <ul class="satirlar" id="samandiraListe"></ul>
+          </div>
+          <div class="karar-sutun">
+            <h3 class="kas">2 · Kural kontrolleri</h3>
+            <ul class="satirlar" id="kuralListe"></ul>
+          </div>
+          <div class="karar-sutun">
+            <h3 class="kas">3 · Analiz modülleri</h3>
+            <ul class="cubuklar" id="modulListe"></ul>
+          </div>
+          <div class="karar-sutun">
+            <h3 class="kas">4 · Merkezi karar</h3>
+            <div class="risk-ust"><strong id="riskSimdi">—</strong><span class="cip" id="riskSinif">—</span></div>
+            <div class="tahmin" id="tahminCubuk"></div>
+            <p class="not" id="kararYazi"></p>
+          </div>
+        </div>
       </section>
     </div>
 
     <aside class="yan">
-      <section class="blok" id="devreBlok">
-        <div class="blok-bas"><h2>Devre</h2><span class="kas" id="devreEtiket">Tek senaryo</span></div>
-        <div class="secim" id="modSecim" role="radiogroup" aria-label="Devre durumu">
-          <label><input type="radio" name="mod" id="modYok" value="yok"><div><b>Devre yok</b><span>Denizde şamandıra ve USV yok. Doğal süreç işler.</span></div></label>
-          <label><input type="radio" name="mod" id="modCalisiyor" value="calisiyor" checked><div><b>Devre çalışıyor</b><span>Sensörler ölçer, trend doğrulanır, USV müdahale eder.</span></div></label>
-          <label><input type="radio" name="mod" id="modArizali" value="arizali"><div><b>Devre arızalı</b><span>Aşağıda seçilen arıza devreyi işlevsiz bırakır.</span></div></label>
+      <section class="blok">
+        <div class="blok-bas"><h2>Sistem</h2><span class="kas" id="sistemEtiket">Karşılaştırma</span></div>
+        <div class="secim" id="modSecim" role="radiogroup" aria-label="Sistem durumu" hidden>
+          <label><input type="radio" name="mod" id="modYok" value="yok"><div><b>Mavi Kalkan yok</b><span>Denizde şamandıra yok. Müsilaj ancak yüzeyde görülünce fark edilir.</span></div></label>
+          <label><input type="radio" name="mod" id="modCalisiyor" value="calisiyor" checked><div><b>Mavi Kalkan çalışıyor</b><span>Şamandıralar ölçer, sistem riski tahmin eder ve ekiplere haber verir.</span></div></label>
+          <label><input type="radio" name="mod" id="modArizali" value="arizali"><div><b>Mavi Kalkan arızalı</b><span>Aşağıda seçilen arıza sistemi etkiler.</span></div></label>
         </div>
-        <p class="not" id="karsiNot" hidden>Üç deniz kesiti aynı koşullarda yan yana çalışır. Terminali ve bileşen listesini değiştirmek için bir kesite tıklayın.</p>
+        <p class="not" id="karsiNot">Üç deniz kesiti aynı koşullarda yan yana çalışır. Karar sistemini ve kaydı değiştirmek için bir kesite tıklayın.</p>
         <div class="alan">
           <label for="arizaSecim" class="alan-bas"><span>Arıza türü</span></label>
           <select id="arizaSecim">
-            <option value="sensor">ÇO sensörü takılı kaldı (hep 7.2 mg/L okuyor)</option>
-            <option value="aktuator">USV, röle ve servo yanıt vermiyor</option>
-            <option value="guc">Şamandırada güç ve iletişim kesildi</option>
+            <option value="iletisim">Şamandıra grubunun iletişimi kesildi</option>
+            <option value="kalibrasyon">Azot şamandırası olduğundan düşük okuyor</option>
+            <option value="sensor">ÇO şamandırası takılı kaldı (hep 7,2 mg/L)</option>
           </select>
-          <small>Simülasyon sürerken modu değiştirebilirsiniz. Örneğin devre çalışırken arızayı başlatın ve müsilajın büyümeye başladığını izleyin.</small>
+          <small>Kural kontrolleri takılı kalan şamandırayı yakalar, kalibrasyon kaymasını yakalayamaz. Simülasyon sürerken değiştirebilirsiniz.</small>
+        </div>
+        <div class="alan">
+          <label for="onlemSecim" class="alan-bas"><span>Uyarıdan sonra</span></label>
+          <select id="onlemSecim">
+            <option value="evet">Ekip önlem alır</option>
+            <option value="hayir">Önlem alınmaz, yalnız uyarı</option>
+          </select>
+          <small>Önlem bir varsayımdır: kıyıdan gelen besin yükü deşarj denetimiyle %45 azalır ve ekip teknesi su kolonundaki kümeleri toplar. Denize hiçbir madde bırakılmaz.</small>
         </div>
       </section>
 
@@ -384,30 +467,24 @@
           <small>Seçilen ayın ortalama yüzey suyu sıcaklığı yüklenir ve deney boyunca sabit tutulur.</small>
         </div>
         <div class="alan">
-          <div class="alan-bas"><label for="sicaklikAyar">Su sıcaklığı</label><output id="sicaklikCikti" for="sicaklikAyar">24.5 °C</output></div>
+          <div class="alan-bas"><label for="sicaklikAyar">Su sıcaklığı</label><output id="sicaklikCikti" for="sicaklikAyar">24,5 °C</output></div>
           <input type="range" id="sicaklikAyar" min="5" max="32" step="0.1" value="24.5">
-          <small>Eşik 22 °C.</small>
         </div>
         <div class="alan">
-          <div class="alan-bas"><label for="azotAyar">Çözünmüş anorganik azot (ÇAİ)</label><output id="azotCikti" for="azotAyar">9.0 µmol/L</output></div>
+          <div class="alan-bas"><label for="azotAyar">Kıyıdan gelen azot (ÇAİ)</label><output id="azotCikti" for="azotAyar">9,0 µmol/L</output></div>
           <input type="range" id="azotAyar" min="0" max="20" step="0.1" value="9">
-          <small id="azotNot">Eşik 5 µmol/L. Kıyıdan gelen atık su ve nehir yükü.</small>
+          <small id="azotNot">Atık su ve dere yükü.</small>
         </div>
         <div class="alan-satir"><span>Tuzluluk</span><output id="tuzCikti">23 psu</output></div>
-        <p class="not">Çözünmüş oksijen modelden hesaplanır. Doygunluk değeri sıcaklık ve tuzluluktan Weiss (1970) denklemiyle bulunur.</p>
+        <p class="not">Çözünmüş oksijen, pH ve fosfat modelden hesaplanır. Oksijen doygunluğu sıcaklık ve tuzluluktan Weiss (1970) denklemiyle bulunur.</p>
         <button type="button" class="dug" id="olcumeDon">Ölçülmüş değerlere dön</button>
-      </section>
-
-      <section class="blok">
-        <div class="blok-bas"><h2>Bileşenler</h2><span class="kas" id="bilesenOdak">Devre çalışıyor</span></div>
-        <ul class="bilesen" id="bilesenListe"></ul>
       </section>
     </aside>
   </div>
 
   <section class="konsol">
     <div class="blok">
-      <div class="blok-bas"><h2>Seri monitör</h2><span class="kas" id="terminalOdak">main.py · Devre çalışıyor</span></div>
+      <div class="blok-bas"><h2>Merkez sistem kaydı</h2><span class="kas" id="terminalOdak">Mavi Kalkan çalışıyor</span></div>
       <div class="terminal" id="terminal" role="log" aria-live="off"></div>
     </div>
     <div class="blok">
@@ -417,27 +494,28 @@
   </section>
 
   <section class="blok">
-    <div class="blok-bas"><h2>Simülasyon projeyi nasıl modelliyor</h2><span class="kas">Kapsanamayan alanlarda algıla, erken müdahaleyi güçlendir</span></div>
+    <div class="blok-bas"><h2>Simülasyon projeyi nasıl modelliyor</h2><span class="kas">Ölç · birleştir · analiz et · haber ver</span></div>
     <div class="yontem">
-      <article><span class="no">01</span><span class="kas">Derin sensör hattı</span><h3>IP68 şamandıra</h3><p>Sıcaklık, azot ve çözünmüş oksijen her yarım günde bir okunur. Fosfor ve klorofil de izlenir. Kamera yalnızca yüzeyi görür, bu yüzden kuluçkadaki müsilajı kaçırır.</p></article>
-      <article><span class="no">02</span><span class="kas">Wokwi ana döngüsü</span><h3>Eşik kontrolü</h3><p>Koşul main.py ile aynı: sıcaklık &gt; 22 °C, azot eşiğin üstünde ve ÇO &lt; 4 mg/L ise acil durum. Yalnız biri aşılırsa ötrofikasyon uyarısı verilir.</p></article>
-      <article><span class="no">03</span><span class="kas">Doğrulama filtresi</span><h3>3 günlük trend</h3><p>Risk 3 gün kesintisiz sürerse kuluçka evresi doğrulanır. Geçici sapmalar sayaçtan düşer. Doğrulanmış bölgede yeniden tetikleme 1 gün sürer.</p></article>
-      <article><span class="no">04</span><span class="kas">Nokta atışı müdahale</span><h3>USV ve bakteri dozu</h3><p>Ekibe GPS koordinatlı haber verilir. USV-01 koordinata gelir, santrifüj filtre müsilajı emer, bakteri dozu azot ve fosforu tüketir.</p></article>
+      <article><span class="no">01</span><span class="kas">Uzman şamandıralar</span><h3>Her şamandıra tek değişken</h3><p>Sıcaklık, pH, azot, fosfat ve çözünmüş oksijen ayrı şamandıralarla ölçülür. Aynı bölgedeki beş şamandıra yan yana durur, 12 saatte bir aynı anda ölçer; her ölçüm konum ve zamanla kaydedilir.</p></article>
+      <article><span class="no">02</span><span class="kas">Bölgesel profil</span><h3>Kural kontrolleri</h3><p>Ölçümler bölgenin çevresel profilinde birleşir. Aralık, sabit değer ve fiziksel tutarlılık kontrolleri bozuk veriyi ayıklar. Ayıklanan değişken karara katılmaz; yerine orta değer varsayılır.</p></article>
+      <article><span class="no">03</span><span class="kas">Analiz ve tahmin</span><h3>Modüller ve merkezi karar</h3><p>Her değişkenin modülü ayrı bir risk üretir. Merkez bunları ve sıcaklık × azot etkileşimini birleştirir. 24, 48 ve 72 saatlik tahmin son 3 günün eğilimiyle yapılır.</p></article>
+      <article><span class="no">04</span><span class="kas">Harita ve uyarı</span><h3>Ekiplere haber</h3><p>Ölçülen bölgeler ve aradaki tahmin alanları haritada ayrı gösterilir. Tahmin iki ölçüm üst üste yüksek riske ulaşırsa ekiplere haber verilir. Denize otomatik madde bırakılmaz.</p></article>
     </div>
     <div class="tablo-kap">
       <table class="esleme">
-        <thead><tr><th>Wokwi devresi</th><th>Simülasyondaki karşılığı</th></tr></thead>
+        <thead><tr><th>Proje bileşeni</th><th>Simülasyondaki karşılığı</th></tr></thead>
         <tbody>
-          <tr><td>Potansiyometre 1, 2, 3</td><td>Deniz modelinin ürettiği sıcaklık, azot ve çözünmüş oksijen (küçük ölçüm gürültüsüyle)</td></tr>
-          <tr><td>Azot eşiği <code>azot &gt; 60.0</code> (mg/L)</td><td>ÇAİ &gt; 5 µmol/L. Deniz suyunda azot µmol/L düzeyindedir; 60 mg/L ancak arıtılmamış atık suda görülür.</td></tr>
-          <tr><td>HC-SR04 ultrasonik</td><td>Derinlik okuması, rapordaki <code>Derinlik: 15.0cm</code></td></tr>
-          <tr><td><code>role_pompa.value(1)</code></td><td>USV santrifüj filtre ve biyoremediasyon pompası: müsilajı emer, azotu giderir, suyu karıştırıp oksijen verir</td></tr>
-          <tr><td><code>vana_aci_ayarla(90)</code></td><td>Bakteri dozaj vanası: suya verilen bakteri müsilajı ve alg fazlasını parçalar</td></tr>
-          <tr><td><code>time.sleep(2)</code></td><td>Simülasyonda yarım günlük ölçüm periyodu</td></tr>
+          <tr><td>Uzman şamandıra ağı</td><td>Bölge başına 5 şamandıra: SIC-01 sıcaklık, PH-02 pH, AZT-03 azot (ÇAİ), FOS-04 fosfat, ÇO-05 çözünmüş oksijen. Ölçüm gürültüsü eklenir.</td></tr>
+          <tr><td>Eş zamanlı ölçüm, konum ve zaman kaydı</td><td>Beş şamandıra 12 saatte bir aynı anda ölçer; kayıtta bölge kodu ve zaman (ör. <code>G12 12:00</code>) tutulur.</td></tr>
+          <tr><td>Kural kontrolleri</td><td>Fiziksel aralık; 3 gün boyunca değişmeyen değer; oksijenin sıcaklık ve tuzluluğa göre olası en yüksek değeri aşması.</td></tr>
+          <tr><td>Analiz modülleri</td><td>Her değişken 0–100 arası alt risk üretir. Ağırlıklar: sıcaklık 15, pH 15, azot 15, fosfat 10, çözünmüş oksijen 25, sıcaklık × azot etkileşimi 20.</td></tr>
+          <tr><td>24 · 48 · 72 saatlik tahmin</td><td>Her değişkenin son 3 günlük doğrusal eğilimi ileriye taşınır, risk yeniden hesaplanır. Zamanı gelen tahmin gerçekleşen riskle karşılaştırılır.</td></tr>
+          <tr><td>Erken uyarı</td><td>Şimdiki risk ya da tahminlerden biri iki ölçüm üst üste 60'ı aşarsa ekiplere haber verilir. Risk 2 gün 45'in altında kalırsa uyarı kalkar.</td></tr>
+          <tr><td>Risk haritası</td><td>4 şamandıra grubu: istasyon, dere ağzı, kıyıdan 2 km, açık deniz 5 km. Aradaki alan ters mesafe ağırlıklı enterpolasyonla tahmin edilir.</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="not">Model eğitim amaçlıdır. Katsayılar müsilaj oluşumunun bilinen koşullarını (sıcak, azotça zengin, oksijeni azalan durgun su) temsil edecek şekilde seçildi. Gerçek ölçümlerle kalibre edilmedi.</p>
+    <p class="not">Bu simülasyondaki yapay zekâ eğitilmiş bir model değildir. Analiz modülleri ve merkezi karar, ağırlıkları elle seçilmiş bir risk puanı ve son 3 günün doğrusal eğilimiyle temsil edilir. Gerçek sistemde modüller ölçüm verisiyle eğitilmeli ve tahmin başarısı gerçek verilerle gösterilmelidir. Tahmin hatası burada simüle edilmiş veriyle hesaplanır. Deniz modelinin katsayıları ve ekip önleminin etkisi varsayımdır; gerçek ölçümlerle kalibre edilmedi.</p>
   </section>
 
   <section class="blok" id="gercekBlok">
@@ -446,27 +524,66 @@
     <p class="not">Şubat ve ağustos sıcaklıkları kaynaklardan alındı; aradaki aylar bu iki değer ve mevsim döngüsüyle yaklaşık olarak dolduruldu. "≈" ile işaretli değerler kaynakta istasyona özgü değil, genel değerdir. Simülasyondaki ÇAİ yükü her istasyon için literatür aralığından seçilmiş temsilî bir değerdir.</p>
   </section>
 
-  <footer class="kas"><span>Mavi Kalkan · Robotekno Koleji</span><span>TYMM OB8 · Sürdürülebilirlik ve yeşil okul</span></footer>
+  <footer class="kas"><span>Mavi Kalkan · Robotekno Koleji</span><span>TÜBİTAK 2204-A · Erken uyarı ağı</span></footer>
 </div>
 
 <script>
-/* Mavi Kalkan — deniz ekosistemi + şamandıra/USV kontrol modeli.
+/* Mavi Kalkan — deniz ekosistemi + uzman şamandıra ağı + risk tahmin modeli.
    Zaman birimi: gün. Hem tarayıcıda hem Node'da çalışır. */
 (function (root) {
-  // Azot gerçek deniz birimiyle: çözünmüş anorganik azot (ÇAİ/DIN), µmol/L.
-  // Wokwi'deki 60 mg/L deniz suyunda görülmez (atık su düzeyi); kıyı sularında ötrofik koşullar birkaç µmol/L'de başlar.
-  const ESIK = { SICAKLIK: 22.0, AZOT: 5.0, OKSIJEN: 4.0 };
-  const KONTROL_PERIYODU = 0.5;   // gün: main.py döngüsündeki time.sleep(2)'nin simülasyon karşılığı
-  const TREND_GUN = 3;            // 3 günlük trend doğrulama filtresi
-  const TEKRAR_GUN = 1;          // doğrulanmış (izlemedeki) bölgede yeniden tetikleme süresi
-  const MUDAHALE_SURESI = 4;      // gün: doğrulanan krizde USV'nin bölgede kalma süresi
-  const USV_YOL_GUN = 0.6;        // gün: limandan şamandıra koordinatına seyir
+  const ADIM = 0.5;               // gün: şamandıraların eş zamanlı ölçüm aralığı (12 saat)
   const YUZEY_ESIGI = 55;         // müsilaj indeksi: bu değerin üstünde yüzeyde tabaka oluşur
-  const VARSAYILAN_ISTASYON = { id: '#NODE-MARMARA-04', konum: '40.7350° K, 29.7500° D' };
+  const RISK = { ORTA: 30, YUKSEK: 60, KALDIR: 45 };
+  const EKIP_YOL = 0.5;           // gün: ekip teknesinin bölgeye ulaşma süresi
+  const DESARJ_CARPAN = 0.55;     // varsayım: uyarı sonrası kıyı deşarj denetimiyle besin yükü %45 azalır
+  const TOPLAMA = 0.25;           // varsayım: ekip teknesi su kolonundaki kümelerin günde %25'ini toplar
   const NK = 1 / 12;              // eski 0–160 ölçeğinden µmol/L'ye dönüşüm katsayısı
+  const VARSAYILAN_ISTASYON = { id: '#NODE-MARMARA-04', ad: 'İzmit Körfezi', konum: '40.7350° K, 29.7500° D' };
 
-  const esikGun = (k) => (k.ilkAlarmGunu === null ? TREND_GUN : TEKRAR_GUN);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  // Her şamandıra tek bir değişkeni ölçer
+  const DEGISKENLER = [
+    { k: 'sicaklik', ad: 'Sıcaklık', kisa: 'SIC', no: '01', birim: '°C', min: -2, max: 35, d: 1, gurultu: 0.1, sabit: 0.02 },
+    { k: 'ph', ad: 'pH', kisa: 'PH', no: '02', birim: '', min: 7, max: 9, d: 2, gurultu: 0.01, sabit: 0.002 },
+    { k: 'azot', ad: 'Azot (ÇAİ)', kisa: 'AZT', no: '03', birim: 'µmol/L', min: 0, max: 60, d: 1, gurultu: 0.2, sabit: 0.02 },
+    { k: 'fosfor', ad: 'Fosfat', kisa: 'FOS', no: '04', birim: 'µmol/L', min: 0, max: 5, d: 2, gurultu: 0.02, sabit: 0.002 },
+    { k: 'oksijen', ad: 'Çözünmüş O₂', kisa: 'ÇO', no: '05', birim: 'mg/L', min: 0, max: 15, d: 1, gurultu: 0.1, sabit: 0.02 },
+  ];
+
+  // Analiz modülleri: her değişken için 0–1 arası alt risk
+  const MODULLER = {
+    sicaklik: (v) => clamp((v - 15) / 10, 0, 1),
+    ph: (v) => clamp((v - 8.05) / 0.35, 0, 1),
+    azot: (v) => clamp((v - 2) / 8, 0, 1),
+    fosfor: (v) => clamp((v - 0.15) / 0.5, 0, 1),
+    oksijen: (v) => clamp((6 - v) / 4, 0, 1),
+  };
+  const AGIRLIK = { sicaklik: 0.15, ph: 0.15, azot: 0.15, fosfor: 0.1, oksijen: 0.25 };
+  const ETKILESIM_AGIRLIK = 0.2;  // sıcaklık × azot birlikte yükselirse
+
+  // Merkezi karar: modül sonuçlarını birleştirir. Kural kontrolünden geçemeyen bir değişkenin
+  // modülü karara katılmaz; onun yerine orta değer (0,5) varsayılır ve kapsam düşer.
+  function riskHesapla(d, haric) {
+    let top = 0, eksik = 0;
+    const alt = {};
+    for (const v of DEGISKENLER) {
+      if (haric.has(v.k) || d[v.k] == null) { alt[v.k] = null; eksik += AGIRLIK[v.k]; continue; }
+      alt[v.k] = MODULLER[v.k](d[v.k]);
+      top += AGIRLIK[v.k] * alt[v.k];
+    }
+    let etk = null;
+    if (alt.sicaklik != null && alt.azot != null) {
+      etk = alt.sicaklik * alt.azot;
+      top += ETKILESIM_AGIRLIK * etk;
+    } else eksik += ETKILESIM_AGIRLIK;
+    return { risk: 100 * (top + 0.5 * eksik), alt, etk, kapsam: 1 - eksik };
+  }
+
+  function sinif(r) {
+    if (r == null) return 'yok';
+    return r >= RISK.YUKSEK ? 'yuksek' : r >= RISK.ORTA ? 'orta' : 'dusuk';
+  }
 
   // Doygun çözünmüş oksijen, mg/L — Weiss (1970) denklemi; T °C, S psu
   function doygunOksijen(T, S) {
@@ -483,10 +600,28 @@
     return { kod: 'yuzey', ad: 'Yüzeyde müsilaj tabakası' };
   }
 
+  // Simülasyon zamanını "G12 12:00" biçimine çevirir
+  function saat(t) {
+    const g = Math.floor(t + 1e-6);
+    const s = Math.round((t - g) * 24) % 24;
+    return `G${g} ${String(s).padStart(2, '0')}:00`;
+  }
+
+  // Son ölçümlere doğrusal eğilim (en küçük kareler) uydurur
+  function egim(noktalar) {
+    const n = noktalar.length;
+    if (n < 3) return 0;
+    let sx = 0, sy = 0, sxx = 0, sxy = 0;
+    for (const [x, y] of noktalar) { sx += x; sy += y; sxx += x * x; sxy += x * y; }
+    const pay = n * sxy - sx * sy, payda = n * sxx - sx * sx;
+    return payda === 0 ? 0 : pay / payda;
+  }
+
   class Tank {
     constructor(mod, ariza) {
-      this.mod = mod;                  // 'yok' | 'calisiyor' | 'arizali'
-      this.ariza = ariza || 'sensor';  // 'guc' | 'sensor' | 'aktuator'
+      this.mod = mod;                     // 'yok' | 'calisiyor' | 'arizali'
+      this.ariza = ariza || 'iletisim';   // 'iletisim' | 'sensor' | 'kalibrasyon'
+      this.onlem = true;                  // uyarıdan sonra ekip önlem alıyor mu
       this.log = [];
       this.olaylar = [];
       this.gecmis = [];
@@ -495,30 +630,35 @@
     reset(env) {
       this.t = 0;
       this.T = env.T - 1.5;
-      this.N = env.N * 0.85;     // ÇAİ, µmol/L
-      this.P = env.N / 16;       // fosfat, µmol/L (Redfield oranıyla azot yüküne bağlı)
-      this.S = env.S || 35;      // tuzluluk, psu
+      this.N = env.N * 0.85;              // ÇAİ, µmol/L
+      this.P = env.N / 16;                // fosfat, µmol/L (Redfield oranıyla azot yüküne bağlı)
+      this.S = env.S || 35;               // tuzluluk, psu
+      this.pH0 = env.pH || 8.1;
       this.istasyon = env.istasyon || VARSAYILAN_ISTASYON;
-      this.A = 8;                // fitoplankton yoğunluğu (0–100) → klorofil
-      this.M = 0;                // müsilaj indeksi (0–100)
-      this.E = 0;                // suya verilen bakteri/enzim konsantrasyonu
+      this.A = 8;                         // fitoplankton yoğunluğu (0–100) → klorofil
+      this.M = 0;                         // müsilaj indeksi (0–100)
       this.DO = doygunOksijen(this.T, this.S);
-      this.derinlik = 15.0;
-      this.pompa = false;        // röle komutu → USV santrifüj/biyoremediasyon pompası
-      this.vana = false;         // servo komutu → bakteri dozaj vanası
-      this.usv = { durum: 'liman', ilerleme: 0 };
-      this.mudahale = 0;
-      this.trend = 0;
-      this.durum = this.devreVar() ? 'stabil' : 'kapali'; // stabil | uyari | dogrulama | acil | kapali
-      this.acilAktif = false;
-      this.raporNo = 1000;
-      this.sonrakiKontrol = 0;
+      this.pH = this.pH0;
+      this.ekip = { durum: 'liman', ilerleme: 0 };
+      this.ekipKalan = 0;
+      this.uyari = false;
+      this.yuksekSay = 0;
+      this.dusukSay = 0;
+      this.durum = this.sistemVar() ? (this.arizaVar('iletisim') ? 'veri_yok' : 'dusuk') : 'kapali';
+      this.olcumler = [];
       this.okuma = null;
+      this.karar = null;
+      this.kurallar = [];
+      this.haric = new Set();
+      this.isaretli = new Set();
+      this.tahminler = [];
+      this.dogruluk = { 1: { n: 0, hata: 0, isabet: 0 }, 2: { n: 0, hata: 0, isabet: 0 }, 3: { n: 0, hata: 0, isabet: 0 } };
+      this.raporNo = 0;
+      this.sonrakiOlcum = 0;
       this.maxM = 0;
       this.yuzeyGunu = null;
-      this.ilkSupheGunu = null;
       this.ilkAlarmGunu = null;
-      this.pompaGun = 0;
+      this.ekipGun = 0;
       this.temizlendi = false;
       this.log = [];
       this.olaylar = [];
@@ -527,9 +667,13 @@
       this.kaydet();
     }
 
-    devreVar() { return this.mod !== 'yok'; }
+    sistemVar() { return this.mod !== 'yok'; }
     arizaVar(tur) { return this.mod === 'arizali' && this.ariza === tur; }
     klorofil() { return this.A * 0.25; }
+    gercekDegerler() { return { sicaklik: this.T, ph: this.pH, azot: this.N, fosfor: this.P, oksijen: this.DO }; }
+    gercekRisk() { return riskHesapla(this.gercekDegerler(), new Set()).risk; }
+    ekipBolgede() { return this.ekip.durum === 'gorevde'; }
+    onlemAktif() { return this.onlem && this.sistemVar() && (this.uyari || this.ekipKalan > 0); }
 
     yaz(satir, tur) {
       this.seq = (this.seq || 0) + 1;
@@ -541,161 +685,198 @@
       this.olaylar.push({ t: this.t, metin, tur });
     }
 
-    usvGorevde() { return this.usv.durum === 'gorevde'; }
-
     // Fiziksel/biyolojik model — bir adım
     fizik(dt, env) {
-      // USV seyri: komut varsa koordinata gider, yoksa limana döner
-      const komut = (this.pompa || this.vana) && this.devreVar();
-      if (komut) {
-        this.usv.ilerleme = Math.min(1, this.usv.ilerleme + dt / USV_YOL_GUN);
-        this.usv.durum = this.usv.ilerleme >= 1 ? 'gorevde' : 'yolda';
-      } else if (this.usv.ilerleme > 0) {
-        this.usv.ilerleme = Math.max(0, this.usv.ilerleme - dt / USV_YOL_GUN);
-        this.usv.durum = this.usv.ilerleme > 0 ? 'donuyor' : 'liman';
+      const onlem = this.onlemAktif();
+      if (onlem) {
+        this.ekip.ilerleme = Math.min(1, this.ekip.ilerleme + dt / EKIP_YOL);
+        this.ekip.durum = this.ekip.ilerleme >= 1 ? 'gorevde' : 'yolda';
+      } else if (this.ekip.ilerleme > 0) {
+        this.ekip.ilerleme = Math.max(0, this.ekip.ilerleme - dt / EKIP_YOL);
+        this.ekip.durum = this.ekip.ilerleme > 0 ? 'donuyor' : 'liman';
       }
-      const filtre = this.pompa && this.usvGorevde();
-      const dozaj = this.vana && this.usvGorevde();
+      if (this.ekipKalan > 0 && !this.uyari) this.ekipKalan = Math.max(0, this.ekipKalan - dt);
+      const yuk = onlem ? DESARJ_CARPAN : 1;
+      const toplama = this.ekipBolgede() ? TOPLAMA * this.M : 0;
 
       this.T += (env.T - this.T) * Math.min(1, 0.6 * dt);
-      // Kıyıdan gelen atık su: deniz, yük seviyesine doğru tekrar dolar
-      this.N += (env.N - this.N) * 0.15 * dt;
-      this.P += (env.N / 16 - this.P) * 0.15 * dt;
+      // Kıyıdan gelen atık su ve dere yükü: deniz, yük seviyesine doğru tekrar dolar
+      this.N += (env.N * yuk - this.N) * 0.15 * dt;
+      this.P += ((env.N * yuk) / 16 - this.P) * 0.15 * dt;
       this.S = env.S || this.S;
 
       const fT = clamp((this.T - 17) / 7, 0, 1.6);
       const fN = this.N / (this.N + 35 * NK);
       const buyume = 0.9 * fT * fN * this.A * (1 - this.A / 100);
-      const bakteriEtkisi = 0.08 * this.E * this.A;
-      this.A += (buyume - 0.12 * this.A - bakteriEtkisi) * dt;
+      this.A += (buyume - 0.12 * this.A) * dt;
       this.A = clamp(this.A, 2, 100);
       this.N -= 0.15 * NK * buyume * dt;
-      this.P -= 0.15 * NK / 16 * buyume * dt;
+      this.P -= (0.15 * NK / 16) * buyume * dt;
 
-      // Müsilaj: sıcak, azotça zengin, durgun suda strese giren fitoplanktonun salgısı dipte birikir
+      // Müsilaj: sıcak, besince zengin, durgun suda strese giren fitoplanktonun salgısı dipte birikir
       const stresT = clamp((this.T - 15) / 7, 0, 1.8);
       const stresN = clamp((this.N - 50 * NK) / (50 * NK), 0, 1.6);
       const uretim = 0.02 * this.A * stresT * stresN;
-      const dogalCozunme = 0.03 * this.M;
-      const bakteriCozunme = 1.2 * this.E * this.M;
-      const santrifuj = filtre ? 0.35 * this.M : 0;
-      this.M += (uretim - dogalCozunme - bakteriCozunme - santrifuj) * dt;
+      this.M += (uretim - 0.03 * this.M - toplama) * dt;
       this.M = clamp(this.M, 0, 100);
 
-      // Oksijen: yüzeyden yeniden havalanma − ayrışma/solunum + USV pompasının sirkülasyonu
+      // Oksijen: yüzeyden yeniden havalanma − ayrışma ve solunum
       const sat = doygunOksijen(this.T, this.S);
       const tuketim = 0.05 * this.M + 0.018 * this.A;
-      const havalandirma = filtre ? 1.6 * (sat + 0.4 - this.DO) : 0;
-      this.DO += (0.5 * (sat - this.DO) - tuketim + havalandirma) * dt;
+      this.DO += (0.5 * (sat - this.DO) - tuketim) * dt;
       this.DO = clamp(this.DO, 0.2, 12);
 
-      if (filtre) {
-        this.N -= 12 * NK * dt;     // biyoremediasyon: azot giderimi
-        this.P -= 12 * NK / 16 * dt;
-        this.pompaGun += dt;
-      }
+      // pH: fotosentez yükseltir, ayrışma ve oksijensizlik düşürür
+      const hedefPH = this.pH0 + 0.004 * (this.A - 10) - 0.003 * this.M - 0.04 * Math.max(0, 4 - this.DO);
+      this.pH += (hedefPH - this.pH) * Math.min(1, 1.5 * dt);
+
       this.N = clamp(this.N, 0, 40);
       this.P = clamp(this.P, 0, 3);
-      this.E += ((dozaj ? 1.5 : 0) - 0.6 * this.E) * dt;
-      this.E = Math.max(0, this.E);
+      if (this.ekipBolgede()) this.ekipGun += dt;
 
       this.maxM = Math.max(this.maxM, this.M);
       if (this.yuzeyGunu === null && this.M >= YUZEY_ESIGI) {
         this.yuzeyGunu = this.t;
         this.olay('Müsilaj yüzeye çıktı: deniz salyası tabakası oluştu.', 'kritik');
       }
-      if (!this.temizlendi && this.ilkAlarmGunu !== null && this.maxM > 4 && this.M < 2 && this.yuzeyGunu === null) {
+      if (!this.temizlendi && this.ilkAlarmGunu !== null && this.onlem && this.maxM > 4 && this.M < 2 && this.yuzeyGunu === null) {
         this.temizlendi = true;
-        this.olay('Kuluçkadaki müsilaj santrifüj ve bakteri dozuyla giderildi; yüzeye çıkmadı.', 'iyi');
+        this.olay('Ekip önlemleriyle kümeler azaldı; müsilaj yüzeye çıkmadı.', 'iyi');
       }
     }
 
-    // main.py içindeki while döngüsünün karşılığı (+ 3 günlük trend filtresi)
-    kontrol() {
-      if (!this.devreVar()) return;
+    // Uzman şamandıraların eş zamanlı ölçümü + merkezi analiz
+    olcum() {
+      if (!this.sistemVar()) return;
+      this.raporNo++;
+      const zaman = saat(this.t);
+      const bolge = `${this.istasyon.id} · ${this.istasyon.ad}`;
 
-      if (this.arizaVar('guc')) {
-        this.pompa = false; this.vana = false; this.durum = 'kapali'; this.okuma = null; this.trend = 0;
-        if (this.raporNo % 4 === 0) this.yaz(`[BAĞLANTI YOK] ${this.istasyon.id} yanıt vermiyor. Şamandıradan paket alınamadı.`, 'hata');
-        this.raporNo++;
+      if (this.arizaVar('iletisim')) {
+        this.okuma = null;
+        this.karar = null;
+        this.durum = 'veri_yok';
+        this.yuksekSay = 0;
+        this.kurallar = [{ ad: 'Eş zamanlı veri', durum: 'kritik', not: '5 şamandıradan da veri gelmedi' }];
+        if (this.raporNo % 4 === 1) this.yaz(`[BAĞLANTI YOK · ${zaman}] ${bolge}: şamandıra grubundan veri alınamıyor. Bu bölge için tahmin yapılamıyor.`, 'hata');
         return;
       }
 
-      const gurultu = () => (Math.random() - 0.5) * 0.2;
-      const sicaklik = this.T + gurultu();
-      const azot = this.N + gurultu() * 0.4;
-      let oksijen = this.DO + gurultu();
-      const derinlik = this.derinlik;
-      if (this.arizaVar('sensor')) oksijen = 7.2; // ÇO sensörü takılı kaldı
-      this.okuma = { sicaklik, azot, oksijen, derinlik, fosfor: this.P, klorofil: this.klorofil() };
+      // 1) Ölçüm: her şamandıra kendi değişkenini ölçer, konum ve zamanla kaydedilir
+      const gercek = this.gercekDegerler();
+      const d = {};
+      for (const v of DEGISKENLER) d[v.k] = gercek[v.k] + (Math.random() - 0.5) * 2 * v.gurultu;
+      if (this.arizaVar('sensor')) d.oksijen = 7.2;        // ÇO şamandırası takılı kaldı
+      if (this.arizaVar('kalibrasyon')) d.azot *= 0.35;    // azot şamandırası düşük okuyor
+      this.olcumler.push({ t: this.t, d });
+      if (this.olcumler.length > 8) this.olcumler.shift();
+      this.okuma = { t: this.t, zaman, d };
 
-      this.raporNo++;
-      this.yaz(`[TEKNİK RAPOR #${this.raporNo}] Sıcaklık: ${sicaklik.toFixed(1)}°C | Azot: ${azot.toFixed(1)}µmol/L | DO: ${oksijen.toFixed(1)}mg/L | Derinlik: ${derinlik.toFixed(1)}cm`, 'rapor');
-
-      const ham = sicaklik > ESIK.SICAKLIK && azot > ESIK.AZOT && oksijen < ESIK.OKSIJEN;
-      const aktuatorBozuk = this.arizaVar('aktuator');
-
-      if (ham) {
-        this.trend += KONTROL_PERIYODU;
-        if (this.ilkSupheGunu === null) this.ilkSupheGunu = this.t;
-      } else if (this.trend > 0) {
-        if (this.trend < esikGun(this)) this.yaz('[TREND FİLTRESİ] Geçici sapma ayrıştırıldı, doğrulama sayacı sıfırlandı.', 'bilgi');
-        this.trend = 0;
+      // 2) Kural kontrolleri: bozuk veriyi ayıkla
+      const haric = new Set();
+      const kurallar = [{ ad: 'Eş zamanlı veri', durum: 'iyi', not: `5/5 şamandıra · ${zaman} · konum eşleşti` }];
+      const disinda = DEGISKENLER.filter((v) => d[v.k] < v.min || d[v.k] > v.max);
+      disinda.forEach((v) => haric.add(v.k));
+      kurallar.push({ ad: 'Ölçüm aralığı', durum: disinda.length ? 'kritik' : 'iyi', not: disinda.length ? `${disinda.map((v) => v.kisa).join(', ')} fiziksel aralığın dışında` : 'Tüm değerler fiziksel aralıkta' });
+      const sabitler = [];
+      if (this.olcumler.length >= 6) {
+        const son = this.olcumler.slice(-6);
+        for (const v of DEGISKENLER) {
+          const deg = son.map((o) => o.d[v.k]);
+          if (Math.max(...deg) - Math.min(...deg) < v.sabit) { sabitler.push(v); haric.add(v.k); }
+        }
       }
+      kurallar.push({ ad: 'Sabit değer', durum: sabitler.length ? 'uyari' : 'iyi', not: sabitler.length ? `${sabitler.map((v) => `${v.kisa}-${v.no}`).join(', ')} 3 gündür aynı değeri gönderiyor` : 'Değerler doğal değişim gösteriyor' });
+      const doyma = doygunOksijen(d.sicaklik, this.S);
+      const asiri = d.oksijen > doyma * 1.35;
+      if (asiri) haric.add('oksijen');
+      kurallar.push({ ad: 'Fiziksel tutarlılık', durum: asiri ? 'uyari' : 'iyi', not: asiri ? 'ÇO, sıcaklık ve tuzluluğa göre olası değerin çok üstünde' : `ÇO doygunluk oranı %${Math.round((100 * d.oksijen) / doyma)}: tutarlı` });
+      for (const v of DEGISKENLER) {
+        if (haric.has(v.k) && !this.isaretli.has(v.k)) {
+          this.yaz(`[KURAL · ${zaman}] ${v.kisa}-${v.no} (${v.ad}) verisi güvenilmez bulundu, karara katılmıyor.`, 'uyari');
+          this.olay(`${v.kisa}-${v.no} şamandırasının verisi kural kontrolünden geçemedi; karar eksik veriyle veriliyor.`, 'bilgi');
+        }
+      }
+      this.isaretli = haric;
+      this.haric = haric;
+      this.kurallar = kurallar;
 
-      const esik = this.ilkAlarmGunu === null ? TREND_GUN : TEKRAR_GUN;
-      if (ham && this.trend >= esik) {
-        this.durum = 'acil';
-        this.mudahale = MUDAHALE_SURESI;
-        this.pompa = !aktuatorBozuk;
-        this.vana = !aktuatorBozuk;
+      // 3) Analiz modülleri + merkezi karar
+      const simdi = riskHesapla(d, haric);
+      // 4) 24/48/72 saatlik tahmin: son 3 günün eğilimiyle
+      const son = this.olcumler.slice(-6);
+      const tahmin = [1, 2, 3].map((h) => {
+        const p = {};
+        for (const v of DEGISKENLER) {
+          const e = egim(son.map((o) => [o.t, o.d[v.k]]));
+          p[v.k] = clamp(d[v.k] + e * h, v.min, v.max);
+        }
+        return riskHesapla(p, haric).risk;
+      });
+      this.karar = { risk: simdi.risk, alt: simdi.alt, etk: simdi.etk, kapsam: simdi.kapsam, tahmin };
+
+      // 5) Tahmin doğruluğu: zamanı gelen eski tahminleri gerçekleşen riskle karşılaştır
+      const gRisk = this.gercekRisk();
+      this.tahminler = this.tahminler.filter((x) => {
+        if (x.hedef > this.t + 1e-6) return true;
+        const dg = this.dogruluk[x.ufuk];
+        dg.n++;
+        dg.hata += Math.abs(x.tahmin - gRisk);
+        if (sinif(x.tahmin) === sinif(gRisk)) dg.isabet++;
+        return false;
+      });
+      tahmin.forEach((r, i) => this.tahminler.push({ hedef: this.t + i + 1, ufuk: i + 1, tahmin: r }));
+
+      // 6) Uyarı kararı: tahmin iki ardışık ölçümde yüksek riske ulaşırsa ekiplere haber verilir
+      const tepe = Math.max(simdi.risk, ...tahmin);
+      if (tepe >= RISK.YUKSEK) { this.yuksekSay++; this.dusukSay = 0; }
+      else { this.yuksekSay = 0; this.dusukSay = tepe < RISK.KALDIR ? this.dusukSay + 1 : 0; }
+
+      const f = (r) => `%${Math.round(r)}`;
+      this.yaz(`[ÖLÇÜM · ${zaman}] ${DEGISKENLER.map((v) => `${v.kisa}-${v.no} ${d[v.k].toFixed(v.d)}${v.birim}`).join(' | ')}`, 'rapor');
+      const eksik = haric.size ? ` · eksik: ${[...haric].map((k) => DEGISKENLER.find((v) => v.k === k).kisa).join(', ')}` : '';
+      this.yaz(`[YZ] Risk ${f(simdi.risk)} · 24 sa ${f(tahmin[0])} · 48 sa ${f(tahmin[1])} · 72 sa ${f(tahmin[2])} → ${{ yuksek: 'YÜKSEK', orta: 'ORTA', dusuk: 'DÜŞÜK' }[sinif(tepe)]}${eksik}`, sinif(tepe) === 'yuksek' ? 'acil' : sinif(tepe) === 'orta' ? 'uyari' : 'iyi');
+
+      if (!this.uyari && this.yuksekSay >= 2) {
+        this.uyari = true;
+        const ilk = simdi.risk >= RISK.YUKSEK ? 'Şu anda' : `${(tahmin.findIndex((r) => r >= RISK.YUKSEK) + 1) * 24} saat içinde`;
+        const etkenler = this.etkenler(simdi).slice(0, 3).join(', ');
         if (this.ilkAlarmGunu === null) {
           this.ilkAlarmGunu = this.t;
-          this.olay(`Kuluçka evresi 3 günlük trendle doğrulandı; ekibe GPS koordinatlı haber verildi (müsilaj indeksi ${this.M.toFixed(0)}).`, 'acil');
+          this.olay(`Erken uyarı: ${ilk.toLocaleLowerCase('tr')} yüksek müsilaj riski. Ekiplere haber verildi (müsilaj indeksi ${this.M.toFixed(0)}, gözle görülmüyor).`, 'acil');
         }
-        if (!this.acilAktif) {
-          this.acilAktif = true;
-          this.yaz('!'.repeat(70), 'acil');
-          this.yaz('🚨 [ACİL DURUM - EKİBE HABER VERİLDİ] 🚨', 'acil');
-          this.yaz(`İSTASYON ID : ${this.istasyon.id} | DERİNLİK: ${derinlik.toFixed(1)}m | KONUM: ${this.istasyon.konum}`, 'acil');
-          this.yaz('TEŞHİS      : Kuluçka Evresindeki Müsilaj (Deniz Salyası) Kümelenmesi — 3 günlük trend doğrulandı', 'acil');
-          this.yaz(`ANOMALİ     : Sıcaklık: ${sicaklik.toFixed(1)}°C | Azot: ${azot.toFixed(1)}µmol/L | DO: ${oksijen.toFixed(1)}mg/L`, 'acil');
-          this.yaz('AKSİYON     : USV-01 otonom rota oluşturdu → şamandıra koordinatına seyir', 'acil');
-          this.yaz('AKSİYON     : Santrifüj Filtre / Biyoremediasyon Pompaları DEVREDE (Röle: AÇIK)', 'acil');
-          this.yaz('AKSİYON     : Hedefli Bakteri Dozaj Vanası AÇILDI (Servo: 90°)', 'acil');
-          this.yaz('!'.repeat(70), 'acil');
-        } else {
-          this.yaz('🚨 [MÜDAHALE SÜRÜYOR] USV-01 bölgede: santrifüj filtre ve bakteri dozajı çalışıyor.', 'acil');
-        }
-        if (aktuatorBozuk) {
-          this.yaz('[SİSTEM HATASI]: USV-01 / röle / servo geri bildirimi yok! Müdahale başlatılamadı.', 'hata');
-        }
-        return;
+        this.yaz('!'.repeat(70), 'acil');
+        this.yaz('⚠ [ERKEN UYARI - EKİPLERE HABER VERİLDİ] ⚠', 'acil');
+        this.yaz(`BÖLGE     : ${bolge} | ${this.istasyon.konum}`, 'acil');
+        this.yaz(`TAHMİN    : ${ilk} yüksek müsilaj riski (72 sa: ${f(tahmin[2])})`, 'acil');
+        this.yaz(`ETKENLER  : ${etkenler}`, 'acil');
+        this.yaz('DURUM     : Müsilaj yüzeyde görülmüyor; koşullar oluşuma uygun hâle geliyor', 'acil');
+        this.yaz(this.onlem ? 'ÖNERİ     : Bölgeyi sık izleyin, kıyı deşarjlarını denetleyin, kümeleri toplayın, numune alın' : 'ÖNERİ     : Bölgeyi sık izleyin, numune alın', 'acil');
+        this.yaz('!'.repeat(70), 'acil');
+        if (this.onlem) this.yaz('[EKİP] Ekip teknesi bölgeye yönlendirildi; kıyı deşarjları denetleniyor.', 'bilgi');
+        else this.yaz('[EKİP] Uyarı iletildi; bu senaryoda önlem alınmıyor.', 'uyari');
+      } else if (this.uyari && this.dusukSay >= 4) {
+        this.uyari = false;
+        this.ekipKalan = 2;
+        this.yaz(`[UYARI KALDIRILDI · ${zaman}] Risk 2 gündür orta düzeyin altında. Ekip 2 gün daha bölgede kalacak.`, 'iyi');
+        this.olay('Risk düştü; uyarı kaldırıldı.', 'iyi');
       }
+      this.durum = this.uyari ? 'yuksek' : sinif(tepe);
+    }
 
-      this.acilAktif = false;
-      if (this.mudahale > 0 && !aktuatorBozuk) {
-        this.durum = 'acil';
-        this.yaz(`[MÜDAHALE] USV-01 dozajı tamamlıyor… (kalan ${this.mudahale.toFixed(1)} gün)`, 'bilgi');
-        return;
-      }
-      this.pompa = false;
-      this.vana = false;
-
-      if (ham) {
-        this.durum = 'dogrulama';
-        this.yaz(`[TREND FİLTRESİ] Kuluçka şüphesi: risk ${this.trend.toFixed(1)}/${esik} gündür kesintisiz sürüyor, doğrulanıyor...`, 'uyari');
-      } else if (azot > ESIK.AZOT || sicaklik > ESIK.SICAKLIK) {
-        this.durum = 'uyari';
-        this.yaz('⚠ [SİSTEM UYARISI] Ötrofikasyon Riski Yükseliyor! Parametreler İzleniyor...', 'uyari');
-      } else {
-        this.durum = 'stabil';
-        this.yaz('✅ [SİSTEM DURUMU] Ekosistem Stabil. Otonom Üniteler Beklemede.', 'iyi');
-      }
+    // Riske en çok katkı veren modüller
+    etkenler(r) {
+      const ad = { sicaklik: 'yüksek sıcaklık', ph: 'yükselen pH', azot: 'yüksek azot', fosfor: 'yüksek fosfat', oksijen: 'düşen çözünmüş oksijen' };
+      const liste = DEGISKENLER.filter((v) => r.alt[v.k] != null).map((v) => [ad[v.k], AGIRLIK[v.k] * r.alt[v.k]]);
+      if (r.etk != null) liste.push(['sıcaklık × azot etkileşimi', ETKILESIM_AGIRLIK * r.etk]);
+      return liste.sort((a, b) => b[1] - a[1]).map((x) => x[0]);
     }
 
     kaydet() {
-      this.gecmis.push({ t: this.t, T: this.T, N: this.N, DO: this.DO, M: this.M, A: this.A });
+      this.gecmis.push({
+        t: this.t, T: this.T, N: this.N, P: this.P, DO: this.DO, pH: this.pH, M: this.M, A: this.A,
+        risk: this.karar ? this.karar.risk : null, gRisk: this.gercekRisk(),
+      });
     }
 
     ilerle(gun, env) {
@@ -706,35 +887,39 @@
         this.fizik(dt, env);
         this.t += dt;
         kalan -= dt;
-        if (this.mudahale > 0) this.mudahale = Math.max(0, this.mudahale - dt);
-        if (this.t >= this.sonrakiKontrol) {
-          this.sonrakiKontrol += KONTROL_PERIYODU;
-          this.kontrol();
+        if (this.t >= this.sonrakiOlcum - 1e-9) {
+          this.sonrakiOlcum += ADIM;
+          this.olcum();
         }
         const son = this.gecmis[this.gecmis.length - 1];
         if (this.t - son.t >= 0.25) this.kaydet();
       }
     }
 
-    // Simülasyon sürerken devre kurulumu/arıza değiştirilebilir
+    // Simülasyon sürerken sistem kurulabilir, kaldırılabilir ya da arızalandırılabilir
     modDegistir(mod, ariza) {
       this.mod = mod;
       if (ariza) this.ariza = ariza;
-      const kes = mod === 'yok' || (mod === 'arizali' && this.ariza !== 'sensor');
-      if (kes) {
-        this.pompa = false; this.vana = false; this.mudahale = 0; this.acilAktif = false;
+      this.olcumler = [];
+      this.isaretli = new Set();
+      this.yuksekSay = 0;
+      this.dusukSay = 0;
+      if (mod === 'yok') {
+        this.durum = 'kapali'; this.okuma = null; this.karar = null; this.kurallar = []; this.uyari = false; this.ekipKalan = 0;
+      } else if (this.arizaVar('iletisim')) {
+        this.durum = 'veri_yok'; this.okuma = null; this.karar = null; this.uyari = false; this.ekipKalan = 0;
+      } else if (this.durum === 'kapali' || this.durum === 'veri_yok') {
+        this.durum = 'dusuk';
       }
-      if (mod === 'yok') { this.durum = 'kapali'; this.okuma = null; this.trend = 0; }
-      else if (this.durum === 'kapali') this.durum = 'stabil';
     }
   }
 
-  root.MaviKalkan = { Tank, ESIK, YUZEY_ESIGI, TREND_GUN, evre, doygunOksijen, clamp };
+  root.MaviKalkan = { Tank, DEGISKENLER, MODULLER, AGIRLIK, ETKILESIM_AGIRLIK, RISK, YUZEY_ESIGI, ADIM, DESARJ_CARPAN, TOPLAMA, riskHesapla, sinif, saat, evre, doygunOksijen, clamp };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>
 (() => {
-  const { Tank, ESIK, YUZEY_ESIGI, TREND_GUN, evre, clamp } = window.MaviKalkan;
+  const { Tank, DEGISKENLER, MODULLER, AGIRLIK, ETKILESIM_AGIRLIK, RISK, YUZEY_ESIGI, sinif, evre, clamp } = window.MaviKalkan;
   const SURE = 75;          // gün
   const GUN_SN = 1.5;       // 1× hızda saniyede simüle edilen gün
   const AZ_HAREKET = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -742,14 +927,18 @@
   const css = (ad) => getComputedStyle(document.documentElement).getPropertyValue(ad).trim();
   const RENK = { mavi: css('--mavi'), kritik: css('--kritik'), uyari: css('--uyari'), iyi: css('--iyi'), cizgi: css('--cizgi'), soluk: css('--soluk'), sonuk: css('--sonuk'), salya: css('--salya'), ink: css('--ink'), maviAcik: css('--mavi-acik') };
   const gunF = (t) => t.toFixed(1).replace('.', ',');
+  const sayi = (v, d) => v.toFixed(d).replace('.', ',');
+  const yuzde = (r) => (r == null ? '—' : `%${Math.round(r)}`);
+  const SINIF_AD = { yuksek: 'Yüksek risk', orta: 'Orta risk', dusuk: 'Düşük risk', yok: 'Veri yok' };
+  const SINIF_CIP = { yuksek: 'kritik', orta: 'uyari', dusuk: 'iyi', yok: '' };
 
   const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-  // Gerçek değerler: kaynaklar sayfadaki "Denizlerin gerçek değerleri" tablosunda.
+// Gerçek değerler: kaynaklar sayfadaki "Denizlerin gerçek değerleri" tablosunda.
   // sst: aylık ortalama yüzey suyu sıcaklığı (°C); Şubat/Ağustos kaynaktan, ara aylar yaklaşık.
   const DENIZLER = {
     marmara: {
       ad: 'Marmara Denizi', istasyon: { id: '#NODE-MARMARA-04', ad: 'İzmit Körfezi', konum: '40.7350° K, 29.7500° D' },
-      S: 23, N: 9, sst: [9.5, 8.8, 9.2, 11.5, 16, 21.5, 24.5, 25, 23, 19, 15, 11.5],
+      S: 23, N: 9, pH: 8.1, sst: [9.5, 8.8, 9.2, 11.5, 16, 21.5, 24.5, 25, 23, 19, 15, 11.5],
       su: [[34, 96, 140], [12, 46, 80], [3, 14, 30]], serit: '#2f7fa8',
       gercek: {
         tuzluluk: 'Üst tabaka 23 ± 2 psu; 25 m altında Akdeniz kökenli 38,5 psu, keskin tabakalaşma',
@@ -770,7 +959,7 @@
     },
     karadeniz: {
       ad: 'Karadeniz', istasyon: { id: '#NODE-KARADENIZ-01', ad: 'Trabzon · Ganita sahili', konum: '41.0050° K, 39.7350° D' },
-      S: 17.5, N: 8.5, sst: [10.5, 9, 9.2, 11, 15.5, 21.5, 25.5, 27, 25, 21, 16.5, 12.5],
+      S: 17.5, N: 8.5, pH: 8.3, sst: [10.5, 9, 9.2, 11, 15.5, 21.5, 25.5, 27, 25, 21, 16.5, 12.5],
       su: [[22, 72, 104], [8, 32, 58], [2, 9, 20]], serit: '#1d5c7c',
       yukNot: 'Tahmin: Trabzon kıyı suyunda doğrudan ölçüm bulunamadı. Dere suyu (≈ 32 µmol/L) ile açık deniz (≈ 0,6 µmol/L) yaklaşık %25 karışımıyla hesaplandı; liman içi, dere ağzı ve atık su etkisi.',
       gercek: {
@@ -793,7 +982,7 @@
     },
     ege: {
       ad: 'Ege Denizi', istasyon: { id: '#NODE-EGE-02', ad: 'İzmir Körfezi (orta)', konum: '38.4700° K, 26.9800° D' },
-      S: 38.5, N: 6, sst: [11, 10.7, 12, 14.5, 18.5, 23, 26.2, 26.2, 24, 20.5, 16.5, 13],
+      S: 38.5, N: 6, pH: 8.15, sst: [11, 10.7, 12, 14.5, 18.5, 23, 26.2, 26.2, 24, 20.5, 16.5, 13],
       su: [[30, 102, 172], [10, 44, 96], [3, 12, 32]], serit: '#2f86c8',
       gercek: {
         tuzluluk: '≈ 38–39 psu (açık Ege)',
@@ -813,7 +1002,7 @@
     },
     akdeniz: {
       ad: 'Akdeniz', istasyon: { id: '#NODE-AKDENIZ-03', ad: 'Mersin Körfezi', konum: '36.7500° K, 34.6500° D' },
-      S: 39, N: 3, sst: [17.5, 17, 17.5, 19, 22.5, 26, 28.5, 29.5, 28, 25, 21.5, 19],
+      S: 39, N: 3, pH: 8.2, sst: [17.5, 17, 17.5, 19, 22.5, 26, 28.5, 29.5, 28, 25, 21.5, 19],
       su: [[26, 120, 196], [10, 54, 116], [3, 14, 38]], serit: '#2a9ad6',
       gercek: {
         tuzluluk: '≈ 39 psu; Levant yüzey suyu yazın daha tuzlu ve sıcak',
@@ -831,13 +1020,27 @@
     },
   };
   const ENV = {};
-  const durum = { sekme: 'karsi', oynuyor: true, hiz: 2, bitti: { tek: false, karsi: false }, odak: 1, deniz: 'marmara', ay: 6 };
-  const tek = new Tank('calisiyor', 'sensor');
-  const karsi = [new Tank('yok'), new Tank('calisiyor'), new Tank('arizali', 'sensor')];
-  const KARSI_AD = ['Devre yok', 'Devre çalışıyor', 'Devre arızalı'];
+  const durum = { sekme: 'karsi', oynuyor: true, hiz: 2, bitti: { tek: false, karsi: false }, odak: 1, deniz: 'marmara', ay: 6, ariza: 'iletisim', onlem: true, ufuk: 0 };
+  const tek = new Tank('calisiyor', 'iletisim');
+  const karsi = [new Tank('yok'), new Tank('calisiyor'), new Tank('arizali', 'iletisim')];
+  const KARSI_AD = ['Mavi Kalkan yok', 'Mavi Kalkan çalışıyor', 'Mavi Kalkan arızalı'];
+  const KARSI_ALT = ['Doğal süreç', 'Uyarı + ekip', ''];
   const SERI_RENK = [RENK.kritik, RENK.mavi, RENK.uyari];
-  const MOD_AD = { yok: 'Devre yok', calisiyor: 'Devre çalışıyor', arizali: 'Devre arızalı' };
-  const ARIZA_AD = { sensor: 'ÇO sensörü takılı', aktuator: 'USV / röle / servo yanıt vermiyor', guc: 'Güç ve iletişim kesik' };
+  const MOD_AD = { yok: 'Mavi Kalkan yok', calisiyor: 'Mavi Kalkan çalışıyor', arizali: 'Mavi Kalkan arızalı' };
+  const ARIZA_AD = { iletisim: 'İletişim kesik', kalibrasyon: 'Azot şamandırası düşük okuyor', sensor: 'ÇO şamandırası takılı' };
+
+  // Risk haritası için dört şamandıra grubu; A grubu karşılaştırmadaki "çalışıyor" senaryosudur
+  const BOLGELER = [
+    { kod: 'A', ad: null, carpN: 1, dT: 0, x: 0.26, y: 0.6, tank: karsi[1] },
+    { kod: 'B', ad: 'Dere ağzı', carpN: 1.3, dT: 0.2, x: 0.66, y: 0.7, tank: new Tank('calisiyor') },
+    { kod: 'C', ad: 'Kıyıdan 2 km', carpN: 0.6, dT: -0.4, x: 0.46, y: 0.38, tank: new Tank('calisiyor') },
+    { kod: 'D', ad: 'Açık deniz · 5 km', carpN: 0.3, dT: -0.8, x: 0.76, y: 0.16, tank: new Tank('calisiyor') },
+  ];
+  function bolgeEnv(b) {
+    if (b.kod === 'A') return ENV;
+    return { ...ENV, T: ENV.T + b.dT, N: ENV.N * b.carpN, istasyon: { id: `${ENV.istasyon.id}-${b.kod}`, ad: b.ad, konum: ENV.istasyon.konum } };
+  }
+  const tumTanklar = () => [tek, ...karsi, ...BOLGELER.slice(1).map((b) => b.tank)];
 
   // ------------------------------------------------------------------ Sahne
   const TAM = Math.PI * 2;
@@ -846,6 +1049,7 @@
   const rgb = (c) => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
   const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
   const SALYA = [226, 210, 160];
+  const SAMANDIRA_RENK = ['#e9c34a', '#ef8a5b', '#7fd18b', '#c58bf2', '#5fc4f0'];
   const yumusak = (x) => x * x * (3 - 2 * x);
 
   class Sahne {
@@ -867,8 +1071,6 @@
     sifirla() {
       this.baliklar = Array.from({ length: 9 }, () => this.yeniBalik(true));
       this.olular = [];
-      this.kabarcik = [];
-      this.bakteri = [];
       this.balikSayisi = 9;
     }
     yeniBalik(icerde) {
@@ -897,7 +1099,7 @@
       const dalga = (x) => yuzey + amp * (Math.sin(x * 0.021 / s + z * 1.3) * 0.7 + Math.sin(x * 0.052 / s - z * 0.85) * 0.35);
       const dip = (x) => H * 0.89 + Math.sin(x / W * TAM * 1.2 + this.f[0]) * H * 0.022 + Math.sin(x / W * TAM * 3.1 + this.f[1]) * H * 0.01;
       const derin = (n, x) => { const y0 = dalga(x) + 4 * s, y1 = dip(x) - 4 * s; return y0 + (y1 - y0) * n; };
-      const geo = { s, dalga, dip, derin, yuzey, z, bx: W * 0.76 };
+      const geo = { s, dalga, dip, derin, yuzey, z };
 
       // Gökyüzü: gün batımı, sunumdaki gece denizi
       let gr = g.createLinearGradient(0, 0, 0, yuzey);
@@ -1000,161 +1202,125 @@
         }
       }
 
-      if (k.devreVar()) this.istasyonAlt(k, geo);
-      this.usvAlt(k, geo, dt);
+      if (k.sistemVar()) this.grupAlt(k, geo);
+      this.ekipAlt(k, geo);
       this.balik(k, geo, dt);
       if (mat > 0) this.tabaka(geo, mat, W);
-      this.usvUst(k, geo);
-      if (k.devreVar()) this.istasyonUst(k, geo);
+      this.ekipUst(k, geo);
+      if (k.sistemVar()) this.grupUst(k, geo);
       if (this.etiket && W > 520) this.etiketler(k, geo);
     }
 
-    istasyonAlt(k, { s, dalga, derin, z, bx }) {
+    grupX(i) { return this.W * (0.55 + i * 0.085); }
+
+    ledRenk(k, v, i, z) {
+      if (k.arizaVar('iletisim')) return '#2a3242';
+      if (k.haric.has(v.k)) return Math.sin(z * 8) > 0 ? RENK.kritik : '#401010';
+      return Math.floor(z * 2.5) % 5 === i ? RENK.maviAcik : RENK.iyi;
+    }
+
+    // Her şamandıranın sensörü kendi değişkenine uygun derinlikte asılı
+    grupAlt(k, { s, dalga, derin, z }) {
       const g = this.g;
-      const by = dalga(bx);
-      const guc = k.arizaVar('guc');
-      g.strokeStyle = 'rgba(200,210,225,0.55)'; g.lineWidth = 1.2 * s;
-      g.beginPath(); g.moveTo(bx, by + 8 * s); g.lineTo(bx + 3 * s, derin(0.93, bx)); g.stroke();
-      const dugumler = [0.38, 0.62, 0.86];
-      const sira = Math.floor(z * 3) % 3; // 100 ms sıralı okuma (time multiplexing)
-      dugumler.forEach((n, i) => {
-        const x = bx + 3 * s * n, y = derin(n, bx);
-        g.fillStyle = '#cdd6e4';
-        g.fillRect(x - 3.5 * s, y - 8 * s, 7 * s, 16 * s);
-        let led = RENK.iyi;
-        if (guc) led = '#2a3242';
-        else if (k.arizaVar('sensor') && i === 2) led = (Math.sin(z * 8) > 0) ? RENK.kritik : '#401010';
-        else if (i === sira) led = RENK.maviAcik;
-        g.fillStyle = led; g.beginPath(); g.arc(x, y - 3 * s, 2 * s, 0, TAM); g.fill();
+      const derinlik = [0.12, 0.3, 0.5, 0.62, 0.88];
+      DEGISKENLER.forEach((v, i) => {
+        const x = this.grupX(i), by = dalga(x), py = derin(derinlik[i], x);
+        g.strokeStyle = 'rgba(200,210,225,0.5)'; g.lineWidth = 1 * s;
+        g.beginPath(); g.moveTo(x, by + 5 * s); g.lineTo(x, py - 7 * s); g.stroke();
+        g.fillStyle = '#cdd6e4'; g.fillRect(x - 3 * s, py - 7 * s, 6 * s, 14 * s);
+        g.fillStyle = this.ledRenk(k, v, i, z); g.beginPath(); g.arc(x, py - 2 * s, 1.8 * s, 0, TAM); g.fill();
       });
     }
 
-    istasyonUst(k, { s, dalga, z, bx }) {
+    grupUst(k, { s, dalga, z }) {
       const g = this.g;
-      const by = dalga(bx);
-      const guc = k.arizaVar('guc');
-      // gövde
-      g.fillStyle = '#e9c34a';
-      g.beginPath(); g.ellipse(bx, by + 2 * s, 16 * s, 9 * s, 0, 0, TAM); g.fill();
-      g.fillStyle = '#f4f1e6'; g.fillRect(bx - 16 * s, by - 1 * s, 32 * s, 3 * s);
-      // direk + kamera + anten
-      g.strokeStyle = '#cfd6e2'; g.lineWidth = 2 * s;
-      g.beginPath(); g.moveTo(bx, by - 6 * s); g.lineTo(bx, by - 30 * s); g.stroke();
-      g.fillStyle = '#2b3446'; g.fillRect(bx - 6 * s, by - 18 * s, 8 * s, 6 * s);
-      g.lineWidth = 1 * s; g.beginPath(); g.moveTo(bx + 4 * s, by - 30 * s); g.lineTo(bx + 4 * s, by - 40 * s); g.stroke();
-      // LED
-      const yanip = Math.sin(z * 7) > 0;
-      let led = '#2a3242';
-      if (!guc) {
-        if (k.durum === 'stabil') led = RENK.iyi;
-        else if (k.durum === 'uyari') led = RENK.uyari;
-        else if (k.durum === 'dogrulama') led = yanip ? RENK.uyari : '#5a4210';
-        else if (k.durum === 'acil') led = yanip ? RENK.kritik : '#4a1210';
-      }
-      g.fillStyle = led; g.beginPath(); g.arc(bx, by - 32 * s, 3.2 * s, 0, TAM); g.fill();
-      if (!guc && led !== '#2a3242') {
-        const gr = g.createRadialGradient(bx, by - 32 * s, 0, bx, by - 32 * s, 12 * s);
-        gr.addColorStop(0, led + '88'); gr.addColorStop(1, led + '00');
-        g.fillStyle = gr; g.beginPath(); g.arc(bx, by - 32 * s, 12 * s, 0, TAM); g.fill();
-      }
-      // Ekibe sinyal
-      if (k.durum === 'acil' && !guc) {
+      const xs = DEGISKENLER.map((_, i) => this.grupX(i));
+      const iletisim = k.arizaVar('iletisim');
+      // bölgesel ağ bağlantısı
+      g.setLineDash([3 * s, 4 * s]); g.lineWidth = 1;
+      g.strokeStyle = iletisim ? 'rgba(255,95,87,0.45)' : 'rgba(157,181,255,0.5)';
+      g.beginPath(); xs.forEach((x, i) => { const y = dalga(x) - 20 * s; if (i) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke();
+      g.setLineDash([]);
+      DEGISKENLER.forEach((v, i) => {
+        const x = xs[i], by = dalga(x);
+        g.fillStyle = SAMANDIRA_RENK[i];
+        g.beginPath(); g.ellipse(x, by + 1.5 * s, 9 * s, 5 * s, 0, 0, TAM); g.fill();
+        g.fillStyle = '#f4f1e6'; g.fillRect(x - 9 * s, by - 0.5 * s, 18 * s, 2 * s);
+        g.strokeStyle = '#cfd6e2'; g.lineWidth = 1.4 * s;
+        g.beginPath(); g.moveTo(x, by - 3 * s); g.lineTo(x, by - 18 * s); g.stroke();
+        g.fillStyle = this.ledRenk(k, v, i, z); g.beginPath(); g.arc(x, by - 20 * s, 2.4 * s, 0, TAM); g.fill();
+      });
+      // uyarı: ekiplere haber sinyali
+      const gx = xs[2], gy = dalga(gx) - 22 * s;
+      if (k.uyari && !iletisim) {
         g.strokeStyle = RENK.kritik; g.lineWidth = 1.4 * s;
         for (let i = 0; i < 3; i++) {
           const f = (z * 0.9 + i / 3) % 1;
           g.globalAlpha = 1 - f;
-          g.beginPath(); g.arc(bx + 4 * s, by - 40 * s, 6 * s + f * 26 * s, -Math.PI * 0.85, -Math.PI * 0.15); g.stroke();
+          g.beginPath(); g.arc(gx, gy, 6 * s + f * 28 * s, -Math.PI * 0.85, -Math.PI * 0.15); g.stroke();
         }
         g.globalAlpha = 1;
       }
-      if (guc) {
+      if (iletisim) {
         g.strokeStyle = RENK.kritik; g.lineWidth = 2 * s;
-        g.beginPath(); g.moveTo(bx - 10 * s, by - 44 * s); g.lineTo(bx + 14 * s, by - 22 * s); g.stroke();
+        g.beginPath(); g.moveTo(gx - 8 * s, gy - 14 * s); g.lineTo(gx + 8 * s, gy + 2 * s); g.moveTo(gx + 8 * s, gy - 14 * s); g.lineTo(gx - 8 * s, gy + 2 * s); g.stroke();
       }
     }
 
-    usvKonum(k, { s, bx, dalga }) {
-      const W = this.W;
-      const u = yumusak(clamp(k.usv.ilerleme, 0, 1));
-      const ux = (W + 70 * s) + ((bx - 78 * s) - (W + 70 * s)) * u;
+    ekipKonum(k, { s, dalga }) {
+      const u = yumusak(clamp(k.ekip.ilerleme, 0, 1));
+      const ux = -70 * s + (this.W * 0.34 + 70 * s) * u;
       return { ux, uy: dalga(ux) };
     }
 
-    usvAlt(k, geo, dt) {
+    // Ekip teknesi su kolonundaki kümeleri ağla toplar
+    ekipAlt(k, geo) {
+      if (!k.ekipBolgede()) return;
       const g = this.g, { s, derin, z } = geo;
-      const aktif = k.usvGorevde() && k.pompa;
-      const dozaj = k.usvGorevde() && k.vana;
-      if (k.usv.ilerleme > 0) {
-        const { ux, uy } = this.usvKonum(k, geo);
-        if (aktif) {
-          // santrifüj filtre hortumu kuluçkaya iner
-          const hy = derin(0.82, ux);
-          g.strokeStyle = '#c3ccd9'; g.lineWidth = 2.4 * s;
-          g.beginPath(); g.moveTo(ux + 8 * s, uy + 4 * s); g.bezierCurveTo(ux + 22 * s, uy + 60 * s, ux - 10 * s, hy - 40 * s, ux + 6 * s, hy); g.stroke();
-          g.fillStyle = '#c3ccd9'; g.fillRect(ux + 1 * s, hy, 10 * s, 4 * s);
-          if (Math.random() < dt * 30) this.kabarcik.push({ x: ux + rnd(0, 12) * s, y: hy, v: rnd(30, 60) * s, p: rnd(0, 6), r: rnd(1, 2.6) * s });
-          if (k.M > 2) {
-            g.fillStyle = rgba(SALYA, 0.8);
-            for (let i = 0; i < 4; i++) {
-              const t = ((z * 0.8 + i / 4) % 1), u = 1 - t;
-              const x = u * u * u * (ux + 6 * s) + 3 * u * u * t * (ux - 10 * s) + 3 * u * t * t * (ux + 22 * s) + t * t * t * (ux + 8 * s);
-              const y = u * u * u * hy + 3 * u * u * t * (hy - 40 * s) + 3 * u * t * t * (uy + 60 * s) + t * t * t * (uy + 4 * s);
-              g.beginPath(); g.arc(x, y, 1.6 * s, 0, TAM); g.fill();
-            }
-          }
-        }
-        if (dozaj && Math.random() < dt * 60) {
-          this.bakteri.push({ x: ux - 18 * s, y: uy + 6 * s, vx: rnd(-26, 26) * s, vy: rnd(12, 40) * s, life: rnd(2.5, 4.5), yas: 0 });
+      const { ux, uy } = this.ekipKonum(k, geo);
+      const ny = derin(0.55, ux - 50 * s);
+      const a1 = [ux - 22 * s, uy + 3 * s], a2 = [ux - 30 * s, uy + 3 * s];
+      const b1 = [ux - 44 * s, ny - 24 * s], b2 = [ux - 74 * s, ny];
+      g.strokeStyle = 'rgba(220,230,240,0.55)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(...a1); g.lineTo(...b1); g.moveTo(...a2); g.lineTo(...b2); g.lineTo(...b1); g.stroke();
+      g.strokeStyle = 'rgba(220,230,240,0.25)';
+      for (let i = 1; i < 6; i++) {
+        const t = i / 6;
+        g.beginPath();
+        g.moveTo(a1[0] + (b1[0] - a1[0]) * t, a1[1] + (b1[1] - a1[1]) * t);
+        g.lineTo(a2[0] + (b2[0] - a2[0]) * t, a2[1] + (b2[1] - a2[1]) * t);
+        g.stroke();
+      }
+      if (k.M > 2) {
+        g.fillStyle = rgba(SALYA, 0.85);
+        for (let i = 0; i < 4; i++) {
+          const t = (z * 0.5 + i / 4) % 1;
+          const x = (b1[0] + b2[0]) / 2 + ((a1[0] + a2[0]) / 2 - (b1[0] + b2[0]) / 2) * t;
+          const y = (b1[1] + b2[1]) / 2 + ((a1[1] + a2[1]) / 2 - (b1[1] + b2[1]) / 2) * t;
+          g.beginPath(); g.arc(x, y, 2 * s, 0, TAM); g.fill();
         }
       }
-      // kabarcıklar
-      g.fillStyle = 'rgba(210,230,255,0.55)';
-      this.kabarcik = this.kabarcik.filter((b) => {
-        b.y -= b.v * dt; b.x += Math.sin(z * 4 + b.p) * 0.3;
-        if (b.y < geo.dalga(b.x) + 2) return false;
-        g.beginPath(); g.arc(b.x, b.y, b.r, 0, TAM); g.fill();
-        return true;
-      });
-      // bakteri dozu
-      this.bakteri = this.bakteri.filter((b) => {
-        b.yas += dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= 0.99; b.vy *= 0.985;
-        if (b.yas > b.life) return false;
-        const a = 0.75 * (1 - b.yas / b.life);
-        const gr = g.createRadialGradient(b.x, b.y, 0, b.x, b.y, 4 * s);
-        gr.addColorStop(0, `rgba(110,240,230,${a})`); gr.addColorStop(1, 'rgba(110,240,230,0)');
-        g.fillStyle = gr; g.beginPath(); g.arc(b.x, b.y, 4 * s, 0, TAM); g.fill();
-        return true;
-      });
-      if (this.bakteri.length > 320) this.bakteri.splice(0, this.bakteri.length - 320);
     }
 
-    usvUst(k, geo) {
+    ekipUst(k, geo) {
+      if (k.ekip.ilerleme <= 0) return;
       const g = this.g, { s, z } = geo;
-      if (k.usv.ilerleme <= 0) return;
-      const { ux, uy } = this.usvKonum(k, geo);
-      const hareket = k.usv.durum === 'yolda' || k.usv.durum === 'donuyor';
+      const { ux, uy } = this.ekipKonum(k, geo);
+      const hareket = k.ekip.durum === 'yolda' || k.ekip.durum === 'donuyor';
       if (hareket) {
         g.strokeStyle = 'rgba(235,242,255,0.6)'; g.lineWidth = 1.2 * s;
-        const yon = k.usv.durum === 'yolda' ? 1 : -1;
-        for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(ux + yon * (36 + i * 10) * s, uy + (1 + i) * s); g.lineTo(ux + yon * (56 + i * 16) * s, uy + (1 + i) * s); g.stroke(); }
+        const yon = k.ekip.durum === 'yolda' ? -1 : 1;
+        for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(ux + yon * (32 + i * 10) * s, uy + (1 + i) * s); g.lineTo(ux + yon * (52 + i * 16) * s, uy + (1 + i) * s); g.stroke(); }
       }
-      // katamaran
-      g.fillStyle = '#e6ebf3';
-      g.beginPath(); g.roundRect(ux - 34 * s, uy - 3 * s, 68 * s, 6 * s, 3 * s); g.fill();
-      g.fillStyle = '#c4ccd8'; g.fillRect(ux - 28 * s, uy - 7 * s, 56 * s, 4 * s);
-      g.fillStyle = '#eef2f8'; g.beginPath(); g.roundRect(ux - 14 * s, uy - 18 * s, 26 * s, 11 * s, 2 * s); g.fill();
-      g.fillStyle = '#1b2436'; g.fillRect(ux - 11 * s, uy - 15 * s, 20 * s, 3 * s);
-      g.strokeStyle = '#cfd6e2'; g.lineWidth = 1.4 * s;
-      g.beginPath(); g.moveTo(ux, uy - 18 * s); g.lineTo(ux, uy - 28 * s); g.moveTo(ux - 5 * s, uy - 25 * s); g.lineTo(ux + 5 * s, uy - 25 * s); g.stroke();
-      g.fillStyle = RENK.mavi; g.fillRect(ux - 30 * s, uy - 2 * s, 14 * s, 2 * s);
-      // kıçtan su çıkışı
-      if (k.usvGorevde() && k.pompa) {
-        g.strokeStyle = 'rgba(235,245,255,0.7)'; g.lineWidth = 1.5 * s;
-        for (let i = 0; i < 3; i++) {
-          const f = (z * 2 + i / 3) % 1;
-          g.beginPath(); g.moveTo(ux + 34 * s, uy - 2 * s); g.quadraticCurveTo(ux + (40 + f * 10) * s, uy - 6 * s, ux + (44 + f * 14) * s, uy + 3 * s); g.stroke();
-        }
-      }
+      g.fillStyle = '#e8edf6';
+      g.beginPath(); g.moveTo(ux - 30 * s, uy - 4 * s); g.lineTo(ux + 32 * s, uy - 4 * s); g.lineTo(ux + 24 * s, uy + 5 * s); g.lineTo(ux - 26 * s, uy + 5 * s); g.closePath(); g.fill();
+      g.fillStyle = '#f08a3c'; g.fillRect(ux - 29 * s, uy - 4 * s, 60 * s, 2.5 * s);
+      g.fillStyle = '#f4f6fa'; g.fillRect(ux - 4 * s, uy - 15 * s, 18 * s, 11 * s);
+      g.fillStyle = '#1b2436'; g.fillRect(ux - 2 * s, uy - 13 * s, 14 * s, 3 * s);
+      g.strokeStyle = '#cfd6e2'; g.lineWidth = 1.2 * s;
+      g.beginPath(); g.moveTo(ux + 5 * s, uy - 15 * s); g.lineTo(ux + 5 * s, uy - 24 * s); g.stroke();
+      g.fillStyle = Math.sin(z * 6) > 0 ? '#ffb347' : '#6b4a1e';
+      g.beginPath(); g.arc(ux + 5 * s, uy - 25 * s, 2 * s, 0, TAM); g.fill();
     }
 
     balik(k, { s, derin, z }, dt) {
@@ -1223,7 +1389,7 @@
     }
 
     etiketler(k, geo) {
-      const g = this.g, { s, dalga, derin, dip, bx } = geo;
+      const g = this.g, { s, dalga, dip } = geo;
       g.font = '500 11.5px "IBM Plex Sans", system-ui, sans-serif';
       g.textBaseline = 'middle';
       const yaz = (metin, x, y, hiza, renk) => {
@@ -1234,18 +1400,27 @@
         g.fillStyle = renk || '#e8edf6';
         g.fillText(metin, x0 + 6, y + 0.5);
       };
-      if (k.devreVar()) {
-        yaz(`IP68 şamandıra · ${k.istasyon.id}`, bx + 22 * s, dalga(bx) - 56 * s, 'left');
-        yaz('Derin sensör hattı · ÇO, azot, fosfor, klorofil', bx - 12 * s, derin(0.62, bx), 'right');
+      if (k.sistemVar()) {
+        const x0 = this.grupX(0), x4 = this.grupX(4), orta = (x0 + x4) / 2;
+        yaz(`${k.istasyon.id} · 5 uzman şamandıra`, orta, dalga(orta) - 50 * s, 'center');
+        if (this.W > 700) {
+          g.font = '500 10px "IBM Plex Mono", monospace';
+          DEGISKENLER.forEach((v, i) => {
+            const x = this.grupX(i);
+            g.fillStyle = 'rgba(232,237,246,0.85)'; g.textAlign = 'center';
+            g.fillText(v.kisa, x, dalga(x) + 16 * s);
+          });
+          g.font = '500 11.5px "IBM Plex Sans", system-ui, sans-serif';
+        }
+        if (k.arizaVar('iletisim')) yaz('Veri merkeze iletilemiyor', orta, dalga(orta) - 74 * s, 'center', RENK.kritik);
+        else if (k.uyari) yaz('Ekiplere haber verildi', orta, dalga(orta) - 74 * s, 'center', RENK.kritik);
       }
-      if (k.usv.ilerleme > 0) {
-        const { ux, uy } = this.usvKonum(k, geo);
-        const durumYazi = { yolda: 'USV-01 · koordinata gidiyor', gorevde: 'USV-01 · santrifüj filtre + bakteri dozu', donuyor: 'USV-01 · limana dönüyor' }[k.usv.durum] || 'USV-01';
-        yaz(durumYazi, ux, uy - 42 * s, 'center', RENK.maviAcik);
+      if (k.ekip.ilerleme > 0) {
+        const { ux, uy } = this.ekipKonum(k, geo);
+        const metin = { yolda: 'Ekip teknesi · bölgeye gidiyor', gorevde: 'Ekip · kümeler toplanıyor, deşarjlar denetleniyor', donuyor: 'Ekip teknesi · dönüyor' }[k.ekip.durum] || 'Ekip teknesi';
+        yaz(metin, ux, uy - 38 * s, 'center', RENK.maviAcik);
       }
-      if (k.arizaVar('aktuator') && k.durum === 'acil') {
-        yaz('USV-01 yanıt vermiyor', this.W - 12, dalga(this.W - 80) - 30 * s, 'right', RENK.kritik);
-      }
+      if (k.uyari && !k.onlem) yaz('Uyarı verildi · önlem alınmıyor', 14, dalga(60) - 30 * s, 'left', RENK.uyari);
       const e = evre(k.M);
       if (e.kod === 'kulucka' || e.kod === 'askida') yaz(e.kod === 'kulucka' ? 'Kuluçka: müsilaj dipte birikiyor' : 'Müsilaj kümeleri yükseliyor', 14, dip(80) - 26 * s, 'left', RENK.salya);
       if (e.kod === 'yuzey') yaz('Deniz salyası tabakası', 14, dalga(60) + 30 * s, 'left', RENK.salya);
@@ -1262,22 +1437,24 @@
       <span class="cip hukum" data-hukum>İzleniyor</span>
       <div class="kart-alt">
         <div class="olcu"><span>Müsilaj</span><b data-m>0</b></div>
-        <div class="olcu"><span>ÇO mg/L</span><b data-do>0</b></div>
+        <div class="olcu"><span>Risk</span><b data-r>—</b></div>
         <div class="olcu"><span>Balık</span><b data-b>9/9</b></div>
       </div>`;
-    b.addEventListener('click', () => { durum.odak = i; kartEl.forEach((x, j) => x.setAttribute('aria-pressed', j === i ? 'true' : 'false')); terminalSifirla(); });
+    b.addEventListener('click', () => { durum.odak = i; kartEl.forEach((x, j) => x.setAttribute('aria-pressed', j === i ? 'true' : 'false')); terminalSifirla(); uiGuncelle(); });
     kartlarEl.appendChild(b);
     return b;
   });
   const sahneK = kartEl.map((b) => new Sahne(b.querySelector('canvas'), false));
   const sahneTek = new Sahne($('tekSahne'), true);
 
-  // ------------------------------------------------------------------ Göstergeler
+  // ------------------------------------------------------------------ Göstergeler (denizin gerçek durumu)
   const GOSTERGE = [
-    { a: 'T', ad: 'Sıcaklık', birim: '°C', min: 10, max: 32, esik: ESIK.SICAKLIK, yon: 1, d: 1 },
-    { a: 'N', ad: 'Azot (ÇAİ)', birim: 'µmol/L', min: 0, max: 20, esik: ESIK.AZOT, yon: 1, d: 1 },
-    { a: 'DO', ad: 'Çözünmüş O₂', birim: 'mg/L', min: 0, max: 10, esik: ESIK.OKSIJEN, yon: -1, d: 1 },
-    { a: 'M', ad: 'Müsilaj indeksi', birim: '/100', min: 0, max: 100, esik: YUZEY_ESIGI, yon: 1, d: 0 },
+    { a: 'T', ad: 'Sıcaklık', birim: '°C', min: 5, max: 32, d: 1, modul: 'sicaklik' },
+    { a: 'pH', ad: 'pH', birim: '', min: 7.6, max: 8.8, d: 2, modul: 'ph' },
+    { a: 'N', ad: 'Azot (ÇAİ)', birim: 'µmol/L', min: 0, max: 20, d: 1, modul: 'azot' },
+    { a: 'P', ad: 'Fosfat', birim: 'µmol/L', min: 0, max: 1.5, d: 2, modul: 'fosfor' },
+    { a: 'DO', ad: 'Çözünmüş O₂', birim: 'mg/L', min: 0, max: 10, d: 1, modul: 'oksijen' },
+    { a: 'M', ad: 'Müsilaj indeksi', birim: '/100', min: 0, max: 100, d: 0, esik: YUZEY_ESIGI },
   ];
   const gEl = GOSTERGE.map((m) => {
     const d = document.createElement('div');
@@ -1286,7 +1463,7 @@
       <div class="gosterge-deger"><span data-v>—</span><small>${m.birim}</small></div>
       <canvas aria-hidden="true"></canvas><div class="gosterge-not" data-n></div>`;
     $('gostergeler').appendChild(d);
-    return { kok: d, v: d.querySelector('[data-v]'), n: d.querySelector('[data-n]'), c: d.querySelector('canvas') };
+    return { v: d.querySelector('[data-v]'), n: d.querySelector('[data-n]'), c: d.querySelector('canvas') };
   });
 
   function tuvalHazirla(c) {
@@ -1301,10 +1478,12 @@
   function kivilcim(c, gecmis, m, renk, tmax) {
     const { g, w, h } = tuvalHazirla(c);
     if (w < 4) return;
-    const X = (t) => 2 + t / tmax * (w - 6);
-    const Y = (v) => h - 3 - (clamp(v, m.min, m.max) - m.min) / (m.max - m.min) * (h - 6);
-    g.setLineDash([3, 3]); g.strokeStyle = RENK.sonuk; g.lineWidth = 1;
-    g.beginPath(); g.moveTo(0, Y(m.esik)); g.lineTo(w, Y(m.esik)); g.stroke(); g.setLineDash([]);
+    const X = (t) => 2 + (t / tmax) * (w - 6);
+    const Y = (v) => h - 3 - ((clamp(v, m.min, m.max) - m.min) / (m.max - m.min)) * (h - 6);
+    if (m.esik != null) {
+      g.setLineDash([3, 3]); g.strokeStyle = RENK.sonuk; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(0, Y(m.esik)); g.lineTo(w, Y(m.esik)); g.stroke(); g.setLineDash([]);
+    }
     if (gecmis.length < 2) return;
     g.beginPath(); g.moveTo(X(gecmis[0].t), h);
     gecmis.forEach((p) => g.lineTo(X(p.t), Y(p[m.a])));
@@ -1321,19 +1500,17 @@
     if (w < 10) return;
     const sol = 36, sag = 12, ust = 12, alt = 26;
     const tmax = Math.max(SURE, Math.ceil(karsi[0].t / 15) * 15);
-    const X = (t) => sol + t / tmax * (w - sol - sag);
+    const X = (t) => sol + (t / tmax) * (w - sol - sag);
     const Y = (v) => ust + (1 - v / 100) * (h - ust - alt);
     g.font = '11px "IBM Plex Mono", monospace'; g.fillStyle = RENK.sonuk; g.textBaseline = 'middle'; g.textAlign = 'right';
     g.strokeStyle = RENK.cizgi; g.lineWidth = 1;
     [0, 25, 50, 75, 100].forEach((v) => { g.beginPath(); g.moveTo(sol, Y(v)); g.lineTo(w - sag, Y(v)); g.stroke(); g.fillText(String(v), sol - 6, Y(v)); });
     g.textAlign = 'center'; g.textBaseline = 'top';
     for (let t = 0; t <= tmax; t += 15) g.fillText(t === 0 ? '0' : `${t}. gün`, X(t), h - alt + 8);
-    // yüzey eşiği
     g.setLineDash([5, 4]); g.strokeStyle = RENK.salya; g.globalAlpha = 0.7;
     g.beginPath(); g.moveTo(sol, Y(YUZEY_ESIGI)); g.lineTo(w - sag, Y(YUZEY_ESIGI)); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
     g.fillStyle = RENK.salya; g.textAlign = 'left'; g.textBaseline = 'bottom';
     g.fillText('yüzeye çıkış eşiği', sol + 6, Y(YUZEY_ESIGI) - 3);
-    // erken uyarı çizgisi
     const c = karsi[1];
     if (c.ilkAlarmGunu !== null) {
       g.strokeStyle = RENK.mavi; g.setLineDash([2, 3]);
@@ -1356,51 +1533,181 @@
     }
   }
 
-  // ------------------------------------------------------------------ Hüküm ve bileşenler
+  // ------------------------------------------------------------------ Risk haritası
+  const ufukButon = [...document.querySelectorAll('.ufuklar button')];
+  ufukButon.forEach((b) => b.addEventListener('click', () => {
+    durum.ufuk = +b.dataset.ufuk;
+    ufukButon.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    haritaCiz();
+  }));
+  let desen = null;
+  function taramaDeseni(g) {
+    if (desen) return desen;
+    const c = document.createElement('canvas'); c.width = 8; c.height = 8;
+    const x = c.getContext('2d');
+    x.strokeStyle = 'rgba(4,7,13,0.6)'; x.lineWidth = 1.4;
+    x.beginPath(); x.moveTo(0, 8); x.lineTo(8, 0); x.moveTo(-2, 2); x.lineTo(2, -2); x.moveTo(6, 10); x.lineTo(10, 6); x.stroke();
+    desen = g.createPattern(c, 'repeat');
+    return desen;
+  }
+  const RISK_RENK = [[70, 201, 139], [240, 180, 60], [255, 95, 87]];
+  function riskRenk(r, a) {
+    const t = clamp((r - 20) / 60, 0, 1);
+    const c = t < 0.5 ? karis(RISK_RENK[0], RISK_RENK[1], t * 2) : karis(RISK_RENK[1], RISK_RENK[2], (t - 0.5) * 2);
+    return rgba(c, a);
+  }
+  function bolgeRisk(b) {
+    const k = b.tank.karar;
+    if (!k) return null;
+    return durum.ufuk === 0 ? k.risk : k.tahmin[durum.ufuk - 1];
+  }
+  function haritaCiz() {
+    const { g, w, h } = tuvalHazirla($('harita'));
+    if (w < 10) return;
+    const kara = (x) => h * (0.84 + 0.05 * Math.sin((x / w) * 6.5 + 0.8) + 0.025 * Math.sin((x / w) * 19));
+    g.fillStyle = '#071a2e'; g.fillRect(0, 0, w, h);
+    const noktalar = BOLGELER.map((b) => ({ x: b.x * w, y: b.y * h, r: bolgeRisk(b) })).filter((p) => p.r != null);
+    const olcumR = Math.min(w, h) * 0.16;
+    const hucre = Math.max(4, Math.round(w / 150));
+    const tarama = taramaDeseni(g);
+    if (noktalar.length) {
+      for (let x = 0; x < w; x += hucre) {
+        for (let y = 0; y < h; y += hucre) {
+          const cx = x + hucre / 2, cy = y + hucre / 2;
+          if (cy > kara(cx)) continue;
+          let pay = 0, payda = 0, en = Infinity;
+          for (const p of noktalar) {
+            const d = Math.hypot(cx - p.x, cy - p.y);
+            en = Math.min(en, d);
+            const a = 1 / Math.max(1, d * d);
+            pay += a * p.r; payda += a;
+          }
+          const r = pay / payda;
+          const olculen = en < olcumR;
+          g.fillStyle = riskRenk(r, olculen ? 0.85 : 0.5);
+          g.fillRect(x, y, hucre + 0.5, hucre + 0.5);
+          if (!olculen) { g.fillStyle = tarama; g.fillRect(x, y, hucre + 0.5, hucre + 0.5); }
+        }
+      }
+    } else {
+      g.fillStyle = RENK.soluk; g.font = '14px "IBM Plex Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('Henüz ölçüm yok', w / 2, h * 0.4);
+    }
+    // kara ve dere
+    g.beginPath(); g.moveTo(0, kara(0));
+    for (let x = 0; x <= w + 6; x += 6) g.lineTo(x, kara(x));
+    g.lineTo(w, h); g.lineTo(0, h); g.closePath();
+    g.fillStyle = '#18241e'; g.fill();
+    g.strokeStyle = '#4b6b5a'; g.lineWidth = 1.5; g.stroke();
+    const bx = BOLGELER[1].x * w;
+    g.strokeStyle = '#3d7ab0'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(bx + 40, h); g.quadraticCurveTo(bx + 10, h - (h - kara(bx)) * 0.5, bx + 4, kara(bx + 4)); g.stroke();
+    g.fillStyle = '#7f9c8b'; g.font = '11px "IBM Plex Mono", monospace'; g.textAlign = 'left'; g.textBaseline = 'bottom';
+    g.fillText('KIYI', 10, h - 6);
+    g.fillText('DERE', bx + 46, h - 6);
+    // şamandıra grupları
+    BOLGELER.forEach((b) => {
+      const px = b.x * w, py = b.y * h, r = bolgeRisk(b);
+      g.setLineDash([4, 4]); g.strokeStyle = 'rgba(232,237,246,0.5)'; g.lineWidth = 1;
+      g.beginPath(); g.arc(px, py, olcumR, 0, TAM); g.stroke(); g.setLineDash([]);
+      for (let i = 0; i < 5; i++) {
+        const a = -Math.PI / 2 + (i * TAM) / 5;
+        g.fillStyle = b.tank.karar ? SAMANDIRA_RENK[i] : '#4a5568';
+        g.beginPath(); g.arc(px + Math.cos(a) * 7, py + Math.sin(a) * 7, 3, 0, TAM); g.fill();
+      }
+      const metin = `${b.kod} · ${r == null ? 'veri yok' : yuzde(r)}`;
+      g.font = '600 12px "IBM Plex Mono", monospace';
+      const tw = g.measureText(metin).width + 14;
+      const lx = clamp(px - tw / 2, 4, w - tw - 4), ly = py - 30;
+      g.fillStyle = 'rgba(4,7,13,0.85)'; g.beginPath(); g.roundRect(lx, ly - 11, tw, 22, 4); g.fill();
+      g.fillStyle = r == null ? RENK.soluk : riskRenk(r, 1);
+      g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(metin, lx + 7, ly + 0.5);
+      if (b.tank.uyari) {
+        g.strokeStyle = RENK.kritik; g.lineWidth = 2;
+        g.beginPath(); g.arc(px, py, 14 + 3 * Math.sin(performance.now() / 200), 0, TAM); g.stroke();
+      }
+    });
+  }
+  function bolgeListe() {
+    $('bolgeListe').innerHTML = BOLGELER.map((b) => {
+      const k = b.tank, c = k.karar;
+      const s = c ? sinif(Math.max(c.risk, ...c.tahmin)) : 'yok';
+      const durumYazi = k.uyari ? 'Uyarı · ekiplere haber verildi' : SINIF_AD[s];
+      return `<li><b>${b.kod}</b><span>${b.kod === 'A' ? ENV.istasyon.ad : b.ad}</span><em class="${k.uyari ? 'kritik' : SINIF_CIP[s]}">${c ? `${yuzde(c.risk)} · 72 sa ${yuzde(c.tahmin[2])}` : '—'}</em><small>${durumYazi}</small></li>`;
+    }).join('');
+  }
+
+  // ------------------------------------------------------------------ Hüküm ve karar paneli
   function hukum(k) {
     if (k.yuzeyGunu !== null) return { s: 'kritik', m: `Müsilaj oluştu · ${gunF(k.yuzeyGunu)}. gün yüzeyde` };
-    if (k.pompa && k.usvGorevde()) return { s: 'aktif', m: 'USV müdahale ediyor' };
+    if (k.ekipBolgede()) return { s: 'aktif', m: 'Ekip bölgede · önlem sürüyor' };
+    if (k.uyari && !k.onlem) return { s: 'uyari', m: 'Uyarı verildi · önlem alınmadı' };
     if (k.M >= 25) return { s: 'uyari', m: 'Müsilaj askıda, yükseliyor' };
     if (k.M >= 5) return { s: 'uyari', m: 'Kuluçka evresi · dipte' };
-    if (k.ilkAlarmGunu !== null && k.mod === 'calisiyor') return { s: 'iyi', m: 'Müsilaj engellendi' };
+    if (k.ilkAlarmGunu !== null && k.onlem && k.mod !== 'yok') return { s: 'iyi', m: 'Erken uyarı verildi · müsilaj engellendi' };
     if (k.t >= SURE) return { s: 'iyi', m: 'Müsilaj oluşmadı' };
     return { s: '', m: 'Temiz · izleniyor' };
   }
 
-  function bilesenler(k) {
-    if (!k.devreVar()) {
-      return [['Şamandıra ve sensörler', 'Kurulu değil', 'kapali', '—'], ['USV-01', 'Kurulu değil', 'kapali', '—'], ['Ekip bildirimi', 'Kurulu değil', 'kapali', '—']];
-    }
-    const guc = k.arizaVar('guc'), sens = k.arizaVar('sensor'), akt = k.arizaVar('aktuator');
+  function kararPaneli(k) {
+    $('kararOdak').textContent = `${odakAd()} · ${k.istasyon.id}`;
     const o = k.okuma;
-    const yok = '—';
-    const usvYazi = akt ? (k.durum === 'acil' ? 'Komut var, yanıt yok' : 'Arızalı')
-      : { liman: 'Limanda', yolda: `Yolda %${Math.round(k.usv.ilerleme * 100)}`, gorevde: 'Görevde', donuyor: 'Dönüyor' }[k.usv.durum];
-    const trendYazi = guc ? yok : k.ilkAlarmGunu !== null && k.durum === 'acil' ? 'Doğrulandı' : k.trend > 0 ? `${k.trend.toFixed(1)}/${k.ilkAlarmGunu === null ? TREND_GUN : 1} gün` : 'Risk yok';
-    const kamera = k.M >= YUZEY_ESIGI ? ['kritik', 'Müsilaj görüldü'] : ['iyi', 'Yüzeyde iz yok'];
-    return [
-      ['Raspberry Pi Pico', 'MicroPython ana döngü', guc ? 'kritik' : 'iyi', guc ? 'Güç yok' : 'Çalışıyor'],
-      ['Sıcaklık sensörü', 'Wokwi: potansiyometre 1', guc ? 'kapali' : (o && o.sicaklik > ESIK.SICAKLIK ? 'uyari' : 'iyi'), o ? `${o.sicaklik.toFixed(1)} °C` : yok],
-      ['Azot sensörü', 'Wokwi: potansiyometre 2', guc ? 'kapali' : (o && o.azot > ESIK.AZOT ? 'uyari' : 'iyi'), o ? `${o.azot.toFixed(1)} µmol/L` : yok],
-      ['Çözünmüş O₂ sensörü', 'Wokwi: potansiyometre 3', guc ? 'kapali' : sens ? 'kritik' : (o && o.oksijen < ESIK.OKSIJEN ? 'uyari' : 'iyi'), o ? `${o.oksijen.toFixed(1)} mg/L${sens ? ' · takılı' : ''}` : yok],
-      ['Fosfat · klorofil', 'Derin sensör hattı', guc ? 'kapali' : 'iyi', o ? `${o.fosfor.toFixed(2)} µmol/L · ${o.klorofil.toFixed(0)} µg/L` : yok],
-      ['Ultrasonik HC-SR04', 'Derinlik', guc ? 'kapali' : 'iyi', o ? `${o.derinlik.toFixed(1)} cm` : yok],
-      ['Kamera (OpenCV)', 'Yalnız yüzeyi görür', guc ? 'kapali' : kamera[0], guc ? yok : kamera[1]],
-      ['3 günlük trend filtresi', 'Kuluçka doğrulama', guc ? 'kapali' : k.durum === 'acil' ? 'kritik' : k.trend > 0 ? 'uyari' : 'iyi', trendYazi],
-      ['Röle → santrifüj pompa', 'role_pompa', akt ? 'kritik' : guc ? 'kapali' : k.pompa ? 'aktif' : 'iyi', akt ? 'Yanıt yok' : k.pompa ? 'AÇIK' : 'Kapalı'],
-      ['Servo → bakteri vanası', 'vana_aci_ayarla', akt ? 'kritik' : guc ? 'kapali' : k.vana ? 'aktif' : 'iyi', akt ? 'Yanıt yok' : k.vana ? '90° açık' : '0° kapalı'],
-      ['USV-01 katamaran', 'Otonom rota', akt ? 'kritik' : guc ? 'kapali' : k.usv.durum === 'liman' ? 'iyi' : 'aktif', guc ? 'Komut gelmiyor' : usvYazi],
-      ['Ekip', 'GPS koordinatlı haber', guc ? 'kritik' : k.durum === 'acil' ? 'kritik' : 'iyi', guc ? 'Bağlantı yok' : k.ilkAlarmGunu !== null ? `Haber verildi · ${gunF(k.ilkAlarmGunu)}. gün` : 'Hazır'],
-    ];
+    const yok = !k.sistemVar();
+    const iletisim = k.arizaVar('iletisim');
+    const gercek = k.gercekDegerler();
+    $('samandiraListe').innerHTML = DEGISKENLER.map((v, i) => {
+      let s = 'iyi', deger = '—', alt = o ? o.zaman : '—';
+      if (yok) { s = 'kapali'; alt = 'kurulu değil'; }
+      else if (iletisim) { s = 'kritik'; alt = 'veri gelmiyor'; }
+      else if (o) {
+        deger = `${sayi(o.d[v.k], v.d)} ${v.birim}`.trim();
+        if (k.haric.has(v.k)) { s = 'kritik'; alt = 'güvenilmez · karara katılmıyor'; }
+        const bozuk = (k.arizaVar('sensor') && v.k === 'oksijen') || (k.arizaVar('kalibrasyon') && v.k === 'azot');
+        if (bozuk) alt += ` · gerçek ${sayi(gercek[v.k], v.d)}`;
+      }
+      return `<li class="${s}"><span class="nokta" style="--renk:${SAMANDIRA_RENK[i]}"></span><div><b>${v.kisa}-${v.no} · ${v.ad}</b><small>${alt}</small></div><em>${deger}</em></li>`;
+    }).join('');
+
+    $('kuralListe').innerHTML = yok ? '<li class="kapali"><span class="nokta"></span><div><b>Sistem yok</b><small>Ölçüm ve kontrol yapılmıyor</small></div></li>'
+      : (k.kurallar.length ? k.kurallar : [{ ad: 'Bekleniyor', durum: '', not: 'İlk ölçüm 12 saat içinde' }]).map((r) =>
+        `<li class="${r.durum}"><span class="nokta"></span><div><b>${r.ad}</b><small>${r.not}</small></div></li>`).join('');
+
+    const c = k.karar;
+    const satirlar = DEGISKENLER.map((v) => [v.ad, c ? c.alt[v.k] : null, AGIRLIK[v.k]]);
+    satirlar.push(['Sıcaklık × azot', c ? c.etk : null, ETKILESIM_AGIRLIK]);
+    $('modulListe').innerHTML = satirlar.map(([ad, deger, ag]) => {
+      const dis = c && deger == null;
+      const genislik = deger == null ? 0 : Math.round(deger * 100);
+      return `<li class="${dis ? 'dis' : ''}"><span>${ad} <small>· ağırlık ${Math.round(ag * 100)}</small></span><i><b style="width:${genislik}%;background:${deger == null ? 'transparent' : riskRenk(deger * 100, 1)}"></b></i><em>${deger == null ? (dis ? 'katılmadı' : '—') : `%${genislik}`}</em></li>`;
+    }).join('');
+
+    const tepe = c ? Math.max(c.risk, ...c.tahmin) : null;
+    const s = sinif(tepe);
+    $('riskSimdi').textContent = c ? yuzde(c.risk) : '—';
+    $('riskSinif').className = `cip ${k.uyari ? 'kritik' : SINIF_CIP[s]}`;
+    $('riskSinif').textContent = yok ? 'Sistem yok' : iletisim ? 'Veri yok' : k.uyari ? 'Uyarı verildi' : SINIF_AD[s];
+    const degerler = c ? [c.risk, ...c.tahmin] : [null, null, null, null];
+    $('tahminCubuk').innerHTML = ['Şimdi', '24 sa', '48 sa', '72 sa'].map((ad, i) => {
+      const r = degerler[i];
+      return `<div><span class="sutun"><b style="height:${r == null ? 0 : clamp(r, 0, 100)}%;background:${r == null ? 'transparent' : riskRenk(r, 1)}"></b><i class="esik60"></i><i class="esik30"></i></span><em>${yuzde(r)}</em><small>${ad}</small></div>`;
+    }).join('');
+    let yazi;
+    if (yok) yazi = 'Bu senaryoda denizde Mavi Kalkan yok. Müsilaj ancak yüzeyde görülünce fark edilir.';
+    else if (iletisim) yazi = 'Şamandıra grubundan veri gelmiyor. Bu bölge için risk hesaplanamıyor ve uyarı verilemiyor.';
+    else if (!c) yazi = 'İlk eş zamanlı ölçüm bekleniyor.';
+    else {
+      const et = k.etkenler(c).slice(0, 2).join(' ve ');
+      const kapsam = c.kapsam < 0.999 ? ` Kapsam %${Math.round(c.kapsam * 100)}: güvenilmez veri yerine orta değer varsayıldı.` : '';
+      yazi = k.uyari
+        ? (tepe >= RISK.YUKSEK
+          ? `Yüksek risk öngörüldü; ekiplere haber verildi. Başlıca etkenler: ${et}.${kapsam}`
+          : `Uyarı sürüyor. En yüksek tahmin şu an ${yuzde(tepe)}. Risk 2 gün boyunca %${RISK.KALDIR}'in altında kalırsa uyarı kalkar. Başlıca etkenler: ${et}.${kapsam}`)
+        : `En yüksek tahmin ${yuzde(tepe)}. Uyarı için şimdiki risk ya da bir tahminin iki ölçüm üst üste %60'ı aşması gerekir. Başlıca etkenler: ${et}.${kapsam}`;
+    }
+    $('kararYazi').textContent = yazi;
   }
 
-  function bilesenCiz(k) {
-    const satirlar = bilesenler(k);
-    $('bilesenListe').innerHTML = satirlar.map(([ad, alt, s, deger]) =>
-      `<li class="${s}"><span class="nokta"></span><div><b>${ad}</b><small>${alt}</small></div><em>${deger}</em></li>`).join('');
-  }
-
-  // ------------------------------------------------------------------ Terminal ve olaylar
+  // ------------------------------------------------------------------ Kayıt ve olaylar
   const term = $('terminal');
   let termDurum = { k: null, id: 0, no: 0 };
   let olaySay = -1;
@@ -1414,9 +1721,9 @@
       term.textContent = ''; termDurum = { k, id: 0, no: k.sifirlamaNo };
     }
     const yeni = k.log.filter((l) => l.id > termDurum.id);
-    if (!k.devreVar() && !term.childElementCount) {
+    if (!k.sistemVar() && !term.childElementCount) {
       const d = document.createElement('div'); d.className = 'bos';
-      d.textContent = 'Bu denizde Mavi Kalkan devresi yok. Ölçüm yapılmıyor, kimse uyarılmıyor.';
+      d.textContent = 'Bu denizde Mavi Kalkan yok. Ölçüm yapılmıyor, risk tahmin edilmiyor, kimseye haber verilmiyor.';
       term.appendChild(d);
     }
     if (!yeni.length) return;
@@ -1424,11 +1731,10 @@
     const parca = document.createDocumentFragment();
     yeni.slice(-250).forEach((l) => {
       const d = document.createElement('div'); d.className = l.tur;
-      const z = document.createElement('span'); z.className = 'z'; z.textContent = `G${l.t.toFixed(1).padStart(4, '0')}`;
-      d.appendChild(z); d.appendChild(document.createTextNode(l.satir));
+      d.textContent = l.satir;
       parca.appendChild(d);
     });
-    const bos = term.querySelector('.bos'); if (bos && k.devreVar()) bos.remove();
+    const bos = term.querySelector('.bos'); if (bos && k.sistemVar()) bos.remove();
     term.appendChild(parca);
     while (term.childElementCount > 300) term.firstChild.remove();
     termDurum.id = yeni[yeni.length - 1].id;
@@ -1440,42 +1746,61 @@
     if (k.olaylar.length === olaySay) return;
     olaySay = k.olaylar.length;
     const ol = $('olaylar');
-    if (!k.olaylar.length) { ol.innerHTML = `<li><time>—</time><span class="bilgi">${k.devreVar() ? 'Henüz önemli bir olay yok. Kuluçka evresi başladığında burada görünecek.' : 'Devre yok: müsilaj oluşursa bunu yalnız yüzeyde görürsünüz.'}</span></li>`; return; }
+    if (!k.olaylar.length) { ol.innerHTML = `<li><time>—</time><span class="bilgi">${k.sistemVar() ? 'Henüz önemli bir olay yok. Risk yükseldiğinde burada görünecek.' : 'Sistem yok: müsilaj oluşursa bunu yalnız yüzeyde görürsünüz.'}</span></li>`; return; }
     ol.innerHTML = k.olaylar.slice().reverse().map((o) => `<li><time>${gunF(o.t)}. gün</time><span class="${o.tur}">${o.metin}</span></li>`).join('');
   }
 
   // ------------------------------------------------------------------ Sonuç
+  function ortalamaHata(k) {
+    const dg = k.dogruluk;
+    if (!dg[1].n) return null;
+    return [1, 2, 3].map((h) => (dg[h].n ? dg[h].hata / dg[h].n : null));
+  }
   function sonucGuncelle() {
     const [y, c, a] = karsi;
-    const hy = y.yuzeyGunu !== null ? `Müsilaj ${gunF(y.yuzeyGunu)}. günde yüzeye çıktı. Kimse uyarılmadı; ÇO ${y.DO.toFixed(1)} mg/L'ye düştü.`
-      : y.M >= 25 ? 'Müsilaj su kolonunda askıda, yüzeye yaklaşıyor. Kimse uyarılmadı.'
-      : y.M >= 5 ? 'Müsilaj dipte kuluçkada. Yüzeyde henüz iz yok; kamerayla görülemez.'
+    const hy = y.yuzeyGunu !== null ? `Müsilaj ${gunF(y.yuzeyGunu)}. günde yüzeye çıktı. Ancak o zaman fark edildi; çözünmüş oksijen ${sayi(y.DO, 1)} mg/L'ye düştü.`
+      : y.M >= 25 ? 'Müsilaj su kolonunda askıda, yüzeye yaklaşıyor. Kimse haberdar değil.'
+      : y.M >= 5 ? 'Müsilaj dipte kuluçkada. Yüzeyde henüz iz yok.'
       : 'Henüz müsilaj yok.';
-    const hc = c.ilkAlarmGunu !== null
-      ? `${gunF(c.ilkAlarmGunu)}. günde kuluçka evresi doğrulandı ve ekibe haber verildi. USV-01 ${c.pompaGun.toFixed(0)} gün müdahale etti. Müsilaj indeksi en fazla ${c.maxM.toFixed(0)} oldu${c.yuzeyGunu === null ? ', yüzeye hiç çıkmadı.' : '.'}`
-      : c.trend > 0 ? `Risk ${c.trend.toFixed(1)} gündür sürüyor, 3 günlük trend doğrulanıyor.`
-      : 'Eşikler henüz birlikte aşılmadı; şamandıra ölçmeye devam ediyor.';
-    const arizaAciklama = { sensor: 'ÇO sensörü 7.2 mg/L değerinde takılı kaldığı için acil durum koşulu hiç sağlanmadı.', aktuator: 'Alarm verildi ama USV, röle ve servo yanıt vermediği için müdahale yapılamadı.', guc: 'Şamandıraya güç gitmediği için ölçüm ve bildirim yapılamadı.' }[a.ariza];
-    const ha = `${arizaAciklama} ${a.yuzeyGunu !== null ? `Müsilaj ${gunF(a.yuzeyGunu)}. günde yüzeye çıktı.` : a.M >= 5 ? `Müsilaj büyüyor (indeks ${a.M.toFixed(0)}).` : 'Müsilaj henüz oluşmadı.'}`;
+    let hc;
+    if (c.ilkAlarmGunu !== null) {
+      hc = `${gunF(c.ilkAlarmGunu)}. günde, müsilaj gözle görülmezken yüksek risk öngörüldü ve ekiplere haber verildi.`;
+      hc += c.onlem ? ` Ekip ${sayi(c.ekipGun, 0)} gün bölgede çalıştı. Müsilaj indeksi en fazla ${c.maxM.toFixed(0)} oldu${c.yuzeyGunu === null ? ', yüzeye çıkmadı.' : '.'}`
+        : ` Bu senaryoda önlem alınmadı${c.yuzeyGunu !== null ? `; müsilaj ${gunF(c.yuzeyGunu)}. günde yine yüzeye çıktı. Uyarı tek başına müsilajı durdurmaz.` : '.'}`;
+    } else hc = c.karar ? `Risk izleniyor (şu an ${yuzde(c.karar.risk)}, 72 sa ${yuzde(c.karar.tahmin[2])}). Uyarı gerekmedi.` : 'İlk ölçüm bekleniyor.';
+    const arizaAciklama = {
+      iletisim: 'Şamandıra grubundan veri gelmediği için risk hesaplanamadı ve uyarı verilemedi.',
+      kalibrasyon: 'Azot şamandırası olduğundan düşük okudu. Değerler makul göründüğü için kural kontrolleri bunu yakalayamadı ve risk düşük hesaplandı.',
+      sensor: 'ÇO şamandırası takılı kaldı. Sabit değer kontrolü bunu 3 günde yakaladı; sistem kalan değişkenlerle karar verdi.',
+    }[a.ariza];
+    const ha = `${arizaAciklama} ${a.yuzeyGunu !== null ? `Müsilaj ${gunF(a.yuzeyGunu)}. günde yüzeye çıktı.` : a.ilkAlarmGunu !== null ? `Uyarı ${gunF(a.ilkAlarmGunu)}. günde verildi; müsilaj indeksi en fazla ${a.maxM.toFixed(0)}.` : a.M >= 5 ? `Müsilaj büyüyor (indeks ${a.M.toFixed(0)}).` : 'Müsilaj henüz oluşmadı.'}`;
     const satirlar = [[KARSI_AD[0], hy, hukum(y).s], [KARSI_AD[1], hc, hukum(c).s], [`${KARSI_AD[2]} · ${ARIZA_AD[a.ariza]}`, ha, hukum(a).s]];
     $('sonucListe').innerHTML = satirlar.map(([b, p, s]) => `<li class="${s}"><div><b>${b}</b><p>${p}</p></div></li>`).join('');
     if (y.yuzeyGunu !== null && c.ilkAlarmGunu !== null) {
       $('kpiUyari').textContent = `${Math.round(y.yuzeyGunu - c.ilkAlarmGunu)} gün önce`;
-      $('kpiUyariNot').textContent = `Mavi Kalkan ${gunF(c.ilkAlarmGunu)}. günde uyardı. Devresiz denizde müsilaj ${gunF(y.yuzeyGunu)}. günde göründü.`;
+      $('kpiUyariNot').textContent = `Mavi Kalkan ${gunF(c.ilkAlarmGunu)}. günde uyardı. Sistemsiz denizde müsilaj ${gunF(y.yuzeyGunu)}. günde göründü.`;
     } else if (c.ilkAlarmGunu !== null) {
       $('kpiUyari').textContent = `${gunF(c.ilkAlarmGunu)}. gün`;
-      $('kpiUyariNot').textContent = 'Mavi Kalkan uyardı. Devresiz denizde müsilaj henüz yüzeye çıkmadı; fark deney ilerledikçe hesaplanacak.';
+      $('kpiUyariNot').textContent = 'Mavi Kalkan uyardı. Sistemsiz denizde müsilaj henüz yüzeye çıkmadı; fark deney ilerledikçe hesaplanacak.';
     } else {
       $('kpiUyari').textContent = '—';
-      $('kpiUyariNot').textContent = 'Mavi Kalkan uyarısı ile devresiz denizde müsilajın yüzeye çıkışı arasındaki fark.';
+      $('kpiUyariNot').textContent = 'Mavi Kalkan uyarısı ile sistemsiz denizde müsilajın yüzeye çıkışı arasındaki fark.';
+    }
+    const hata = ortalamaHata(c);
+    if (hata) {
+      $('kpiHata').textContent = `±${sayi(hata[0], 1)} / ±${sayi(hata[1] ?? hata[0], 1)} / ±${sayi(hata[2] ?? hata[0], 1)}`;
+      const dg = c.dogruluk[3];
+      $('kpiHataNot').textContent = `24 / 48 / 72 saatlik tahminlerin gerçekleşen riskten ortalama sapması (0–100 puan). 72 saatlik tahminlerde risk sınıfı isabeti: %${dg.n ? Math.round((100 * dg.isabet) / dg.n) : 0}. Simüle edilmiş veriyle hesaplandı.`;
+    } else {
+      $('kpiHata').textContent = '—';
+      $('kpiHataNot').textContent = '24, 48 ve 72 saatlik risk tahminlerinin, zamanı gelince gerçekleşen riskten ortalama sapması (0–100 puan).';
     }
     $('sonucDurum').textContent = karsi[0].t >= SURE ? `${SURE} günlük deney tamamlandı` : 'Deney sürüyor';
   }
 
   // ------------------------------------------------------------------ Arayüz güncelleme
   function uiGuncelle() {
-    const tanklar = durum.sekme === 'tek' ? [tek] : karsi;
-    const t = tanklar[0].t;
+    const t = (durum.sekme === 'tek' ? tek : karsi[0]).t;
     $('gunYazi').textContent = `Gün ${gunF(t)}`;
     $('gunCubuk').style.width = `${clamp(t / SURE, 0, 1) * 100}%`;
 
@@ -1484,156 +1809,55 @@
         const el = kartEl[i], h = hukum(k);
         const hk = el.querySelector('[data-hukum]'); hk.className = `cip hukum ${h.s}`; hk.textContent = h.m;
         el.querySelector('[data-m]').textContent = k.M.toFixed(0);
-        el.querySelector('[data-do]').textContent = k.DO.toFixed(1);
+        el.querySelector('[data-r]').textContent = k.karar ? yuzde(k.karar.risk) : '—';
         el.querySelector('[data-b]').textContent = `${sahneK[i].balikSayisi}/9`;
-        el.querySelector('[data-alt]').textContent = i === 2 ? ARIZA_AD[k.ariza] : i === 1 ? 'Şamandıra + USV' : 'Doğal süreç';
+        el.querySelector('[data-alt]').textContent = i === 2 ? ARIZA_AD[k.ariza] : KARSI_ALT[i];
       });
       karsiGrafik();
+      haritaCiz();
+      bolgeListe();
       sonucGuncelle();
     } else {
       const k = tek, e = evre(k.M), h = hukum(k);
-      const durumCip = !k.devreVar() ? ['', 'Ölçüm ve uyarı yok'] : k.arizaVar('guc') ? ['kritik', 'Şamandıra kapalı'] : { stabil: ['iyi', 'Ekosistem stabil'], uyari: ['uyari', 'Ötrofikasyon uyarısı'], dogrulama: ['uyari', `Trend doğrulanıyor ${k.trend.toFixed(1)}/${k.ilkAlarmGunu === null ? TREND_GUN : 1} gün`], acil: ['kritik', 'Acil durum · ekibe haber verildi'], kapali: ['', 'Kapalı'] }[k.durum];
+      const c = k.karar;
+      const durumCip = !k.sistemVar() ? ['', 'Ölçüm ve uyarı yok'] : k.arizaVar('iletisim') ? ['kritik', 'Veri gelmiyor'] : k.uyari ? ['kritik', 'Uyarı · ekiplere haber verildi'] : c ? [SINIF_CIP[sinif(Math.max(c.risk, ...c.tahmin))], `Risk ${yuzde(c.risk)} · 72 sa ${yuzde(c.tahmin[2])}`] : ['', 'İlk ölçüm bekleniyor'];
       $('tekUst').innerHTML = `<span class="cip duz">Gün ${gunF(k.t)}</span><span class="cip ${k.mod === 'arizali' ? 'kritik' : k.mod === 'calisiyor' ? 'aktif' : ''}">${MOD_AD[k.mod]}${k.mod === 'arizali' ? ' · ' + ARIZA_AD[k.ariza] : ''}</span><span class="cip ${durumCip[0]}">${durumCip[1]}</span>`;
       $('tekAlt').innerHTML = `<span class="cip ${h.s}">${e.ad}</span><span class="cip duz">Müsilaj ${k.M.toFixed(0)}/100</span><span class="cip duz">Balık ${sahneTek.balikSayisi}/9</span>`;
       const tmax = Math.max(SURE, Math.ceil(k.t / 15) * 15);
       GOSTERGE.forEach((m, i) => {
-        const v = k[m.a]; const el = gEl[i];
-        el.v.textContent = v.toFixed(m.d);
-        const asti = m.yon > 0 ? v > m.esik : v < m.esik;
-        let not, s;
+        const v = k[m.a], el = gEl[i];
+        el.v.textContent = sayi(v, m.d);
+        let not, s = '';
         if (m.a === 'M') { not = e.ad; s = k.M >= YUZEY_ESIGI ? 'kritik' : k.M >= 5 ? 'uyari' : ''; }
-        else { not = `${asti ? 'Eşik aşıldı' : 'Normal'} · eşik ${m.yon > 0 ? '>' : '<'} ${m.esik}`; s = asti ? 'uyari' : ''; }
+        else {
+          const r = MODULLER[m.modul](v) * 100;
+          not = `Modül riski %${Math.round(r)}`; s = r >= 60 ? 'kritik' : r >= 30 ? 'uyari' : '';
+        }
         el.n.textContent = not; el.n.className = `gosterge-not ${s}`;
-        kivilcim(el.c, k.gecmis, m, m.a === 'M' ? RENK.salya : asti ? RENK.uyari : RENK.mavi, tmax);
+        kivilcim(el.c, k.gecmis, m, m.a === 'M' ? RENK.salya : s === 'kritik' ? RENK.kritik : s === 'uyari' ? RENK.uyari : RENK.mavi, tmax);
       });
     }
-    $('bilesenOdak').textContent = odakAd();
-    $('terminalOdak').textContent = `main.py · ${odakAd()}`;
-    bilesenCiz(odakTank());
-    semaGuncelle(odakTank());
+    $('terminalOdak').textContent = `${odakAd()} · ${odakTank().istasyon.id}`;
+    kararPaneli(odakTank());
     terminalGuncelle();
     olaylarGuncelle();
   }
 
-  // ------------------------------------------------------------------ Devre şeması (Wokwi düzeni)
-  const POTLAR = [
-    { ad: 'POT1 · Sıcaklık', x: 230, min: 5, max: 35, birim: '°C', alan: 'sicaklik', renk: '#4caf50', pin: 212, serit: 266, don: 136 },
-    { ad: 'POT2 · Azot', x: 340, min: 0, max: 20, birim: 'µmol/L', alan: 'azot', renk: '#fdd835', pin: 223, serit: 277, don: 144 },
-    { ad: 'POT3 · ÇO', x: 450, min: 0, max: 12, birim: 'mg/L', alan: 'oksijen', renk: '#29b6f6', pin: 234, serit: 288, don: 152 },
-  ];
-  const POT_Y = 228;
-  let semaRapor = -1, semaFlas = 0;
-  function semaKur() {
-    const pinler = Array.from({ length: 18 }, (_, i) => 58 + i * 11);
-    const kablo = (id, d, renk) => `<path class="kablo" id="${id}" d="${d}" stroke="${renk}"/>`;
-    $('sema').innerHTML = `
-      <rect x="0" y="0" width="760" height="300" rx="8" fill="#060c16"/>
-      ${POTLAR.map((p, i) => kablo(`kPot${i}`, `M118 ${p.pin} H${p.don} V${p.serit} H${p.x} V${POT_Y + 24}`, p.renk)).join('')}
-      ${kablo('kUlt', 'M118 150 H575 V190', '#ab47bc')}
-      ${kablo('kRole', 'M118 70 H600', '#ff7043')}
-      ${kablo('kServo', 'M118 92 H380 V138 H600', '#ec407a')}
-      <g id="pico">
-        <rect x="30" y="40" width="96" height="220" rx="6" fill="#1d6b45" stroke="#2f8a5c"/>
-        <rect x="62" y="30" width="32" height="16" rx="3" fill="#b9c2cc"/>
-        ${pinler.map((y) => `<circle cx="40" cy="${y}" r="2.6" fill="#d8c27a"/><circle cx="116" cy="${y}" r="2.6" fill="#d8c27a"/>`).join('')}
-        <rect x="56" y="120" width="44" height="44" rx="3" fill="#20262f"/>
-        <text x="78" y="146" text-anchor="middle" style="fill:#b9c2cc;font-size:9px">RP2040</text>
-        <circle id="picoLed" cx="78" cy="72" r="4" fill="#2a3a2f"/>
-        <text x="78" y="282" text-anchor="middle" class="baslik">Raspberry Pi Pico</text>
-      </g>
-      ${POTLAR.map((p, i) => `
-        <g>
-          <text x="${p.x}" y="176" text-anchor="middle" class="baslik">${p.ad}</text>
-          <text id="potV${i}" x="${p.x}" y="193" text-anchor="middle" class="deger">—</text>
-          <circle cx="${p.x}" cy="${POT_Y}" r="24" fill="#1b2433" stroke="#3a4a63"/>
-          <circle id="potHata${i}" cx="${p.x}" cy="${POT_Y}" r="29" fill="none" stroke="#ff5f57" stroke-width="2" opacity="0"/>
-          <g id="pot${i}" transform="rotate(-135 ${p.x} ${POT_Y})">
-            <circle cx="${p.x}" cy="${POT_Y}" r="15" fill="#2d3b52"/>
-            <line x1="${p.x}" y1="${POT_Y}" x2="${p.x}" y2="${POT_Y - 13}" stroke="#e8edf6" stroke-width="3" stroke-linecap="round"/>
-          </g>
-        </g>`).join('')}
-      <g>
-        <rect x="520" y="190" width="110" height="50" rx="4" fill="#1f4f9e"/>
-        <circle cx="550" cy="215" r="17" fill="#c8ced8" stroke="#8a93a3"/><circle cx="550" cy="215" r="10" fill="#39404d"/>
-        <circle cx="600" cy="215" r="17" fill="#c8ced8" stroke="#8a93a3"/><circle cx="600" cy="215" r="10" fill="#39404d"/>
-        <text x="575" y="260" text-anchor="middle" class="baslik">HC-SR04 · Derinlik</text>
-        <text id="ultV" x="575" y="277" text-anchor="middle" class="deger">—</text>
-      </g>
-      <g>
-        <text x="600" y="18" class="baslik">Röle → pompa</text>
-        <text id="roleV" x="600" y="35" class="deger">—</text>
-        <rect x="600" y="44" width="150" height="54" rx="4" fill="#b8322f"/>
-        <rect x="650" y="50" width="56" height="42" rx="3" fill="#2a5fd0"/>
-        <text x="678" y="75" text-anchor="middle" style="fill:#e8edf6;font-size:9px">RELAY</text>
-        <circle id="roleLed" cx="624" cy="60" r="5" fill="#4a1d1d"/>
-        <rect id="roleHata" x="596" y="40" width="158" height="62" rx="6" fill="none" stroke="#ff5f57" stroke-width="2" opacity="0"/>
-      </g>
-      <g>
-        <rect x="600" y="118" width="80" height="40" rx="4" fill="#233a6b"/>
-        <rect id="servoHata" x="596" y="114" width="88" height="48" rx="6" fill="none" stroke="#ff5f57" stroke-width="2" opacity="0"/>
-        <g id="servoKol" transform="rotate(0 652 138)">
-          <rect x="648" y="134" width="34" height="8" rx="4" fill="#e8edf6"/>
-        </g>
-        <circle cx="652" cy="138" r="8" fill="#e8edf6"/>
-        <text x="694" y="134" class="baslik">Servo</text>
-        <text id="servoV" x="694" y="151" class="deger">—</text>
-      </g>
-      <g class="ortu" id="semaOrtu" opacity="0">
-        <rect x="0" y="0" width="760" height="300" rx="8"/>
-        <text id="semaOrtuYazi" x="380" y="155" text-anchor="middle">Bu denizde devre kurulu değil</text>
-      </g>`;
-  }
-
-  function semaGuncelle(k) {
-    const yok = !k.devreVar(), guc = k.arizaVar('guc'), sens = k.arizaVar('sensor'), akt = k.arizaVar('aktuator');
-    $('semaOrtu').setAttribute('opacity', yok ? '1' : '0');
-    $('semaOrtuYazi').textContent = 'Bu senaryoda denizde devre yok: ölçüm ve müdahale yapılmıyor';
-    $('pico').setAttribute('opacity', guc ? '0.35' : '1');
-    const o = k.okuma;
-    POTLAR.forEach((p, i) => {
-      const v = o ? o[p.alan] : null;
-      const aci = v === null ? -135 : -135 + 270 * clamp((v - p.min) / (p.max - p.min), 0, 1);
-      $(`pot${i}`).setAttribute('transform', `rotate(${aci.toFixed(1)} ${p.x} ${POT_Y})`);
-      $(`potV${i}`).textContent = v === null ? '—' : `${v.toFixed(1)} ${p.birim}${i === 2 && sens ? ' · takılı' : ''}`;
-      $(`potHata${i}`).setAttribute('opacity', i === 2 && sens ? '1' : '0');
-    });
-    $('ultV').textContent = o ? `${o.derinlik.toFixed(1)} cm` : '—';
-    // 100 ms sıralı okuma: kablolar sırayla vurgulanır
-    const sira = guc || yok ? -1 : Math.floor(performance.now() / 350) % 4;
-    ['kPot0', 'kPot1', 'kPot2', 'kUlt'].forEach((id, i) => $(id).classList.toggle('okunuyor', i === sira));
-    $('kRole').classList.toggle('okunuyor', k.pompa);
-    $('kServo').classList.toggle('okunuyor', k.vana);
-    if (k.raporNo !== semaRapor) { semaRapor = k.raporNo; semaFlas = performance.now(); }
-    const flas = !guc && !yok && performance.now() - semaFlas < 250;
-    $('picoLed').setAttribute('fill', flas ? '#7dff9a' : '#2a3a2f');
-    $('roleLed').setAttribute('fill', k.pompa ? '#ff4d4d' : '#4a1d1d');
-    $('roleHata').setAttribute('opacity', akt ? '1' : '0');
-    $('servoHata').setAttribute('opacity', akt ? '1' : '0');
-    $('roleV').textContent = akt ? 'arızalı' : k.pompa ? 'AÇIK' : 'kapalı';
-    $('servoV').textContent = akt ? 'arızalı' : k.vana ? '90°' : '0°';
-    $('roleV').setAttribute('class', akt ? 'deger hata' : 'deger');
-    $('servoV').setAttribute('class', akt ? 'deger hata' : 'deger');
-    $('servoKol').setAttribute('transform', `rotate(${k.vana ? 90 : 0} 652 138)`);
-    const metin = yok ? 'Devre yok' : guc ? 'Güç yok · Pico kapalı' : {
-      stabil: 'Ekosistem stabil · üniteler beklemede', uyari: 'Ötrofikasyon uyarısı · izleniyor',
-      dogrulama: `Trend doğrulanıyor · ${k.trend.toFixed(1)} gün`, acil: akt ? 'ACİL DURUM · komut gitti, röle ve servo yanıt vermiyor' : 'ACİL DURUM · röle ve servo tetiklendi', kapali: 'Kapalı',
-    }[k.durum];
-    $('semaDurum').textContent = `main.py · ${metin}`;
-    $('semaDurum').className = `cip ${yok ? '' : k.durum === 'acil' || guc ? 'kritik' : k.durum === 'stabil' ? 'iyi' : 'uyari'}`;
-    $('semaOdak').textContent = `Wokwi · ${odakAd()} · ${k.istasyon.id}`;
-  }
-
   // ------------------------------------------------------------------ Kontroller
   function oynatGuncelle() {
-    $('oynatYazi').textContent = durum.oynuyor ? 'Durdur' : (odakTank().t >= SURE ? 'Devam ettir' : 'Başlat');
+    const t = (durum.sekme === 'tek' ? tek : karsi[0]).t;
+    $('oynatYazi').textContent = durum.oynuyor ? 'Durdur' : (t >= SURE ? 'Devam ettir' : 'Başlat');
     $('oynatIkon').setAttribute('d', durum.oynuyor ? 'M4 2h3v12H4zM9 2h3v12H9z' : 'M4 2l10 6-10 6z');
   }
   function sifirla(hepsi) {
-    const liste = hepsi ? [tek, ...karsi] : (durum.sekme === 'tek' ? [tek] : karsi);
-    liste.forEach((k) => k.reset(ENV));
-    if (hepsi || durum.sekme === 'tek') sahneTek.sifirla();
-    if (hepsi || durum.sekme === 'karsi') sahneK.forEach((s) => s.sifirla());
-    if (hepsi) durum.bitti = { tek: false, karsi: false }; else durum.bitti[durum.sekme] = false;
+    const karsiDa = hepsi || durum.sekme === 'karsi';
+    if (hepsi || durum.sekme === 'tek') { tek.reset(ENV); sahneTek.sifirla(); durum.bitti.tek = false; }
+    if (karsiDa) {
+      karsi.forEach((k) => k.reset(ENV));
+      BOLGELER.slice(1).forEach((b) => b.tank.reset(bolgeEnv(b)));
+      sahneK.forEach((s) => s.sifirla());
+      durum.bitti.karsi = false;
+    }
     durum.oynuyor = true;
     terminalSifirla(); oynatGuncelle(); uiGuncelle();
   }
@@ -1653,7 +1877,7 @@
     $('gorunumTek').hidden = ad !== 'tek';
     $('modSecim').hidden = ad !== 'tek';
     $('karsiNot').hidden = ad !== 'karsi';
-    $('devreEtiket').textContent = ad === 'tek' ? 'Tek senaryo' : 'Karşılaştırma';
+    $('sistemEtiket').textContent = ad === 'tek' ? 'Tek senaryo' : 'Karşılaştırma';
     durum.oynuyor = !durum.bitti[ad];
     terminalSifirla(); oynatGuncelle();
     requestAnimationFrame(() => { sahneTek.boyutla(); sahneK.forEach((s) => s.boyutla()); uiGuncelle(); });
@@ -1664,26 +1888,31 @@
 
   document.querySelectorAll('input[name="mod"]').forEach((r) => r.addEventListener('change', () => {
     if (!r.checked) return;
-    tek.modDegistir(r.value, $('arizaSecim').value);
-    tek.olay(r.value === 'arizali' ? `Devre arızalandı: ${ARIZA_AD[tek.ariza]}.` : r.value === 'yok' ? 'Devre denizden kaldırıldı.' : 'Devre çalışır duruma getirildi.', 'bilgi');
+    tek.modDegistir(r.value, durum.ariza);
+    tek.olay(r.value === 'arizali' ? `Sistem arızalandı: ${ARIZA_AD[tek.ariza]}.` : r.value === 'yok' ? 'Şamandıralar denizden kaldırıldı.' : 'Mavi Kalkan çalışır duruma getirildi.', 'bilgi');
     uiGuncelle();
   }));
   $('arizaSecim').addEventListener('change', (e) => {
-    const v = e.target.value;
-    karsi[2].modDegistir('arizali', v);
-    karsi[2].olay(`Arıza türü değişti: ${ARIZA_AD[v]}.`, 'bilgi');
-    if (tek.mod === 'arizali') { tek.modDegistir('arizali', v); tek.olay(`Arıza türü değişti: ${ARIZA_AD[v]}.`, 'bilgi'); }
-    else tek.ariza = v;
+    durum.ariza = e.target.value;
+    karsi[2].modDegistir('arizali', durum.ariza);
+    karsi[2].olay(`Arıza türü değişti: ${ARIZA_AD[durum.ariza]}.`, 'bilgi');
+    if (tek.mod === 'arizali') { tek.modDegistir('arizali', durum.ariza); tek.olay(`Arıza türü değişti: ${ARIZA_AD[durum.ariza]}.`, 'bilgi'); }
+    else tek.ariza = durum.ariza;
+    uiGuncelle();
+  });
+  $('onlemSecim').addEventListener('change', (e) => {
+    durum.onlem = e.target.value === 'evet';
+    tumTanklar().forEach((k) => { k.onlem = durum.onlem; });
     uiGuncelle();
   });
 
   function ayarYaz() {
     const d = DENIZLER[durum.deniz];
     $('sicaklikAyar').value = ENV.T; $('azotAyar').value = ENV.N;
-    $('sicaklikCikti').textContent = `${ENV.T.toFixed(1)} °C`;
-    $('azotCikti').textContent = `${ENV.N.toFixed(1)} µmol/L`;
+    $('sicaklikCikti').textContent = `${sayi(ENV.T, 1)} °C`;
+    $('azotCikti').textContent = `${sayi(ENV.N, 1)} µmol/L`;
     $('tuzCikti').textContent = `${String(ENV.S).replace('.', ',')} psu`;
-    $('azotNot').textContent = `Eşik ${ESIK.AZOT} µmol/L. ${d.istasyon.ad} için seçilen yük ${String(d.N).replace('.', ',')} µmol/L.`;
+    $('azotNot').textContent = `Atık su ve dere yükü. ${d.istasyon.ad} için seçilen değer ${String(d.N).replace('.', ',')} µmol/L.`;
   }
   $('sicaklikAyar').addEventListener('input', (e) => { ENV.T = +e.target.value; ayarYaz(); });
   $('azotAyar').addEventListener('input', (e) => { ENV.N = +e.target.value; ayarYaz(); });
@@ -1691,7 +1920,7 @@
   // ------------------------------------------------------------------ Deniz seçimi
   function denizUygula() {
     const d = DENIZLER[durum.deniz];
-    Object.assign(ENV, { T: d.sst[durum.ay], N: d.N, S: d.S, su: d.su, istasyon: d.istasyon });
+    Object.assign(ENV, { T: d.sst[durum.ay], N: d.N, S: d.S, pH: d.pH, su: d.su, istasyon: d.istasyon });
     $('kDeniz').textContent = d.ad;
     $('kIstasyon').textContent = `${d.istasyon.id} · ${d.istasyon.ad}`;
     $('kKonum').textContent = d.istasyon.konum;
@@ -1700,27 +1929,30 @@
     ayarYaz();
   }
 
-  // Seçilen ayda devresiz denizde 75 günde ne olacağını modelle önceden hesaplar
-  function riskHesapla(anahtar) {
+  // Seçilen ayda 75 günde ne olacağını modelle önceden hesaplar
+  function onizleme(anahtar) {
     const d = DENIZLER[anahtar];
-    const env = { T: d.sst[durum.ay], N: d.N, S: d.S, istasyon: d.istasyon };
-    const k = new Tank('yok'); k.reset(env); k.ilerle(SURE, env);
-    if (k.yuzeyGunu !== null) return ['kritik', `Devresiz: müsilaj ${Math.round(k.yuzeyGunu)}. günde yüzeyde`];
-    if (k.maxM >= 25) return ['uyari', `Devresiz: müsilaj askıda kalır (indeks ${k.maxM.toFixed(0)})`];
-    if (k.maxM >= 5) return ['uyari', 'Devresiz: dipte kuluçka, yüzeye çıkmaz'];
-    return ['iyi', 'Bu koşullarda müsilaj oluşmaz'];
+    const env = { T: d.sst[durum.ay], N: d.N, S: d.S, pH: d.pH, istasyon: d.istasyon };
+    const y = new Tank('yok'); y.reset(env); y.ilerle(SURE, env);
+    const c = new Tank('calisiyor'); c.reset(env); c.ilerle(SURE, env);
+    const uyari = c.ilkAlarmGunu !== null ? `Mavi Kalkan ${gunF(c.ilkAlarmGunu)}. günde uyarır` : 'Uyarı gerekmez';
+    if (y.yuzeyGunu !== null) return ['kritik', `Sistem yokken müsilaj ${Math.round(y.yuzeyGunu)}. günde yüzeyde`, uyari];
+    if (y.maxM >= 25) return ['uyari', `Sistem yokken müsilaj askıda kalır (indeks ${y.maxM.toFixed(0)})`, uyari];
+    if (y.maxM >= 5) return ['uyari', 'Sistem yokken dipte kuluçka, yüzeye çıkmaz', uyari];
+    return ['iyi', 'Bu koşullarda müsilaj oluşmaz', uyari];
   }
 
   function denizKartlari() {
     const liste = $('denizListe');
     liste.innerHTML = Object.entries(DENIZLER).map(([anahtar, d]) => {
-      const r = riskHesapla(anahtar);
+      const r = onizleme(anahtar);
       return `<button type="button" class="deniz" role="radio" aria-checked="${anahtar === durum.deniz}" data-deniz="${anahtar}">
         <span class="serit" style="background:${d.serit}"></span>
         <h3>${d.ad}</h3>
         <span class="ist">${d.istasyon.ad} · ${d.istasyon.id}</span>
         <span class="deger">${AYLAR[durum.ay]} ${String(d.sst[durum.ay]).replace('.', ',')} °C · ÇAİ ${String(d.N).replace('.', ',')} µmol/L · ${String(d.S).replace('.', ',')} psu</span>
         <span class="risk ${r[0]}">${r[1]}</span>
+        <span class="ist">${r[2]}</span>
       </button>`;
     }).join('');
     liste.querySelectorAll('.deniz').forEach((b) => b.addEventListener('click', () => {
@@ -1743,6 +1975,7 @@
       ${satir('Yüzey suyu sıcaklığı', (d) => d.gercek.sicaklik)}
       ${satir('Çözünmüş oksijen', (d) => d.gercek.oksijen)}
       ${satir('Azot', (d) => d.gercek.azot)}
+      ${satir('pH (model başlangıcı)', (d) => `≈ ${String(d.pH).replace('.', ',')}<br><small>Genel deniz suyu değeri; istasyona özgü kaynak taranmadı.</small>`)}
       ${satir('Simülasyondaki ÇAİ yükü', (d) => `${String(d.N).replace('.', ',')} µmol/L<br><small>${d.yukNot || 'Literatür aralığından seçilmiş temsilî değer.'}</small>`)}
       ${satir('Müsilaj geçmişi', (d) => d.gercek.musilaj)}
       ${satir('Kaynaklar', (d) => `<ul>${d.kaynak.map(([ad, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${ad}</a></li>`).join('')}</ul>`)}
@@ -1753,17 +1986,24 @@
   let son = performance.now(), zaman = 0, uiSure = 0;
   function kare(simdi) {
     const dt = Math.min(0.1, (simdi - son) / 1000); son = simdi;
-    const tanklar = durum.sekme === 'tek' ? [tek] : karsi;
+    const tek_ = durum.sekme === 'tek';
+    const ref = tek_ ? tek : karsi[0];
     if (durum.oynuyor) {
       let adim = dt * GUN_SN * durum.hiz;
-      if (!durum.bitti[durum.sekme] && tanklar[0].t + adim >= SURE) {
-        adim = Math.max(0, SURE - tanklar[0].t);
+      if (!durum.bitti[durum.sekme] && ref.t + adim >= SURE) {
+        adim = Math.max(0, SURE - ref.t);
         durum.bitti[durum.sekme] = true; durum.oynuyor = false; oynatGuncelle();
       }
-      if (adim > 0) tanklar.forEach((k) => k.ilerle(adim, ENV));
+      if (adim > 0) {
+        if (tek_) tek.ilerle(adim, ENV);
+        else {
+          karsi.forEach((k) => k.ilerle(adim, ENV));
+          BOLGELER.slice(1).forEach((b) => b.tank.ilerle(adim, bolgeEnv(b)));
+        }
+      }
     }
     zaman += dt;
-    if (durum.sekme === 'tek') sahneTek.ciz(tek, dt, zaman);
+    if (tek_) sahneTek.ciz(tek, dt, zaman);
     else sahneK.forEach((s, i) => s.ciz(karsi[i], dt, zaman));
     uiSure += dt;
     if (uiSure > 0.12) { uiSure = 0; uiGuncelle(); }
@@ -1775,7 +2015,6 @@
   denizKartlari();
   denizUygula();
   gercekTablo();
-  semaKur();
   sifirla(true);
   let ilkSekme = 'karsi';
   try { ilkSekme = localStorage.getItem('mk-sekme') === 'tek' ? 'tek' : 'karsi'; } catch (e) { /* depolama yok */ }
