@@ -1,0 +1,76 @@
+{
+ "kaynak": "NOAA PSL ICOADS 1-degree Enhanced (R3.0.0 1800-2014; R3.0.2 2015-202507; R3.0.3 202508-)",
+ "ilk_ay": "1960-01",
+ "son_ay": "2026-10",
+ "sha256": {
+  "sst.mean.nc": "26f857889e5904f668b79ec22b869368c50c04806f8b66cff0d98d6884098c9a",
+  "sst.nobs.nc": "326acb447322c9798f349e15227e519399eb27095093ddde26eceea6e443e6b0",
+  "air.mean.nc": "36e4b708559eb46a1cb7a0c2bfdb2811afd6bf6ccff7f55bedf9fb5bf93eeeaf",
+  "air.nobs.nc": "567f63be21c6a2b4e6e98b1e221c16d13bcb9ae2fa48b259c827a65a3d071828",
+  "wspd.mean.nc": "4f15938220302831b9c716b6d0c78c201c492d9eecb6af1f2ef38ad4d4534698",
+  "wspd.nobs.nc": "a7300ffc4ec2500287c1a0f4b602b6bdcced05a3268b30c7baff4cb08b28f703",
+  "slp.mean.nc": "731670ba6abc0e94b0ba7911d41a0fb8f41a8463f1e561943e49ca5a1c8a5cc1",
+  "slp.nobs.nc": "66b4bab1360d1424677fae05115ea552fb7539b5683cd7e069783f4a9babb20f",
+  "rhum.mean.nc": "1724964fe1bbe380aaad71aac409d2bb90dc384b68475ad5a3b17a5cf7f8bc55",
+  "rhum.nobs.nc": "94651335d22a111b85b3ae55ac4dba92c8f986ed59f606b7c80600964ab2c18f"
+ },
+ "boyutlar_bayt": {
+  "sst.mean.nc": 103949776,
+  "sst.nobs.nc": 103949824,
+  "air.mean.nc": 103949760,
+  "air.nobs.nc": 103949808,
+  "wspd.mean.nc": 103949752,
+  "wspd.nobs.nc": 103949800,
+  "slp.mean.nc": 103949776,
+  "slp.nobs.nc": 103949812,
+  "rhum.mean.nc": 103949768,
+  "rhum.nobs.nc": 103949812
+ },
+ "hucreler": {
+  "marmara": {
+   "enlem_hucre_merkezleri": [
+    40.5
+   ],
+   "boylam_hucre_merkezleri": [
+    27.5,
+    28.5,
+    29.5
+   ]
+  },
+  "karadeniz": {
+   "enlem_hucre_merkezleri": [
+    41.5,
+    40.5
+   ],
+   "boylam_hucre_merkezleri": [
+    38.5,
+    39.5,
+    40.5
+   ]
+  },
+  "ege": {
+   "enlem_hucre_merkezleri": [
+    39.5,
+    38.5,
+    37.5
+   ],
+   "boylam_hucre_merkezleri": [
+    25.5,
+    26.5,
+    27.5
+   ]
+  },
+  "akdeniz": {
+   "enlem_hucre_merkezleri": [
+    36.5,
+    35.5
+   ],
+   "boylam_hucre_merkezleri": [
+    33.5,
+    34.5,
+    35.5
+   ]
+  }
+ },
+ "satir": 5040
+}

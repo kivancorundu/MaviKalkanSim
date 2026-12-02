@@ -1,0 +1,52 @@
+{
+ "dosya": "BRIDGE-BS_METU-IMS_Sep21_CTD.txt",
+ "sha256": "dbdd9c3948749f11b9af008502f5e705abcf21b7b91ff83771fb5d16c70579f7",
+ "bayt": 1834220,
+ "satir": 11695,
+ "cast": 27,
+ "tarih": [
+  "2021-09-12",
+  "2021-09-14"
+ ],
+ "enlem": [
+  41.1399575,
+  42.73298333
+ ],
+ "boylam": [
+  28.61801283,
+  30.7157575
+ ],
+ "yuzey_le5dbar_kalite1": {
+  "sicaklik_C": {
+   "n": 134,
+   "medyan": 23.334,
+   "min": 22.875,
+   "maks": 23.739
+  },
+  "tuzluluk": {
+   "n": 134,
+   "medyan": 18.061,
+   "min": 17.941,
+   "maks": 18.775
+  },
+  "oksijen_SBE43_mg_l": {
+   "n": 134,
+   "medyan": 7.161,
+   "min": 7.021,
+   "maks": 7.29
+  },
+  "pH_sensor": {
+   "n": 84,
+   "medyan": 8.872,
+   "min": 8.837,
+   "maks": 8.956
+  },
+  "floresans_ug_l": {
+   "n": 134,
+   "medyan": 0.382,
+   "min": 0.072,
+   "maks": 0.544
+  }
+ },
+ "not": "Sensör verisi (SBE-43, SBE-27 pH, ECO floresans); Karadeniz güneybatı, Marmara değil; Eylül 2021. Eşlik eden şişe kimyası kaydı (Zenodo 17043577) 2028-01-01'e kadar ambargoludur (indirilemez)."
+}

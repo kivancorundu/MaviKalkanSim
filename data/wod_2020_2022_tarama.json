@@ -1,0 +1,355 @@
+{
+ "aciklama": "WOD 2020-2022 yıllık dosyalarında Türk denizi kutularındaki cast sayıları (enlem/boylam taraması)",
+ "dosyalar": {
+  "wod_apb_2020.nc": {
+   "sha256": "2ba12786fa8a5d5088bc5ef938579b88bfe6ff3b7ea04d16f58173edf20c77da",
+   "bayt": 69103621,
+   "cast_toplam": 54268,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_apb_2021.nc": {
+   "sha256": "acf20e1eccba81c3c836cf0c883ca42381723ea131ba98bb2f3d0a6fa9cd117c",
+   "bayt": 57233527,
+   "cast_toplam": 45320,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_apb_2022.nc": {
+   "sha256": "9bd1448947cb29a9e614068da07dad2ca88dd0b83f72a6a6f70fa4da590e8124",
+   "bayt": 69343141,
+   "cast_toplam": 55948,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_ctd_2020.nc": {
+   "sha256": "e9937f89e7350025f4f209f2abd0fb96c746c62cd84d74638aa7b9b516d15b4c",
+   "bayt": 66328383,
+   "cast_toplam": 8940,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_ctd_2021.nc": {
+   "sha256": "d5c35727c7a33dab6682f127f8db36dbd1f3ce0ecf72a42125b33319313822cf",
+   "bayt": 119364249,
+   "cast_toplam": 12168,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 2,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_ctd_2022.nc": {
+   "sha256": "7b2868b6a3d126cc9abfde0c098d0f2ce52e188e8317512d68384f53ba6110dd",
+   "bayt": 90885554,
+   "cast_toplam": 10718,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_drb_2020.nc": {
+   "sha256": "9ad9eac9eb494048ecb0b7b1501d6c5723439be1521f998811ae90b71743aefa",
+   "bayt": 48557603,
+   "cast_toplam": 10891,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_drb_2021.nc": {
+   "sha256": "a02df8f2fdbe54aa510814fa1db47735d9fb1378dbe5c67ac9dd92d24365336c",
+   "bayt": 45138833,
+   "cast_toplam": 4806,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_drb_2022.nc": {
+   "sha256": "7dfe59091129e97c3fd603f84f48064bae87358e1a1b5b2a10035e81aa5646fc",
+   "bayt": 29880338,
+   "cast_toplam": 2696,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_gld_2021.nc": {
+   "sha256": "ff881a8c70eda3c4fde1576f6a3df9a01f4190a33e6b005eb59ce025d4e336ef",
+   "bayt": 4055076987,
+   "cast_toplam": 303763,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_mrb_2020.nc": {
+   "sha256": "b62634b9a54233ab2123a47bdbf6981165bf279db86da39d6b12886a1e18a236",
+   "bayt": 50642645,
+   "cast_toplam": 29027,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 313,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_mrb_2021.nc": {
+   "sha256": "7e582387586e841060ca0c80001208d957b888bd73fe24746e955a8ca30e191a",
+   "bayt": 39396186,
+   "cast_toplam": 22838,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 356,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_mrb_2022.nc": {
+   "sha256": "5bf74d18f2d06d7972732a58a9261981c9a67ef1c7eabfa84f7dd935c279d128",
+   "bayt": 33621006,
+   "cast_toplam": 19340,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 61,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_osd_2021.nc": {
+   "sha256": "055234b470bb97e15f61dccb648e73e41eb68739283af89d1c26e9f84ab7d951",
+   "bayt": 2130156,
+   "cast_toplam": 424,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_osd_2022.nc": {
+   "sha256": "ec13a3e6e4598c3842ab5476ee92b214b156d80f9f22e99bbda5612bb247b9a8",
+   "bayt": 2132590,
+   "cast_toplam": 436,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_pfl_2021.nc": {
+   "sha256": "2fd278533ce8b60ee05201e7d59ea1f53b004bf8cacd85bd67573d6ece5b30bd",
+   "bayt": 3827208925,
+   "cast_toplam": 171319,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 30,
+    "ege": 11,
+    "akdeniz": 2
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 1127,
+    "karadeniz_tum": 867
+   }
+  },
+  "wod_xbt_2020.nc": {
+   "sha256": "e8f7cbdd8741b6bae1101a641100985f841872e2d168e81fd1426e6d649a3439",
+   "bayt": 111719786,
+   "cast_toplam": 5594,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  },
+  "wod_xbt_2021.nc": {
+   "sha256": "62cbc0a88d61eccfd97aa19e071a80cb3dbc11cb81794ddc12b9c77f8ea162c2",
+   "bayt": 130138548,
+   "cast_toplam": 8571,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 6,
+    "karadeniz_tum": 24
+   }
+  },
+  "wod_xbt_2022.nc": {
+   "sha256": "ecf3adba69cbe32dfa20fd83a7cede40f359592791716523c09ce9427c690749",
+   "bayt": 185429580,
+   "cast_toplam": 10833,
+   "bolge_kutulari": {
+    "marmara": 0,
+    "karadeniz": 0,
+    "ege": 0,
+    "akdeniz": 0
+   },
+   "genis_kutular": {
+    "turkiye_cevresi": 0,
+    "karadeniz_tum": 0
+   }
+  }
+ },
+ "bolge_kutulari": {
+  "marmara": {
+   "lon": [
+    27.0,
+    30.0
+   ],
+   "lat": [
+    40.3,
+    41.0
+   ]
+  },
+  "karadeniz": {
+   "lon": [
+    38.5,
+    40.5
+   ],
+   "lat": [
+    40.8,
+    41.6
+   ]
+  },
+  "ege": {
+   "lon": [
+    25.8,
+    27.5
+   ],
+   "lat": [
+    37.9,
+    39.3
+   ]
+  },
+  "akdeniz": {
+   "lon": [
+    33.5,
+    35.5
+   ],
+   "lat": [
+    35.5,
+    37.0
+   ]
+  }
+ },
+ "genis_kutular": {
+  "turkiye_cevresi": {
+   "lon": [
+    24.0,
+    42.0
+   ],
+   "lat": [
+    34.0,
+    42.5
+   ]
+  },
+  "karadeniz_tum": {
+   "lon": [
+    27.5,
+    41.8
+   ],
+   "lat": [
+    41.0,
+    46.6
+   ]
+  }
+ },
+ "not": "wod_osd_2020.nc AWS'de yok (404). Hiçbir dosyada dört bölge kutusunda cast yoktur."
+}
