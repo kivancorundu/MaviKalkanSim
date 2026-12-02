@@ -35,7 +35,25 @@ Erişim tarihi: 2026-11-30. Ham dosyalar depoya konmadı; `scripts/` betikleri o
 - Kullanılan: GitHub `CalCOFI/2025-capstone-calcofi`, `data/merged_bottle_data.csv` (commit c279d60694240c0d4636741f33f1711e84fcac67, 2025-08-25). Resmî şişe tablosu sütunlarını içerir; karbon kimyası ölçülmüş 4 125 satırlık alt küme (O₂, PO₄, NO₃ tam olan 3 981 satır). Lisans: depoda belirtilmemiş.
 - Kullanım: yalnızca oksijen–sıcaklık–tuzluluk–besin ilişkisi (`scripts/06_calcofi_oksijen.py`). Türk denizlerine aktarılamadığı görüldü; risk modeline girmez.
 
-## Kullanılamayanlar
+## TUR 2 (erişim tarihi 2026-12-02; ham klasör `veri_ham2`, SHA-256 değerleri `data/sha256_ham.json` "tur2")
+### 6. NOAA PSL ICOADS 1-degree Enhanced (aylık)
+- Yayıncı: NOAA PSL (kaynak NCEI ICOADS R3.0.0 1800-2014, R3.0.2 2015-202507, R3.0.3 202508-). URL: https://downloads.psl.noaa.gov/Datasets/icoads/1degree/global/enh/<değişken>.<mean|nobs>.nc (sst, air, wspd, slp, rhum; her biri ~100 MB; 1960-01 … 2026-10, 802 ay, 1°). Lisans: NOAA açık veri; PSL atıf ister ("data provided by the NOAA PSL, Boulder, Colorado, USA, from their website at https://psl.noaa.gov"). Yayın: Freeman vd. 2017, doi:10.1002/joc.4775.
+- Alt küme: dört bölge kutusuyla kesişen 1° hücreler (Marmara 40,5°K × 27,5/28,5/29,5°D), 2001-01…2021-12; gözlem-ağırlıklı bölge ortalaması. Çıktı `data/icoads_aylik.csv` (5 040 satır), `data/icoads_ozet.json`. Betik `scripts/10_icoads.py`.
+### 7. NOAA CoastWatch altimetri (ERDDAP nesdisSSH1day)
+- Yayıncı: NOAA/NESDIS STAR, ERDDAP: NOAA NMFS SWFSC ERD. URL: https://coastwatch.pfeg.noaa.gov/erddap/griddap/nesdisSSH1day (sla, ugos, vgos; 0,25° günlük; 2017-02-13 … 2026-09-28; "EXPERIMENTAL"; RADS). Lisans: serbest kullanım/dağıtım, garanti yok; NOAA CoastWatch/OceanWatch ve SWFSC ERD anılmalı.
+- İndirilen: enlem 35-43, boylam 22-42, 2017-02-13 … 2021-09-05 (3 .nc dosyası, 1 656 gün; kaynakta 10 gün eksik). EKE SLA gradyanından hesaplanır (ugos/vgos Karadeniz-Marmara'da boş). Çıktılar `data/altimetri_*.csv`, `data/altimetri_ozet.json`. Betik `scripts/11_altimetri.py`.
+### 8. CalCOFI Bottle Database (resmî)
+- URL: https://calcofi.org/downloads/database/CalCOFI_Database_194903-202105_csv_16October2023.zip (37,8 MB; `194903-202105_Bottle.csv` 895 371 satır, `…_Cast.csv` 35 644 satır). Lisans: CC BY 4.0 (https://calcofi.org/data/data-usage-policy/). Kullanım: `scripts/06_calcofi_oksijen.py` (kalite bayrağı boş satırlar; 313 667 satır). Tur 1'in GitHub alt kümesinin yerine geçti.
+### 9. NOAA WOD 2020-2022 taraması ve PFL
+- s3://noaa-wod-pds/<yıl>/wod_{osd,ctd,apb,drb,mrb,xbt}_<yıl>.nc (2020-2022; OSD 2020 yok) ve wod_{pfl,gld}_2021.nc; 19 dosya, SHA-256 `data/wod_2020_2022_tarama.json`. Dört bölge kutusunda yalnız PFL 2021: Karadeniz 30, Ege 11, Akdeniz 2 profil (yalnız T/S); Marmara 0. Betikler `scripts/12_wod_2020_2022.py`, `13_pfl_karadeniz.py` (`data/wod_pfl_karadeniz_2021.csv`). Ham dosyalar silindi.
+### 10. Zenodo BRIDGE-BS CTD Eylül 2021 (kullanılmadı)
+- doi:10.5281/zenodo.16753790, METU-IMS (Örek, Yücel, Salihoğlu vd.), CC BY 4.0, `BRIDGE-BS_METU-IMS_Sep21_CTD.txt` (1,8 MB, 11 695 satır, 27 cast, 12-14 Eylül 2021, GB Karadeniz). Özet `data/bridgebs_ctd_2021_ozet.json`. Marmara değil, dönem dışı. Kardeş kayıt 17043577 (şişe kimyası) 2028-01-01'e kadar ambargolu.
+### 11. Hadjal, Hu, Barnes 2025, Harmful Algae News 79 (olay bilgisi)
+- doi:10.5281/zenodo.15632998, CC BY 4.0, PDF; yalnızca metinsel olay tarihleri, etiket değil.
+### Tur 2'de erişilemeyen sunucular
+doi.org, api.crossref.org, www.pangaea.de, data.mendeley.com, figshare.com, www.emodnet-chemistry.eu, data.marine.copernicus.eu, cds.climate.copernicus.eu, www.seadatanet.org, rda.ucar.edu, data.ioos.us, earth-search.aws.element84.com, erddap.emodnet-physics.eu, oceanview.pfeg.noaa.gov, kaggle.com.
+
+## Kullanılamayanlar (tur 1 durumu; tur 2 güncellemeleri yukarıda)
 | İstenen | Durum |
 |---|---|
 | NOAA ICOADS | `psl.noaa.gov`, `www.ncei.noaa.gov` proxy tarafından reddedildi (403); AWS Açık Veri'de paketi bulunamadı. OISST + GSOD ile yer değiştirildi (aynı veri değil). |

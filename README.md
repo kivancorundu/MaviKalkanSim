@@ -12,8 +12,11 @@ Mavi Kalkan, yapay zekâ destekli bir müsilaj erken uyarı ağı fikridir. Bu d
 ## Sonuç (dürüst özet)
 Model kanıtlanmış bir tahmin sistemi değildir: aynı gün AUC 0,59 (%95: 0,48–0,71), 48/72 saatte şans düzeyinin altında. Tek olay, tek yıl, otomatik etiket. Ayrıntı: `docs/RAPOR.md`.
 
+## Tur 2 (ICOADS, altimetri, resmî CalCOFI)
+NOAA PSL ICOADS (aylık 1°), NOAA altimetri (SLA ve ondan hesaplanan girdap kinetik enerjisi; girdap atlası değil) ve resmî CalCOFI eklendi; dört aday özellik kümesi önceden kayıtlı kuralla denendi. Sonuç: iyileşme gösterilemedi (en iyi aday ΔLL 0,008 < 0,01; iç içe AUC 0,55), model tur 1 girdileriyle kaldı. Marmara 2021 kimya verisi (WOD 2020-2022 dâhil) ve ek müsilaj etiketi bulunamadı. Ayrıntı: `docs/RAPOR.md` bölüm 9-12.
+
 ## Kaynaklar
-Kullanılan: NOAA OISST v2.1, NOAA GSOD, NOAA WOD (tarihsel bağlam), PrattSAVI/Musilaj etiketleri, CalCOFI (yalnızca oksijen ilişkisi, Türk denizlerine aktarılamadı). Alınamayan: ICOADS, Ocean Eddy. Künye: `data/KAYNAKLAR.md`.
+Kullanılan: NOAA OISST v2.1, NOAA GSOD, NOAA WOD (tarihsel bağlam), PrattSAVI/Musilaj etiketleri, CalCOFI (yalnızca oksijen ilişkisi, Türk denizlerine aktarılamadı). Tur 2: ICOADS, NOAA altimetri, resmî CalCOFI alındı; Ocean Eddy atlası 2021'i kapsamadığı için kullanılamadı. Künye: `data/KAYNAKLAR.md`.
 
 ## Yapı
 `scripts/` (indirme, işleme, `egit.py`, `test_model.js`), `data/` (küçük işlenmiş tablolar, `model.json`, `model_metrikleri.json`), `docs/RAPOR.md`.

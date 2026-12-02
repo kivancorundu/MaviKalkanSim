@@ -78,3 +78,37 @@ Yalnızca bu dört küme seçilebilir. Karşılaştırma için (seçilemez, JS'e
 6. Test kümesi üzerinde ayar yapılmaz: C ızgarası, ağaç sayısı, eşik, etiket eşiği, özellik tanımları bu bölümden sonra değiştirilmez. Etiket eşiği duyarlılığı (0,1, 0,25, 1,0 km²) yalnızca bilgi içindir, seçime girmez.
 
 **Tur 1 sonuçlarıyla karşılaştırma.** Eski sayılar `data/model_metrikleri_v2.json` içindedir (aynı gün AUC 0,590 [0,480-0,705], Brier beceri +0,043).
+
+## 10. Tur 2: elde edilenler, hâlâ engelli olanlar (erişim tarihi 2026-12-02)
+Yeni açılan sunucular (psl.noaa.gov, downloads.psl.noaa.gov, www.ncei.noaa.gov, zenodo.org, calcofi.org, coastwatch.pfeg.noaa.gov) erişilebilirdi. Ham dosyalar `.../scratchpad/veri_ham2/` altına, her biri ayrı klasöre indirildi; SHA-256 değerleri `data/sha256_ham.json` ("tur2") ve `data/KAYNAKLAR.md` içinde.
+
+| İstenen | Sonuç |
+|---|---|
+| ICOADS | ALINDI: PSL "ICOADS 1-degree Enhanced" (sst, air, wspd, slp, rhum; ortalama + gözlem sayısı; R3.0.0/3.0.2/3.0.3). AYLIK ve 1°. Marmara kutusunda yalnız 3 hücre; SST için ayda 6-77 gözlem, Nisan 2021'de hiç kayıt yok; Trabzon kutusunda hemen hiç gözlem yok. Ayrıntılı gemi gözlemi (NCEI IMMA) denenmedi: aylık gözlem sayıları zaten çok düşük. `scripts/10_icoads.py`. |
+| Ocean Eddy | KISMEN. Zenodo'da 2021'i ve Karadeniz/Marmara'yı gridli alan olarak kapsayan açık lisanslı girdap atlası yok (GLED v1.0: 1993-2019; Faghmous vd.: 1993-2014; META3.2×WOD ve girdap-eşlenmiş T/S: yalnız profil noktaları; AVISO/CMEMS META giriş ister). Yerine NOAA CoastWatch ERDDAP `nesdisSSH1day` (SLA, 0,25° günlük, RADS) alındı; jeostrofik hız dosyada Karadeniz/Marmara'da boş olduğundan EKE, SLA gradyanından hesaplandı (atlas DEĞİL). Marmara'da SLA günlerin %20-45'inde var ve EKE hesaplanamıyor; bu yüzden Kuzey Ege (24,5-26,5°D, 39,5-40,5°K) ve Batı Karadeniz (28,5-31°D, 41-42°K) kutu EKE'si kullanıldı. `scripts/11_altimetri.py`. Ürün "EXPERIMENTAL" etiketli. |
+| CalCOFI resmî | ALINDI: calcofi.org Bottle Database zip (895 371 şişe satırı, CC BY 4.0), tur 1'deki GitHub alt kümesinin yerine. ERDDAP kopyası oceanview.pfeg.noaa.gov'a yönlendiriyor (erişilemez). Sonuç değişmedi: Türk denizlerine aktarılamıyor (R² negatif), risk modeline girmez. |
+| Marmara 2020-2022 kimya | BULUNAMADI. WOD 2020-2022 (OSD, CTD, APB, DRB, MRB, XBT; 2021 PFL, GLD; toplam 19 dosya, 9,0 GB) 777 900 profil tarandı: Marmara kutusunda 0 profil. Karadeniz (Trabzon) kutusunda 2021'de 30 Argo tipi PFL profili (yalnız T/S) var; `scripts/13_pfl_karadeniz.py`. Zenodo'da BRIDGE-BS CTD Eylül 2021 (GB Karadeniz, 27 cast, CC BY 4.0) indirildi ama Marmara değil ve etiket döneminin dışında; aynı seferin şişe kimyası (Zenodo 17043577) 2028-01-01'e kadar ambargolu. NCEI veri araması Marmara için sonuç vermedi. |
+| Ek müsilaj etiketi | BULUNAMADI. Zenodo ve GitHub taraması (Cerebrum-Tech/musilaj, receptopalak/musilaj_ist vb. uygulama/GEE kodudur, etiket verisi değil). Yalnız metinsel olay bilgisi: Hadjal, Hu, Barnes 2025 (HAN 79): Ekim 2007/2008 olayları, Mart 2021 Çanakkale Boğazı birikimleri, tepe ~4 Mayıs 2021. Etiket yapılmadı (hücre düzeyi değil). Kendi eşik yöntemimizle üretilmiş etiket "gerçek etiket" sayılmayacağı için Sentinel-2'den yeni etiket üretilmedi. |
+| Hâlâ engelli | doi.org, api.crossref.org, pangaea.de, data.mendeley.com, figshare.com, emodnet-chemistry.eu, data.marine.copernicus.eu, cds.climate.copernicus.eu, seadatanet.org, rda.ucar.edu, data.ioos.us, earth-search (Element84), erddap.emodnet-physics.eu, oceanview.pfeg.noaa.gov, kaggle.com (giriş gerektirir, kapsam dışı). Bir dakika sonra yeniden denendi, değişmedi. |
+
+## 11. Tur 2 sonuçları (önceden kayıtlı kurala göre)
+Etiketler ve satırlar aynı (297 hücre-gün, 59 pozitif, 19 tarih). Aynı gün ufku, ay-bloğu dışarıda bırakma, tarih-bootstrap %95:
+
+| Küme | AUC [%95] | Brier beceri | Log kaybı |
+|---|---|---|---|
+| A (tur 1, 8 girdi) | 0,590 [0,480-0,705] | +0,043 | 0,5116 |
+| B = A+ICOADS | 0,499 [0,385-0,650] | −0,039 | 0,5372 |
+| C = A+altimetri | 0,548 [0,448-0,686] | +0,048 | 0,5034 |
+| D = A+ICOADS+altimetri | 0,486 [0,361-0,639] | −0,445 | 0,7285 |
+| Seçim süreci (iç içe) | 0,546 [0,445-0,683] | −0,005 | 0,532 |
+| Rastgele orman (D, seçilemez) | 0,645 [0,594-0,708] | +0,043 [−0,12; 0,14] | 0,501 |
+| Yalnız yeni girdiler | 0,388 [0,269-0,530] | −0,041 | 0,555 |
+
+**Karar:** en iyi aday C, log kaybı farkı 0,0082 (< 0,01) ve eşleşik %90 aralık −0,014…+0,033 sıfırı kapsıyor → **A korundu**. C'nin ΔAUC'si −0,042 (%95: −0,093…+0,034), ΔBrier beceri +0,005 (−0,035…+0,074): iyileşme gösterilemedi. Ufuk 1-3'te de hiçbir küme şansın üstüne çıkmadı (nested AUC 0,53; 0,41; 0,38). Nihai model, tur 1 modeliyle katsayı düzeyinde aynıdır (fark 0,0); `data/model.json` sürüm 3 yalnızca meta alanlar ekler. JS = Python farkı 5e-13 (`node scripts/test_model.js`).
+Yorum: ICOADS aylık olduğundan 19 tarihte yalnız 6 farklı değer alır (ay kimliği gibi davranır), blok-dışarıda-bırakmada görülmemiş aya aktarılamaz. Altimetri Marmara'yı çözmez; kutu EKE'leri komşu denizlerin durumudur. Bilgi amaçlı (seçime girmeyen, sonradan bakılan) gözlemler: yalnız-rüzgâr lojistik AUC 0,628 [0,532-0,730], Brier beceri +0,085 [0,041-0,124]; rastgele orman AUC 0,645. Bunlar ön tanımlı seçimin parçası olmadığı ve tek olaya dayandığı için model olarak benimsenmedi; bağımsız olay gelirse sınanabilir bir hipotezdir. Etiket eşiği duyarlılığı (A, AUC): 0,1 km² 0,54; 0,25 km² 0,47; 0,5 km² 0,59; 1 km² 0,40 (sonuç eşiğe çok duyarlı, yani kırılgan).
+
+## 12. Tur 2 sınırlar ve doğrulanmayanlar
+- Tek olay/tek yıl değişmedi; ek etiket yok. Doğrulanmadı: çokgenlerin gerçek müsilajla örtüşmesi, altimetri EKE'sinin Karadeniz'deki mutlak değerleri (0,25° SLA gradyanı gürültüye açık), ICOADS rüzgâr ortalamalarının kıyı rüzgârıyla uyumu (gemi gözlemleri, ayda birkaç örnek), CalCOFI ve Pratt/Musilaj lisansları (CalCOFI CC BY 4.0 doğrulandı; Pratt belirsiz).
+- ICOADS ve altimetri kanalları sayfada gösterilir ama model çıktısını etkilemez.
+- Sayfa yalnızca ekiplere haber verir; denize madde bırakmaz; önleme iddiası yoktur.
+- Yeniden üretim: `scripts/10`…`14`, `05`, `06`, `egit_v3.py`, `08_replay.py`, `09_kaynak.py`; `HAM2` ortam değişkeni ham klasörü gösterir.
