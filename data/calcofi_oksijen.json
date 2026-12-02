@@ -1,0 +1,85 @@
+{
+ "calcofi_satir": 3981,
+ "calcofi_yil_araligi": [
+  1983,
+  2021
+ ],
+ "egitim_yil_lt": 2013,
+ "calcofi_ic_dogrulama": {
+  "n": 2708,
+  "r2": 0.9836511656454492,
+  "mae_umol_kg": 8.773059958437994
+ },
+ "taban_ort_tahmin_mae_umol_kg": 81.69805057901816,
+ "turk_denizleri_aktarim": {
+  "hepsi": {
+   "n": 248,
+   "r2": -0.9068711949985864,
+   "mae_umol_kg": 62.25555397864723,
+   "taban_ort_tahmin_mae_umol_kg": 68.26839303010415,
+   "yanlilik_umol_kg": 34.65257111827105
+  },
+  "marmara": {
+   "n": 46,
+   "r2": -3.937728214452136,
+   "mae_umol_kg": 111.84493549266399,
+   "taban_ort_tahmin_mae_umol_kg": 80.20187860340175,
+   "yanlilik_umol_kg": 79.64503709509184
+  },
+  "karadeniz": {
+   "n": 41,
+   "r2": -1.059559271798054,
+   "mae_umol_kg": 158.63449161718185,
+   "taban_ort_tahmin_mae_umol_kg": 140.90996971040178,
+   "yanlilik_umol_kg": 48.54523445638721
+  },
+  "ege": {
+   "n": 110,
+   "r2": -4.198078861487344,
+   "mae_umol_kg": 18.322902315219586,
+   "taban_ort_tahmin_mae_umol_kg": 54.14452655652361,
+   "yanlilik_umol_kg": 12.559043280733878
+  },
+  "akdeniz": {
+   "n": 51,
+   "r2": -3.450275851838298,
+   "mae_umol_kg": 34.80346947183056,
+   "taban_ort_tahmin_mae_umol_kg": 29.56996816402508,
+   "yanlilik_umol_kg": 30.555226614988094
+  }
+ },
+ "model": {
+  "ozellikler": [
+   "T",
+   "S",
+   "lz",
+   "PO4",
+   "NO3"
+  ],
+  "mu": [
+   12.234281838733985,
+   33.65260624215021,
+   3.8766175744607625,
+   1.3378698819392114,
+   14.7125998492841
+  ],
+  "sd": [
+   4.173971787441311,
+   0.7115972790754498,
+   1.712867062104001,
+   1.0531760456186972,
+   14.772420529125775
+  ],
+  "coef": [
+   -31.752432119330713,
+   -1.5735498110796,
+   -4.065065790618448,
+   -89.3258510561352,
+   -25.834913773373028
+  ],
+  "b": 168.7059465478523,
+  "alpha": 1.0,
+  "not": "lz = ln(1 + derinlik_m). Eğitim: CalCOFI merged_bottle_data.csv (nutrient+O2 tam satırlar)."
+ },
+ "uyari": "CalCOFI California Akıntı Sistemi'dir. Bu model Marmara/Karadeniz değerlerini temsil etmez; aktarım sonuçları yukarıdadır."
+}
