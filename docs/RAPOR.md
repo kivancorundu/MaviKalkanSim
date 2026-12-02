@@ -50,3 +50,31 @@ Hepsi veri setlerinde karşılığı olmadığı için: fitoplankton/müsilaj in
 
 ## 8. Yeniden üretim
 `pip install pandas numpy scikit-learn netCDF4 shapely pyproj`, sonra `scripts/01_wod.py` … `07`, `egit.py`, `08_replay.py` (index.html'e veriyi gömer), `09_kaynak.py`, `node scripts/test_model.js`. `PrattSAVI/Musilaj` ve `CalCOFI/2025-capstone-calcofi` depoları `HAM/gh_<sahip>_<depo>` altına klonlanmalıdır.
+
+---
+
+# TUR 2 (yeni veri ve yeniden eğitim)
+
+## 9. Önceden kayıt (pre-registration): sonuçlara bakmadan yazıldı
+Bu bölüm, `scripts/egit_v3.py` çalıştırılmadan ve yeni özelliklerle hiçbir model değerlendirilmeden önce yazıldı ve ayrı bir commit olarak kaydedildi (commit geçmişi sırayı gösterir). Yalnızca yeni özelliklerin betimsel özetleri (eksik oranı, dağılım) görülmüştü; hiçbir model metriği görülmedi.
+
+**Görev ve etiket (değişmedi).** Marmara 2021, 0,25° OISST hücresi × uydu gözlemli gün; etiket Sentinel-2 müsilaj alanı ≥ 0,5 km². Satır kümesi tur 1 ile aynıdır (297 hücre-gün, 59 pozitif, 19 tarih): ek etiket kaynağı bulunamadığı için etiketler yenilenmedi.
+
+**Aday özellik kümeleri** (hepsi L2 lojistik regresyon, eğitim katlamasında standartlaştırılmış, C ızgarası ve iç içe blok-çapraz doğrulama tur 1 ile aynı):
+- A (tur 1 modeli): sst, anom, sst_d7, anom7, ruzgar3, ruzgar7, hava3, basinc3.
+- B = A + ICOADS (ic_sst_anom, ic_air_anom, ic_wspd_anom, ic_slp_anom, ic_rhum_anom: önceki tamamlanmış ayın bölge ortalaması, 2001-2020 aynı ay iklimine göre anomali).
+- C = A + girdap/altimetri (alt_sla7: hücrenin SLA 7 gün ort.; eke_kuzey_ege7, eke_karadeniz_bati7: kutu EKE 7 gün ort.). `alt_sla7` eksikse eğitim katlamasının ortalamasıyla doldurulur; başka eksik değer doldurulmaz (satır atılır, bütün kümelerde aynı satırlar).
+- D = A + ICOADS + altimetri (16 girdi).
+Yalnızca bu dört küme seçilebilir. Karşılaştırma için (seçilemez, JS'e aktarılmaz): eğitim-pozitif-oranı tabanı, yalnız rüzgâr, yalnız SST, yalnız yeni özellikler (ICOADS+altimetri), rastgele orman (300 ağaç, min_samples_leaf=5, D girdileri).
+
+**Doğrulama (değişmedi).** Ay blokları (Oca-Şub, Nis, May, Haz, Tem) dışarıda bırakma, test tarihlerinin ±7 gün komşuluğu eğitimden atılır, C her katlamada iç içe seçilir, güven aralığı tarihe göre bootstrap (2000, tohum 12345). Ufuklar: aynı gün, +24, +48, +72 saat (özellikler h gün geriden).
+
+**Seçim kuralı (aynı gün ufku, h=0, yalnızca log kaybı ile).**
+1. Her aday küme için dışarıda-bırakma log kaybı LL hesaplanır.
+2. A dışında en düşük LL'li küme S* olsun. S*, yalnızca LL_A − LL_S* ≥ 0,01 ise VE tarihe göre eşleşik bootstrap'ta (2000) LL_A − LL_S* farkının %90 aralığının alt sınırı > 0 ise seçilir. Aksi halde A korunur ("yeni veri kanıtlanmış iyileşme getirmedi").
+3. Ufuk 1-3 için aynı küme kullanılır (ufuk başına ayrı seçim yok).
+4. Seçim aynı CV üzerinde yapıldığı için raporlanan LL iyimserdir. Bu yüzden ek olarak iç içe (nested) tahmin verilir: her dış blokta, seçim yalnızca o bloğun dışındaki blok-çapraz doğrulama ile yapılır ve seçilen küme dış blokta sınanır. Başlık metrik bu iç içe sonuçtur; S*'ın kendi CV değeri "iyimser" etiketiyle ayrıca yazılır.
+5. İyileşme iddiası yalnızca ΔAUC (S* veya iç içe − A) tarih-bootstrap %95 aralığı 0'ı dışlıyorsa VE ΔBrier beceri > 0 ise yapılır; aksi halde "gösterilemedi" denir.
+6. Test kümesi üzerinde ayar yapılmaz: C ızgarası, ağaç sayısı, eşik, etiket eşiği, özellik tanımları bu bölümden sonra değiştirilmez. Etiket eşiği duyarlılığı (0,1, 0,25, 1,0 km²) yalnızca bilgi içindir, seçime girmez.
+
+**Tur 1 sonuçlarıyla karşılaştırma.** Eski sayılar `data/model_metrikleri_v2.json` içindedir (aynı gün AUC 0,590 [0,480-0,705], Brier beceri +0,043).
