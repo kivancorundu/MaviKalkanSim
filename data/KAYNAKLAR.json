@@ -6,6 +6,42 @@
   "gh_MucilageDetection_mucilage_detection_spie22": "58adfd877d7b84cbbbe0398165ec093e7d980795 2022-08-31T07:50:09+00:00",
   "gh_YanlingDu-SHOU_Mesoscale-Oceanic-Eddy-Dataset": "c6ac3c2f0bd2f5748cdb25212842447194d1fe16 2017-11-13T14:39:08+08:00"
  },
+ "tur2": {
+  "erisim_tarihi": "2026-12-02",
+  "indirilen": [
+   "PSL ICOADS 1-degree Enhanced (sst, air, wspd, slp, rhum; mean+nobs)",
+   "NOAA CoastWatch ERDDAP nesdisSSH1day (sla, ugos, vgos)",
+   "CalCOFI Bottle Database zip (calcofi.org)",
+   "WOD 2020-2022 OSD/CTD/APB/DRB/MRB/XBT + 2021 PFL/GLD (AWS)",
+   "Zenodo 16753790 BRIDGE-BS CTD Eylül 2021",
+   "Zenodo 15632998 HAN 79 (PDF)"
+  ],
+  "zenodo_incelenen_kullanilmayan": {
+   "5796636": "Akdeniz OSSE SSH 2015-2016 (Dryad, CC0), 2021 yok",
+   "7349753": "GLED v1.0 1993-2019",
+   "5090196": "Faghmous vd. günlük küresel girdap 1993-2014",
+   "17425853": "META3.2 DT x WOD eşleşmiş profiller (Icechunk, küresel; 2021 Karadeniz/Marmara gridli alan değil)",
+   "20607854": "Girdap-eşlenmiş T/S profilleri 1993-2021 (küresel profil seti, alan değil)",
+   "17043577": "BRIDGE-BS GB Karadeniz biyokimya Eylül 2021: AMBARGOLU (2028-01-01), indirilemedi",
+   "12795659": "Türk Boğazları Sistemi model çıktısı (gözlem değil)"
+  },
+  "reddedilen_sunucular": [
+   "doi.org",
+   "api.crossref.org",
+   "www.pangaea.de",
+   "data.mendeley.com",
+   "figshare.com",
+   "www.emodnet-chemistry.eu",
+   "earth-search.aws.element84.com",
+   "data.marine.copernicus.eu",
+   "erddap.emodnet-physics.eu",
+   "cds.climate.copernicus.eu",
+   "rda.ucar.edu",
+   "www.seadatanet.org",
+   "data.ioos.us",
+   "oceanview.pfeg.noaa.gov (CalCOFI ERDDAP yönlendirmesi)"
+  ]
+ },
  "dosya_sayilari": {
   "wod_osd_yil": 74,
   "oisst_gun": 274,
