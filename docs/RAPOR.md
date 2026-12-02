@@ -112,3 +112,39 @@ Yorum: ICOADS aylık olduğundan 19 tarihte yalnız 6 farklı değer alır (ay k
 - ICOADS ve altimetri kanalları sayfada gösterilir ama model çıktısını etkilemez.
 - Sayfa yalnızca ekiplere haber verir; denize madde bırakmaz; önleme iddiası yoktur.
 - Yeniden üretim: `scripts/10`…`14`, `05`, `06`, `egit_v3.py`, `08_replay.py`, `09_kaynak.py`; `HAM2` ortam değişkeni ham klasörü gösterir.
+
+---
+
+# TUR 3 (eksik veriyi başka kaynaklardan arama, yeni gerçek kanallar, yeniden eğitim)
+
+## 13. Tur 3 önceden kayıt (pre-registration): sonuçlara bakmadan yazıldı
+Bu bölüm, `scripts/egit_v4.py` yazılmadan/çalıştırılmadan ve yeni özelliklerle hiçbir model değerlendirilmeden önce ayrı bir commit olarak kaydedildi. Yeni özelliklerin yalnızca betimsel özetleri görüldü (eksik oranı ve dağılım; etiketle ilişkisi bakılmadı).
+
+**Görev, etiket, satırlar (değişmedi).** Marmara 2021, 0,25° OISST hücresi × uydu gözlemli gün, etiket Sentinel-2 müsilaj alanı ≥ 0,5 km² (PrattSAVI/Musilaj). Bu turda ek etiket kaynağı bulunamadı (bölüm 14); yani 297 hücre-gün, 59 pozitif, 19 tarih, TEK olay. Bu yüzden "tüm olayı dışarıda bırakma" doğrulaması yapılamaz; doğrulama tur 1-2 ile aynı ay-bloğu dışarıda bırakmadır (Oca-Şub, Nis, May, Haz, Tem; test tarihlerinin ±7 gün komşuluğu eğitimden atılır; C iç içe seçilir; tarih-bootstrap 2000, tohum 12345).
+
+**Yeni özellikler (tamamı gerçek, açık veri; tanımlar `scripts/21_ozellikler_tur3.py`).**
+- `ccmp_w3`, `ccmp_w7`: RSS CCMP V3.1 L4 rüzgâr analizi (0,25°, 6 saatlik; CC BY 4.0) hücre rüzgâr hızının 3 ve 7 günlük ortalaması (t günü dâhil). Gözlem değil analiz ürünüdür. Eksik yok.
+- `chl7`: Aqua MODIS 4 km günlük klorofil-a, hücre içi log10 ortalama, t-7…t-1 günlerinin ortalaması (en az 2 geçerli gün). t günü KASITLI dışarıda (aynı gün mücilaj yüzeyinin uydu klorofilini doğrudan etkilemesi karıştırıcıdır; yine de mücilaj günlerce kaldığı için ön günler de etkilenebilir; bu bir sınırlamadır). Etiketli satırların %17,8'inde boştur; yalnız bu özellik (ve `alt_sla7`) eğitim katlamasının ortalamasıyla doldurulur.
+- `yag7`, `yag30`: NOAA PSL CPC günlük yağış (0,5°), Marmara havzası kutusu kara hücre ortalamasının t-8…t-2 (7 gün) ve t-31…t-2 (30 gün) toplamı. t-1 ve t kasıtlı dışarıda (CPC gün sınırı UTC 00-24 değildir; GSOD ile karşılaştırma: aynı gün r=0,65, bir gün kayık r=0,74). Nehir debisi DEĞİLDİR; yalnız vekil.
+Bunlardan biri başka veriyle uyuşmadığı için çıkarıldı: CHIRPS 5 günlük yağış (CPC ile r = -0,05). Karıştırıcı etkiler dışında ek özellik denenmeyecektir.
+
+**Aday kümeler (hepsi L2 lojistik regresyon, eğitim katlamasında standartlaştırılmış; C ızgarası tur 1-2 ile aynı).** Seçilebilir olanlar:
+- A (tur 1-2 modeli): sst, anom, sst_d7, anom7, ruzgar3, ruzgar7, hava3, basinc3.
+- W: A'da GSOD rüzgârı (ruzgar3, ruzgar7) CCMP rüzgârıyla (ccmp_w3, ccmp_w7) değiştirilmiş hâli (8 girdi).
+- V: A + ccmp_w3 + ccmp_w7 (10 girdi).
+- K: A + chl7 (9 girdi).
+- Y: A + yag7 + yag30 (10 girdi).
+- Z: A + ccmp_w3 + ccmp_w7 + chl7 + yag7 + yag30 (13 girdi).
+Seçilemez, yalnız bilgi için (JS'e aktarılmaz): C₂ (tur 2'nin altimetri kümesi, A + alt_sla7 + eke_kuzey_ege7 + eke_karadeniz_bati7), E (A + tüm tur 2 + tur 3 özellikleri: 8+5+3+5 = 21 girdi), rastgele orman (300 ağaç, min_samples_leaf=5, E girdileri), yalnız GSOD rüzgârı, yalnız CCMP rüzgârı (ccmp_w3, ccmp_w7), yalnız yeni tur 3 girdileri (ccmp+chl7+yag), eğitim-pozitif-oranı tabanı.
+
+**Seçim kuralı (aynı gün ufku h=0, yalnızca log kaybı, tek kural).**
+1. Her seçilebilir küme için dışarıda-bırakma log kaybı LL hesaplanır.
+2. A dışında en düşük LL'li küme S* olsun. S*, yalnızca LL_A − LL_S* ≥ 0,01 ise VE tarihe göre eşleşik bootstrap'ta (2000) LL_A − LL_S* farkının **%1'inci yüzdelik değeri** > 0 ise seçilir. (%1, 5 seçilebilir aday için Bonferroni düzeltmesidir: tek yanlı %5/5; tur 2'de %5'inci yüzdelik kullanılmıştı ve 3 aday vardı.) Aksi halde A korunur ve "yeni veri kanıtlanmış iyileşme getirmedi" denir.
+3. Ufuk 1-3 için aynı küme kullanılır.
+4. İç içe (nested) tahmin: her dış blokta seçim yalnızca o bloğun dışındaki veriyle (iç blok-çapraz doğrulama, 300 bootstrap, yine %1'inci yüzdelik) yapılır; başlık metrik bu iç içe sonuçtur. S*'ın kendi CV değeri "iyimser" etiketiyle ayrıca yazılır.
+5. İyileşme iddiası yalnızca ΔAUC (S* veya iç içe − A) tarih-bootstrap %95 aralığı 0'ı dışlıyorsa VE ΔBrier beceri > 0 ise yapılır; aksi halde "gösterilemedi". "Şansın üstünde" iddiası için AUC %95 alt sınırı > 0,5 gerekir.
+6. Test kümesi üzerinde ayar yok: C ızgarası, ağaç sayısı, eşikler, etiket eşiği (0,5 km²), özellik tanımları bu bölümden sonra değiştirilmez. Etiket eşiği duyarlılığı (0,1/0,25/0,5/1 km²) yalnızca bilgi içindir.
+7. Bağımsız saha kontrolü (yalnız betimsel, seçime girmez): Karadurmuş & Sarı 2022 (Tablo 1, 4) Kapıdağ'daki dört istasyonda 22 Nisan 2021 çözünmüş oksijen doygunluğunu %24-45 bildirir; bu istasyonların düştüğü 0,25° hücrelerde o günkü Sentinel-2 etiketi ve modelin dışarıda-bırakma riski yan yana yazılacaktır.
+8. Sonuç iyileşmezse mevcut model (A) korunur ve bu açıkça yazılır.
+
+**Karşılaştırma.** Eski sayılar `data/model_metrikleri_v2.json` ve tur 2 (`docs/RAPOR.md` bölüm 11): aynı gün AUC 0,590 [0,480-0,705], Brier beceri +0,043.

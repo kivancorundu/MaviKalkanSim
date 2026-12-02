@@ -1,0 +1,25 @@
+{
+ "kaynak": "NOAA PSL CPC Global Unified Gauge-Based Analysis of Daily Precipitation V1.0 RT (0,5 derece)",
+ "lisans": "NOAA PSL açık veri; atıf: CPC Global Unified Precipitation data provided by the NOAA PSL, Boulder, Colorado, USA, https://psl.noaa.gov",
+ "kutu": {
+  "enlem": [
+   39.8,
+   41.6
+  ],
+  "boylam": [
+   26.0,
+   30.6
+  ]
+ },
+ "gecerli_hucre": 26,
+ "gun": 731,
+ "gsod_ile_r_ayni_gun": 0.6510865263490925,
+ "gsod_ile_r_cpc_bir_gun_oncesi": 0.7394624696145736,
+ "toplam_mm_cpc": 567.52,
+ "toplam_mm_gsod": 510.66666666666663,
+ "n_karsilastirma_gunu": 271,
+ "sha256": {
+  "precip.2020.nc": "45af0378a4ee885b63bac797284866c1e39b828775093a667b8dc5baaf26b72a",
+  "precip.2021.nc": "e4ca984593b551f2b56407cbcdadc2b0eb3cb46a069dab436a83f3d0d7d4e70e"
+ }
+}

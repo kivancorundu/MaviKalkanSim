@@ -25,3 +25,6 @@ def sha256(path):
         for blk in iter(lambda: f.read(1 << 20), b""):
             h.update(blk)
     return h.hexdigest()
+
+# Tur 3 ham klasörü (her indirme kendi alt klasöründe; ham dosyalar depoya konmaz)
+HAM3 = os.environ.get("HAM3", "/tmp/claude-0/-home-user-MaviKalkanSim/b29f5572-d255-58b5-856d-61099332c843/scratchpad/veri_ham3")

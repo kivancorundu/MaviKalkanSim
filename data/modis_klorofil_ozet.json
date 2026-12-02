@@ -1,0 +1,16 @@
+{
+ "kaynak": "Aqua MODIS L3SMI günlük klorofil-a 4 km (ERDDAP erdMH1chla1day)",
+ "lisans": "NASA açık veri politikası; ERDDAP lisans notu: serbest kullanım, garanti yok",
+ "gecerli_piksel_orani": 0.07182681183536982,
+ "hucre_gun_sayisi": 2042,
+ "tarih_sayisi": 163,
+ "hucre_sayisi": 22,
+ "log10chl_ortalama": 0.5276898628795299,
+ "sha256": {
+  "chla_1.nc": "6caf3d5a0445ae1fa0105c062823573139240956f9e1da8d8047040e2f24f87a",
+  "chla_2.nc": "a8b51b42bb9a6a4e7093256ca31a2772995af42e7dd6942dfa59e0032d45cc76",
+  "chla_3.nc": "247de4fe3b2cf4760dd20674bfe96c4cc4ac3d1404209178319aa61d64cb1de3",
+  "chla_4.nc": "002064f80ab08086c0acdb272cec3cd6241ba6a8a4bae9adfb4d1bdf165752a5",
+  "chla_5.nc": "9f16411bb996a38bea05b08a4846224dff28f267658a5f5e7d38e98501303ef9"
+ }
+}

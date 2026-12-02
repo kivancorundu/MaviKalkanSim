@@ -1,0 +1,19 @@
+{
+ "kaynak": "RSS CCMP V3.1 6 saatlik rüzgâr analizi (ERDDAP ccmp_31)",
+ "lisans": "CC BY 4.0",
+ "atif": "Mears vd. 2022, doi:10.3390/rs14174230; Atlas vd. 2011",
+ "hucre_sayisi": 22,
+ "satir": 6292,
+ "tarih_araligi": [
+  "2020-11-20",
+  "2021-09-01"
+ ],
+ "eksik_oran_2021_ocak_agustos": 0.0,
+ "ort_ws_2021_ocak_agustos_ms": 4.064506921062477,
+ "sha256": {
+  "ws_a.csv": "78405b8302e638b327f81fa945f047959428eac072989ddac3c0448e9c7c0b9e",
+  "ws_b.csv": "7a138f824dd102ea5f37775d7d33a0ea6df7de83b31d2edd0aeba2736196f720",
+  "ws_c.csv": "166b9883a178760508c04a532c30f707bf50945d19009b4a2dc9a51c76d575de",
+  "ws_d.csv": "0607d5152f458dec2475fc64e6392ba2d78b6faec26c204c02ec188a4406fb42"
+ }
+}
