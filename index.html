@@ -316,6 +316,7 @@
   .gosterge.yok .gosterge-deger { color: var(--sonuk); font-size: 17px; }
   .gosterge-kaynak { font-family: var(--f-mono); font-size: 10.5px; color: var(--sonuk); }
   .gostergeler { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  @media (max-width: 520px) { .gostergeler { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .gosterge { padding: 9px; gap: 4px; } .gosterge-deger { font-size: 18px; } .gosterge canvas { height: 32px; } .gosterge .kas { font-size: 10px; } }
   .sahne-kutu { position: relative; border-radius: var(--r); overflow: hidden; border: 1px solid var(--cizgi); background: #050b16; aspect-ratio: 16 / 8; max-width: 100%; }
   .sahne-kutu canvas { display: block; width: 100%; height: 100%; }
   .kart .ozet { display: grid; gap: 6px; font-size: 13px; color: var(--soluk); }
@@ -695,14 +696,14 @@
       T.push({ ad: 'Kuzey Ege girdap kinetik enerjisi (7 gün)', deger: R_.oz_gun.eke_kuzey_ege7[d], d: 0, birim: 'cm²/s²', kaynak: 'NOAA altimetri, SLA gradyanından · 24,5-26,5°D 39,5-40,5°K (Çanakkale Boğazı çıkışı); modele girmedi', f: (k) => R_.oz_gun.eke_kuzey_ege7[k] });
       T.push({ ad: 'Batı Karadeniz girdap kinetik enerjisi (7 gün)', deger: R_.oz_gun.eke_karadeniz_bati7[d], d: 0, birim: 'cm²/s²', kaynak: 'NOAA altimetri, SLA gradyanından · 28,5-31°D 41-42°K (İstanbul Boğazı çıkışı); modele girmedi', f: (k) => R_.oz_gun.eke_karadeniz_bati7[k] });
       const lg = (ad, key, dd, birim, kaynak) => { const f = (k) => { const z = hucreVal(R_.oz[key], k, c); return z === null ? null : Math.pow(10, z); }; T.push({ ad, deger: f(d), d: dd, birim, yokYazi: 'bulutlu: geçerli piksel yok', kaynak, f }); };
-      T.push({ ad: 'Rüzgâr hızı, ERA5 (3 gün ort.)', deger: hucreVal(R_.oz.era_w3, d, c), d: 1, birim: 'm/s', kaynak: 'Open-Meteo / Copernicus ERA5 (0,25° saatlik, CC BY 4.0) · günlük ortalamaların 3 gün ort.; tur 4 adayı, modele girmedi', f: (k) => hucreVal(R_.oz.era_w3, k, c) });
-      T.push({ ad: 'Sakin gün oranı, son 7 gün (ERA5)', deger: (() => { const z = hucreVal(R_.oz.era_calm7, d, c); return z === null ? null : z * 100; })(), d: 0, birim: '%', kaynak: 'ERA5 günlük ortalama rüzgâr < 3 m/s olan günlerin oranı (t-6…t); tur 4 adayı, modele girmedi', f: (k) => { const z = hucreVal(R_.oz.era_calm7, k, c); return z === null ? null : z * 100; } });
-      T.push({ ad: 'Kısa dalga ışınım, 7 gün ort. (ERA5)', deger: hucreVal(R_.oz.era_rad7, d, c), d: 0, birim: 'W/m²', kaynak: 'Open-Meteo / Copernicus ERA5 · 7 günlük ortalama; tur 4 adayı, modele girmedi', f: (k) => hucreVal(R_.oz.era_rad7, k, c) });
-      T.push({ ad: 'Aerosol optik derinliği, 3 gün (NASA POWER)', deger: hucreVal(R_.oz.pw_aod3, d, c), d: 2, birim: 'AOD 550 nm', kaynak: 'NASA POWER (MERRA-2) AOD_55, nokta sorgusu; toz/aerosol vekili; tur 4 adayı, modele girmedi', f: (k) => hucreVal(R_.oz.pw_aod3, k, c) });
-      T.push({ ad: 'SST gradyanı (cephe), 3 gün ort. (MUR)', deger: hucreVal(R_.oz.mur_grad3, d, c), d: 3, birim: 'K/km', yokYazi: 'hücre çoğunlukla kara/maske', kaynak: 'NASA JPL MUR SST v4.1, 0,01°; hücre içi gradyan büyüklüğü; tur 4 adayı, modele girmedi', f: (k) => hucreVal(R_.oz.mur_grad3, k, c) });
-      lg('Partikül organik karbon, önceki 7 gün (MODIS)', 'poc7n', 0, ' mg/m³', 'NASA Aqua MODIS R2022SQ 4 km POC; hücre içi log-ortalamanın antilogu, t-7…t-1; mücilaj ve bulut etkilenebilir; tur 4 adayı, modele girmedi');
-      lg('Klorofil-a, önceki 7 gün (ESA OC-CCI)', 'cci_chl7', 2, ' mg/m³', 'ESA Ocean Colour CCI v6.0 (birleşik sensör, 4 km), antilog, t-7…t-1; tur 4 adayı, modele girmedi');
-      lg('Kd490 (bulanıklık), önceki 7 gün (MODIS)', 'kd7n', 2, ' 1/m', 'NASA Aqua MODIS R2022SQ Kd490, antilog, t-7…t-1; tur 4 adayı, modele girmedi');
+      T.push({ ad: 'Rüzgâr hızı, ERA5 (3 gün ort.)', deger: hucreVal(R_.oz.era_w3, d, c), d: 1, birim: 'm/s', kaynak: 'Open-Meteo ERA5 · 0,25° · tur 4 adayı, modele girmedi', f: (k) => hucreVal(R_.oz.era_w3, k, c) });
+      T.push({ ad: 'Sakin gün oranı, son 7 gün (ERA5)', deger: (() => { const z = hucreVal(R_.oz.era_calm7, d, c); return z === null ? null : z * 100; })(), d: 0, birim: '%', kaynak: 'ERA5 günlük rüzgâr < 3 m/s günlerin oranı · tur 4 adayı, modele girmedi', f: (k) => { const z = hucreVal(R_.oz.era_calm7, k, c); return z === null ? null : z * 100; } });
+      T.push({ ad: 'Kısa dalga ışınım, 7 gün ort. (ERA5)', deger: hucreVal(R_.oz.era_rad7, d, c), d: 0, birim: 'W/m²', kaynak: 'Open-Meteo ERA5 · tur 4 adayı, modele girmedi', f: (k) => hucreVal(R_.oz.era_rad7, k, c) });
+      T.push({ ad: 'Aerosol optik derinliği, 3 gün (NASA POWER)', deger: hucreVal(R_.oz.pw_aod3, d, c), d: 2, birim: 'AOD 550 nm', kaynak: 'NASA POWER AOD_55 · tur 4 adayı, modele girmedi', f: (k) => hucreVal(R_.oz.pw_aod3, k, c) });
+      T.push({ ad: 'SST gradyanı (cephe), 3 gün ort. (MUR)', deger: hucreVal(R_.oz.mur_grad3, d, c), d: 3, birim: 'K/km', yokYazi: 'hücre çoğunlukla kara/maske', kaynak: 'NASA JPL MUR 0,01° · tur 4 adayı, modele girmedi', f: (k) => hucreVal(R_.oz.mur_grad3, k, c) });
+      lg('Partikül organik karbon, önceki 7 gün (MODIS)', 'poc7n', 0, ' mg/m³', 'Aqua MODIS POC 4 km · t-7…t-1 · tur 4 adayı, modele girmedi');
+      lg('Klorofil-a, önceki 7 gün (ESA OC-CCI)', 'cci_chl7', 2, ' mg/m³', 'ESA OC-CCI v6.0 · t-7…t-1 · tur 4 adayı, modele girmedi');
+      lg('Kd490 (bulanıklık), önceki 7 gün (MODIS)', 'kd7n', 2, ' 1/m', 'Aqua MODIS Kd490 · t-7…t-1 · tur 4 adayı, modele girmedi');
     } else {
       ic('sst', 'Yüzey sıcaklığı, önceki ay (ICOADS)', 1, '°C');
       const al = YN.alt[b];
