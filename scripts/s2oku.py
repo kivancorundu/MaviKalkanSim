@@ -39,10 +39,10 @@ def _oku_bant(href, olcek, ofs, mod, n_cikis):
         a = ds.read(1, out_shape=(n_cikis, n_cikis), resampling=mod)
     return a
 
-def oku(item, f=F, yeniden=3):
+def oku(item, f=F, yeniden=3, onbellek=True):
     """(refl[8,H,W] float32 NaN=nodata, scl[H,W] uint8, meta). Önbellek: ONBELLEK/<id>.npz"""
     os.makedirs(ONBELLEK, exist_ok=True); yol = os.path.join(ONBELLEK, item.id + f"_{f}.npz")
-    if os.path.exists(yol):
+    if onbellek and os.path.exists(yol):
         z = np.load(yol); return z["refl"].astype(np.float32), z["scl"], {"id": item.id, "baseline": item.properties.get("s2:processing_baseline"), "ofs_var": bool(z["ofs"][0])}
     n = 10980 // f; son = None
     for k in range(yeniden + 1):
@@ -56,8 +56,8 @@ def oku(item, f=F, yeniden=3):
                 ofs_var = bool(min(p1) >= 800.0)
                 refl = (dnler - (1000.0 if ofs_var else 0.0)) * 1e-4
                 scl = _oku_bant(item.assets["scl"].href, 1, 0, Resampling.mode, n).astype(np.uint8)
-            np.savez(yol + ".tmp.npz", refl=refl.astype(np.float16), scl=scl, ofs=np.array([ofs_var, p1[0], p1[1]])); os.replace(yol + ".tmp.npz", yol)
-            return refl, scl, {"id": item.id, "baseline": item.properties.get("s2:processing_baseline"), "ofs_var": ofs_var}
+            if onbellek: np.savez(yol + ".tmp.npz", refl=refl.astype(np.float16), scl=scl, ofs=np.array([ofs_var, p1[0], p1[1]])); os.replace(yol + ".tmp.npz", yol)
+            return refl, scl, {"id": item.id, "baseline": item.properties.get("s2:processing_baseline"), "ofs_var": ofs_var, "p1min": float(min(p1))}
         except Exception as e:
             son = e; time.sleep(2 ** (k + 1))
     raise RuntimeError(f"okuma başarısız {item.id}: {son}")

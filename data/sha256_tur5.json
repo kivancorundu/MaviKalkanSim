@@ -1,0 +1,407 @@
+{
+ "oisst_erddap": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "oisst_erddap/M_2002.nc": {
+    "bayt": 172252,
+    "sha256": "f9b82f37111eb8f1cbdb4a908065233654afec84f1e44c28f117d76be3d30e58"
+   },
+   "oisst_erddap/M_2003.nc": {
+    "bayt": 172252,
+    "sha256": "aa6a659cfd889865440319673c159f5ad5b65d5f21aded01f4d1e5d5d1ecb72a"
+   },
+   "oisst_erddap/M_2004.nc": {
+    "bayt": 172700,
+    "sha256": "c5587b8e715b26a0cfb5db1f2e17c85daa2ace31df5fb5b61751d3114677b59b"
+   },
+   "oisst_erddap/M_2005.nc": {
+    "bayt": 172252,
+    "sha256": "303f69e75e6c8345e30476fa7e24fc0955460fa6da633415506ba1be39ea28dd"
+   },
+   "oisst_erddap/M_2006.nc": {
+    "bayt": 172252,
+    "sha256": "e57e075e88f0b0a595f06a63d433f7b246087d129f9dc2d4f98a7e3eee4f661b"
+   },
+   "oisst_erddap/M_2007.nc": {
+    "bayt": 172252,
+    "sha256": "0eb658393b96f078c4b825b07d295470f91ed5a7acfe07552df90fef5c81a7c8"
+   },
+   "oisst_erddap/M_2008.nc": {
+    "bayt": 172700,
+    "sha256": "6f8dbabbfaad5c2e66a72fdedf758db298d40400895026d2351bc427a4540666"
+   },
+   "oisst_erddap/M_2009.nc": {
+    "bayt": 172252,
+    "sha256": "852d0088a9b5aff08f22be8f6b7fb63e0ebb470b5c180db1998848a9c05742a2"
+   },
+   "oisst_erddap/M_2010.nc": {
+    "bayt": 172252,
+    "sha256": "da57ac32a4dd2fe309d8424c5b4cf238910386e3c8e30796f71615bb5cd9ed02"
+   },
+   "oisst_erddap/M_2011.nc": {
+    "bayt": 172252,
+    "sha256": "bc5cbea5b1e8d3dd18dd6d82f769448a06507ecbf22c8a124b0bf7ffa27cdc10"
+   },
+   "oisst_erddap/M_2012.nc": {
+    "bayt": 172700,
+    "sha256": "1ffd1087e056cdf497cb088daa1826dc52142a3308ba1f454953ba4e3d611018"
+   },
+   "oisst_erddap/M_2013.nc": {
+    "bayt": 172252,
+    "sha256": "bd55a26c636ea669c71935d3de2fc6cdfd373d707bff1a7d4544494afeeec853"
+   },
+   "oisst_erddap/M_2014.nc": {
+    "bayt": 172252,
+    "sha256": "d56e961c801594cefd7900dc806bd41b7ab0c658ed06778ddb730361c744e4b1"
+   },
+   "oisst_erddap/M_2015.nc": {
+    "bayt": 172252,
+    "sha256": "707a441903433dd9a139c36ad00d59c9f64e34bfa2bf42f48be5ac02fbef9ba9"
+   },
+   "oisst_erddap/M_2016.nc": {
+    "bayt": 172700,
+    "sha256": "f753b3f58e3314bac14b928c7fbc2c75387ec1b88c2d65d4d9ff9ba50942590c"
+   },
+   "oisst_erddap/M_2017.nc": {
+    "bayt": 172252,
+    "sha256": "3ac8130b1dd4dc1e5cbe003ddaf77b8112e46aba5f63ac11c9dfcd53ea9b2a71"
+   },
+   "oisst_erddap/M_2018.nc": {
+    "bayt": 172252,
+    "sha256": "3949c02f28fd7fd9aae3d3d7ae1a29291bd673318f52fee4cf587a1b0ec6bc84"
+   },
+   "oisst_erddap/M_2019.nc": {
+    "bayt": 172252,
+    "sha256": "a946892a8b49c072e12dbb18964aaa7313347b98178a3f00e0ea369047912624"
+   },
+   "oisst_erddap/M_2020.nc": {
+    "bayt": 172700,
+    "sha256": "1c2053ff07d4f52026eead377d6034cc0742942d182481fc0f777613646589e4"
+   },
+   "oisst_erddap/M_2021.nc": {
+    "bayt": 171356,
+    "sha256": "60429e4132e9c2e211bde0efabb748a7f42004bd38fe306497bc3eafcbfd3a92"
+   },
+   "oisst_erddap/M_2022.nc": {
+    "bayt": 171804,
+    "sha256": "732a651639772390084d785ac0a99a658a5e0a2a7702b716c6886e400f81739f"
+   },
+   "oisst_erddap/M_2023.nc": {
+    "bayt": 166876,
+    "sha256": "ac9225e883d50d0b48bb0be4f292e41faf99ee229df9d9728639bd1cd440dca5"
+   },
+   "oisst_erddap/M_2024.nc": {
+    "bayt": 172252,
+    "sha256": "f42dd74bd5cc7eb6ba01811043e52e2525afe47036a03f6184d9aab5a389c751"
+   },
+   "oisst_erddap/M_2025.nc": {
+    "bayt": 171804,
+    "sha256": "da77ee6d2a565c8f6f1ff211237c47a732f0825ea0d8a249496c166b3bfd3aee"
+   }
+  },
+  "not": {
+   "erddap": "ncdcOisst21Agg_LonPM180",
+   "degisken": [
+    "sst",
+    "anom"
+   ],
+   "kutu_la0_la1_lo0_lo1": [
+    40.1,
+    41.1,
+    26.9,
+    29.4
+   ]
+  }
+ },
+ "chl_erddap": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "chl_erddap/M_2002.nc": {
+    "bayt": 1539408,
+    "sha256": "c2d3a1f98c345e60b4da62a6ac24a729d45edaa357ecbc815ac15cc8f99590c6"
+   },
+   "chl_erddap/M_2003.nc": {
+    "bayt": 3232432,
+    "sha256": "bfb818d85e9d797ed03c3b378b7d5053a65010b2fa16f29080f7bfd48dd5ecd8"
+   },
+   "chl_erddap/M_2004.nc": {
+    "bayt": 3250160,
+    "sha256": "df7280d172847703c32123f8063e4ce474e728a9a5314d7b78392130fb012478"
+   },
+   "chl_erddap/M_2005.nc": {
+    "bayt": 3232432,
+    "sha256": "45ab30eddb7c2468bec7cebe63d5476373bc33d972ddd5e9c676ae1db5876d06"
+   },
+   "chl_erddap/M_2006.nc": {
+    "bayt": 2975376,
+    "sha256": "8d36a99d9491bf42bc2d870d3441f1d42c052b4a174c2df623d6db3b59d0db55"
+   },
+   "chl_erddap/M_2007.nc": {
+    "bayt": 3241296,
+    "sha256": "76b766ed942b89bd19d4732a4c9340ee0de2c57bb9673f21f86ca27e58a100b7"
+   },
+   "chl_erddap/M_2008.nc": {
+    "bayt": 3232432,
+    "sha256": "68125038c8db29b120bf5cc11a1d63d77a3aeaf8027cd2fb0dcd4720071d04be"
+   },
+   "chl_erddap/M_2009.nc": {
+    "bayt": 3241296,
+    "sha256": "10268945c365210bdecf0808f8b3de670d73667483762d77df22279668499f02"
+   },
+   "chl_erddap/M_2010.nc": {
+    "bayt": 3241296,
+    "sha256": "34f60a0fb00c03b9d0995cf7fc78d73b798e44d6d4f094625fcacf13ca1fa36a"
+   },
+   "chl_erddap/M_2011.nc": {
+    "bayt": 3241296,
+    "sha256": "61baa13575957f56ed4c708d095912129b3b6d4caffc90f6a6c273586dc25b3d"
+   },
+   "chl_erddap/M_2012.nc": {
+    "bayt": 3250160,
+    "sha256": "84defb9b52de7ba221534291281b8f13ea7964a05350f85150ab026d38641235"
+   },
+   "chl_erddap/M_2013.nc": {
+    "bayt": 3241296,
+    "sha256": "e16cc0f702e33eb14094c0a2345aed42b2844c3eb6df1b1572d073d8d4129e9d"
+   },
+   "chl_erddap/M_2014.nc": {
+    "bayt": 3241296,
+    "sha256": "1296a5f2c6bb475c80136da0d9927690e7fb06c62e985b067a00434ecd737cdb"
+   },
+   "chl_erddap/M_2015.nc": {
+    "bayt": 3232432,
+    "sha256": "640d2729199ea59e75f5a7f32ffbf1367dd8c2c3ac97a2412083267f8bdcf7f7"
+   },
+   "chl_erddap/M_2016.nc": {
+    "bayt": 3241296,
+    "sha256": "f98966378736bd392dd909fa406c15b578006ce0395007ae0678be7858d61746"
+   },
+   "chl_erddap/M_2017.nc": {
+    "bayt": 3232432,
+    "sha256": "bddd4451b974c6cad9a2036127ec8aebb397499df500bc57f1b324230ccbcb02"
+   },
+   "chl_erddap/M_2018.nc": {
+    "bayt": 3241296,
+    "sha256": "09508ae62fe40db0fb0981bc099758572d6c4b9f4229c60c28bcf3b6fe4fa751"
+   },
+   "chl_erddap/M_2019.nc": {
+    "bayt": 3232432,
+    "sha256": "fe9f87cdcd61673a367fe0304ef860a22428531ba19c60fd5b80b2bc212fe4f5"
+   },
+   "chl_erddap/M_2020.nc": {
+    "bayt": 3250160,
+    "sha256": "ddf9ed44d211c3aa97a32d389e8bd42058a409ad1f53fa3d3045db72a668dd8d"
+   },
+   "chl_erddap/M_2021.nc": {
+    "bayt": 3241296,
+    "sha256": "b9e2b5ae3c6013bb1374c7b1bde5b6f0a8ec2a00373ceff7d555c5e6a085b10f"
+   },
+   "chl_erddap/M_2022.nc": {
+    "bayt": 2851280,
+    "sha256": "e6a9512f3b151c42be3c635c651c38c1fe3e1f846eb0e1e4405787e7fe98c27e"
+   },
+   "chl_erddap/M_2023.nc": {
+    "bayt": 2434672,
+    "sha256": "bf373bb2a6e4ffe0fa321b2fbf4275a88ae32919772dc18c7c191a9390ff9cd3"
+   },
+   "chl_erddap/M_2024.nc": {
+    "bayt": 2718320,
+    "sha256": "849e78bfa19826df7791fbb5ca6c7828c19f5667dedfd7c30f4f4dcdf961f5fa"
+   },
+   "chl_erddap/M_2025.nc": {
+    "bayt": 2709456,
+    "sha256": "84dbf535eb8b4640183357578c779dc37c16a379f3e452c38d7bf5ab219babad"
+   }
+  },
+  "not": {
+   "erddap": "erdMH1chla1day_R2022SQ",
+   "degisken": [
+    "chlor_a"
+   ],
+   "kutu_la0_la1_lo0_lo1": [
+    40.2,
+    41.25,
+    26.8,
+    30.2
+   ]
+  }
+ },
+ "power_merra2_gunluk": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "power_merra2_gunluk/P_40.375_27.375.json": {
+    "bayt": 434696,
+    "sha256": "5915518d4bf31710937861764eb2f38d50f7213013cabdc8b820775e577df3b4"
+   },
+   "power_merra2_gunluk/P_40.375_27.625.json": {
+    "bayt": 434696,
+    "sha256": "4ec556692032bef165970944835636b4f11545a4d72aafea64d4649493f21527"
+   },
+   "power_merra2_gunluk/P_40.375_28.125.json": {
+    "bayt": 434966,
+    "sha256": "48bbe1c878439a66199db08e1ca579801787e61ddd3956deeedb3349b95e36b3"
+   },
+   "power_merra2_gunluk/P_40.375_28.375.json": {
+    "bayt": 434966,
+    "sha256": "52e5a5f38cd101c3406098c1f143006bf202119f411b398bfcdc6911cd924212"
+   },
+   "power_merra2_gunluk/P_40.375_28.625.json": {
+    "bayt": 431309,
+    "sha256": "a48ea4e0a5cb98e45398ef3450af070e96721c2c95e8a875a182bb85ccd0c514"
+   },
+   "power_merra2_gunluk/P_40.375_28.875.json": {
+    "bayt": 431308,
+    "sha256": "0d2f6b2848ec2f199c0470fda8fc228c1a6cb7e6778782553ffec1c8cea5c0ca"
+   },
+   "power_merra2_gunluk/P_40.625_27.125.json": {
+    "bayt": 434938,
+    "sha256": "d17d2c7a35a8162cb16e12368c535363a55834c9fc20a1025bed0d27bef73e31"
+   },
+   "power_merra2_gunluk/P_40.625_27.375.json": {
+    "bayt": 434694,
+    "sha256": "ef89509be460b86f85965f14dd8e9595fcc8f9ef4d960d8edb3e9956447320ce"
+   },
+   "power_merra2_gunluk/P_40.625_27.625.json": {
+    "bayt": 434696,
+    "sha256": "ac07f6b801b796deab967795b2963df96f892139710cebd22f1ea7958d0e2a04"
+   },
+   "power_merra2_gunluk/P_40.625_27.875.json": {
+    "bayt": 434966,
+    "sha256": "7e9be5f0e5d669ca875bd63f43d72a4c39e47359dbd2b0c1c73dd900ba69cea9"
+   },
+   "power_merra2_gunluk/P_40.625_28.125.json": {
+    "bayt": 434966,
+    "sha256": "c79d129d2b1b1b224542ba917b5d03ab3dc438886b3a2ff3b07d439cc13a4c0d"
+   },
+   "power_merra2_gunluk/P_40.625_28.375.json": {
+    "bayt": 434966,
+    "sha256": "7f42102139fc495c916cd5a8ba50a47aa711a4c32d6f10970dacb8d4799d7d67"
+   },
+   "power_merra2_gunluk/P_40.625_28.625.json": {
+    "bayt": 431309,
+    "sha256": "043b956bea74600a0c7366fc6c54afcea9107765a12e59e3a02cf50791c5985e"
+   },
+   "power_merra2_gunluk/P_40.625_28.875.json": {
+    "bayt": 431309,
+    "sha256": "17b915235e7fee5ce4ff23732942495bebd223175b4ebe64f4895a4c860d913b"
+   },
+   "power_merra2_gunluk/P_40.625_29.125.json": {
+    "bayt": 426212,
+    "sha256": "2458a087073cb50df2e823c5a25cb97f08e64ff8001ec522fbc4f761f03cd588"
+   },
+   "power_merra2_gunluk/P_40.875_27.625.json": {
+    "bayt": 432745,
+    "sha256": "a00910116e8f28ef90aa1aaaff24fb4d1bb21eeaa4c008c2c783c390303281d0"
+   },
+   "power_merra2_gunluk/P_40.875_27.875.json": {
+    "bayt": 434669,
+    "sha256": "3613ce556d6c7567c2368d5ec9d23a391ad7dbdde9508c682582ae1e20fcb016"
+   },
+   "power_merra2_gunluk/P_40.875_28.125.json": {
+    "bayt": 434669,
+    "sha256": "45bc8d56ffc339fa6a15644e39c8fa222095052a4c4c7502f63a6eba5e436551"
+   },
+   "power_merra2_gunluk/P_40.875_28.375.json": {
+    "bayt": 434669,
+    "sha256": "5d6ca1a8392ffa9cacfbfea218cbe8fe6e575af3e4a6be08ec4f6df58db86d39"
+   },
+   "power_merra2_gunluk/P_40.875_28.625.json": {
+    "bayt": 434533,
+    "sha256": "efc5a4283316eff780ccddeb29836825bead99873a29dd8777831b501c69ee1b"
+   },
+   "power_merra2_gunluk/P_40.875_28.875.json": {
+    "bayt": 434533,
+    "sha256": "87d28ab32c6716a747510d98309a5bb5a72f2286182f1204bbd65e613b3e77cd"
+   },
+   "power_merra2_gunluk/P_40.875_29.125.json": {
+    "bayt": 433519,
+    "sha256": "ac6e6c98f0fae421ea712f29b8c39e6dd6b0be42e40ef79ca30c601cdc8f950c"
+   },
+   "power_merra2_gunluk/A_44.125_12.375.json": {
+    "bayt": 6907,
+    "sha256": "d5d7a9b38a8108446b7b46a0fc95bb90369609dae601a5a71910047d7ec873b3"
+   },
+   "power_merra2_gunluk/A_44.125_12.625.json": {
+    "bayt": 6907,
+    "sha256": "c0780c82de220258d296690b62aa2fc482f3213ae65b522e79bce0a50eddc7c5"
+   },
+   "power_merra2_gunluk/A_44.125_12.875.json": {
+    "bayt": 7039,
+    "sha256": "9b8f5f633aec191bc17e762b08ec80f10c6188ee212b0b7153bf83916bbfcc9b"
+   },
+   "power_merra2_gunluk/A_44.375_12.375.json": {
+    "bayt": 7027,
+    "sha256": "a74710ce104c51311ec9c376ad81ae3c5a44849c1d855f17135af7c520682463"
+   },
+   "power_merra2_gunluk/A_44.375_12.625.json": {
+    "bayt": 7027,
+    "sha256": "24473ccb7e1adc5c962bd5186192f0859bbaf25b09884f1d3e1e6c3a8d72c9cc"
+   },
+   "power_merra2_gunluk/A_44.375_12.875.json": {
+    "bayt": 7034,
+    "sha256": "68deebd342fcb4dcde0fdddf42f0e43e39bf91b30a0fd5c6d161264d7286f669"
+   },
+   "power_merra2_gunluk/A_44.625_12.375.json": {
+    "bayt": 7027,
+    "sha256": "f67e42457c3c94fa9d246ef1935d518f9804e259e4036bde96b60f2a4bc94bbb"
+   },
+   "power_merra2_gunluk/A_44.625_12.625.json": {
+    "bayt": 7027,
+    "sha256": "aaf0c7cde3b2cd6acd0e4ecb54e08e6ceea14c095eaebbd9248713a7974616e3"
+   },
+   "power_merra2_gunluk/A_44.625_12.875.json": {
+    "bayt": 7034,
+    "sha256": "95439a9e61baad44cc113c6f40509bd038903c701f85c3a900b23cc32b62e72e"
+   },
+   "power_merra2_gunluk/A_44.875_12.375.json": {
+    "bayt": 7044,
+    "sha256": "cd18af5f15c541ccd2e07c4b39753bc1b68f94cc4ee49630ee700611039fa94f"
+   },
+   "power_merra2_gunluk/A_44.875_12.625.json": {
+    "bayt": 7044,
+    "sha256": "08298e4048d29de3ccb85cea2e4e39b1b163c6e10eb8909c670a2fcda44494b1"
+   },
+   "power_merra2_gunluk/A_44.875_12.875.json": {
+    "bayt": 7038,
+    "sha256": "181d21b2dab1cb0fa00a931674582ff84976a7a94a14eb73b51a8d0eef90e8d0"
+   },
+   "power_merra2_gunluk/A_45.125_12.375.json": {
+    "bayt": 7044,
+    "sha256": "10fd0a3192563f67fca90d7e6ddc871ab35b03cee2a05cbca5b79923f6a00949"
+   },
+   "power_merra2_gunluk/A_45.125_12.625.json": {
+    "bayt": 7044,
+    "sha256": "1bc903d68ce9c6ca2b6e646c431278c6b96206e1158c4355e4f2898d6a08408a"
+   },
+   "power_merra2_gunluk/A_45.125_12.875.json": {
+    "bayt": 7038,
+    "sha256": "6e4210300d2964a04055e971bc831ff27cf2e6c6ebeaa6d21883ef6d0bf97d2d"
+   },
+   "power_merra2_gunluk/A_45.375_12.375.json": {
+    "bayt": 7022,
+    "sha256": "6d05721c7224059df658fcc64eff0bae4d5d0b04858f8222e280fdc00b37d74d"
+   },
+   "power_merra2_gunluk/A_45.375_12.625.json": {
+    "bayt": 7024,
+    "sha256": "995289a29a95f1b38bc3576520beeea8bcac154076b42a30722db3d858181320"
+   },
+   "power_merra2_gunluk/A_45.375_12.875.json": {
+    "bayt": 7026,
+    "sha256": "22fc35471aebb1a24a69cca73b3f7e3acc01e6f697fa45315d0d13855712899b"
+   },
+   "power_merra2_gunluk/A_45.625_12.625.json": {
+    "bayt": 7024,
+    "sha256": "d94b1a75181fee008605252fb8e05daaedb847d08f55afa8c9728ee21230fece"
+   },
+   "power_merra2_gunluk/A_45.625_12.875.json": {
+    "bayt": 7024,
+    "sha256": "5938579925a5f5810edebf92a548d2fc8fc9c7fc60d345c5de38b14082927aa0"
+   }
+  },
+  "not": {
+   "api": "power.larc.nasa.gov/api/temporal/daily/point",
+   "parametreler": "WS10M,T2M,PS",
+   "zaman_standardi": "LST"
+  }
+ }
+}
