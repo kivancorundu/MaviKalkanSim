@@ -1,0 +1,109 @@
+{
+ "sahne": 2364,
+ "tarih": 951,
+ "hucre_gun": 15087,
+ "belirsiz_ofset_sahne": 267,
+ "yil": {
+  "2017": {
+   "hucre_gun": 603,
+   "turetilmis_pozitif": 86,
+   "turetilmis_negatif": 209,
+   "bilinmiyor": 308,
+   "tarih": 40,
+   "kabul_pozitif": 0,
+   "kabul_negatif": 209
+  },
+  "2018": {
+   "hucre_gun": 1674,
+   "turetilmis_pozitif": 173,
+   "turetilmis_negatif": 753,
+   "bilinmiyor": 748,
+   "tarih": 106,
+   "kabul_pozitif": 0,
+   "kabul_negatif": 753
+  },
+  "2019": {
+   "hucre_gun": 1818,
+   "turetilmis_pozitif": 193,
+   "turetilmis_negatif": 797,
+   "bilinmiyor": 828,
+   "tarih": 117,
+   "kabul_pozitif": 0,
+   "kabul_negatif": 797
+  },
+  "2020": {
+   "hucre_gun": 1784,
+   "turetilmis_pozitif": 91,
+   "turetilmis_negatif": 879,
+   "bilinmiyor": 814,
+   "tarih": 116,
+   "kabul_pozitif": 0,
+   "kabul_negatif": 879
+  },
+  "2021": {
+   "hucre_gun": 1772,
+   "turetilmis_pozitif": 277,
+   "turetilmis_negatif": 749,
+   "bilinmiyor": 746,
+   "tarih": 109,
+   "kabul_pozitif": 188,
+   "kabul_negatif": 749
+  },
+  "2022": {
+   "hucre_gun": 1775,
+   "turetilmis_pozitif": 124,
+   "turetilmis_negatif": 866,
+   "bilinmiyor": 785,
+   "tarih": 113,
+   "kabul_pozitif": 0,
+   "kabul_negatif": 866
+  },
+  "2023": {
+   "hucre_gun": 1501,
+   "turetilmis_pozitif": 116,
+   "turetilmis_negatif": 709,
+   "bilinmiyor": 676,
+   "tarih": 98,
+   "kabul_pozitif": 0,
+   "kabul_negatif": 709
+  },
+  "2024": {
+   "hucre_gun": 1966,
+   "turetilmis_pozitif": 93,
+   "turetilmis_negatif": 1054,
+   "bilinmiyor": 819,
+   "tarih": 120,
+   "kabul_pozitif": 0,
+   "kabul_negatif": 1054
+  },
+  "2025": {
+   "hucre_gun": 2194,
+   "turetilmis_pozitif": 107,
+   "turetilmis_negatif": 1111,
+   "bilinmiyor": 976,
+   "tarih": 132,
+   "kabul_pozitif": 0,
+   "kabul_negatif": 1111
+  }
+ },
+ "toplam": {
+  "hucre_gun": 15087,
+  "turetilmis_pozitif": 1260,
+  "turetilmis_negatif": 7127,
+  "bilinmiyor": 6700,
+  "kabul_pozitif": 188,
+  "kabul_negatif": 7127
+ },
+ "pratt_capraz": {
+  "n": 240,
+  "pratt_poz_turetilmis_poz": 47,
+  "pratt_poz_turetilmis_neg": 9,
+  "pratt_neg_turetilmis_poz": 44,
+  "pratt_neg_turetilmis_neg": 140
+ },
+ "denetim_ornek_sayi": {
+  "pozitif_pencere_disi": 16,
+  "pozitif_pencere_ici": 8,
+  "negatif": 8
+ }
+}
