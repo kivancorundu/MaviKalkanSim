@@ -1030,5 +1030,45 @@
    "erddap": "pmlEsaCCI60OceanColorDaily",
    "degisken": "bbp_560"
   }
+ },
+ "zenodo_14363935_totti_ubaldi_han77": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "zenodo_14363935/han77.pdf": {
+    "bayt": 1288685,
+    "sha256": "f1b03e3c1f98794b75731b5e02ec1e6f0a0d34f22271e9af2ae1dfd251bd12f6"
+   }
+  }
+ },
+ "zenodo_22897105_bloom_taksonlari_tablo": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "zenodo_22897105/tab.zip": {
+    "bayt": 116085,
+    "sha256": "bbe44880ddf6ee420ede09fd9f5b0a3774f552ea58d37ed5bdf7cda68e1b77fb"
+   }
+  }
+ },
+ "gh_germanasergi_mucilage-detection_cf07976": {
+  "erisim": "2026-12-03",
+  "not": "raw.githubusercontent.com/germanasergi/mucilage-detection/cf07976ef0401005dac4f48cdcb87e173a9ee98e/csv/",
+  "dosyalar": {
+   "gh_germanasergi_mucilage-detection/csv/patches_valid.csv": {
+    "bayt": 342122,
+    "sha256": "025a03f39c5e79c363f8dcdb656e781fb2f5700d907bf7e194a844803a23cb83"
+   },
+   "gh_germanasergi_mucilage-detection/csv/patches_final.csv": {
+    "bayt": 214748,
+    "sha256": "aec349feb8d87f1a87a14d8aad2ce2836be7e1153e84a6016b4d4ccc70b0e05f"
+   },
+   "gh_germanasergi_mucilage-detection/csv/labels.csv": {
+    "bayt": 24948,
+    "sha256": "6b05dfcdc8e9914b9c4874b9c8b278f6078bf70c366a85c4f64372e6e9fea999"
+   },
+   "gh_germanasergi_mucilage-detection/csv/labels_corrected.csv": {
+    "bayt": 13712,
+    "sha256": "cab6127831aff4e7da2247c1a91e76069d079238539892a85fb9ef904dec71df"
+   }
+  }
  }
 }

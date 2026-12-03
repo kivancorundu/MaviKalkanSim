@@ -7,11 +7,14 @@ import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 OZ = ["sst", "anom", "sst_d7", "anom7", "ruzgar3", "ruzgar7", "hava3", "basinc3", "alt_sla7", "ccmp_w3", "ccmp_w7", "chl7", "yag7", "yag30"]
+OZ_EK = ["era_w3", "era_calm7", "era_rad7", "pw_aod3", "mur_grad3", "poc7n", "cci_chl7", "kd7n"]   # tur 4: modele GİRMEYEN, yalnız gösterilen Marmara kanalları (ozellikler_tur4.csv)
 OZ_GUN = ["ic_sst_anom", "ic_air_anom", "ic_wspd_anom", "ic_slp_anom", "ic_rhum_anom", "eke_kuzey_ege7", "eke_karadeniz_bati7"]
 gunler = [f"{t:%Y-%m-%d}" for t in pd.date_range("2021-01-01", "2021-08-31")]
 o = pd.read_csv(os.path.join(VERI, "oisst_gunluk.csv")); o = o[o.tarih >= "2021-01-01"]
 g = pd.read_csv(os.path.join(VERI, "gsod_gunluk.csv")); g = g[g.tarih >= "2021-01-01"]
 oz = pd.read_csv(os.path.join(VERI, "ozellikler_marmara_tur3.csv"))
+t4 = pd.read_csv(os.path.join(VERI, "ozellikler_tur4.csv")); t4 = t4[t4.olay == "M2021"][["tarih", "enlem", "boylam"] + OZ_EK]
+oz = oz.merge(t4, on=["tarih", "enlem", "boylam"], how="left")
 def nn(x): return None if (x is None or (isinstance(x, float) and np.isnan(x))) else x
 out = {"tarihler": gunler, "bolgeler": {}}
 for b, info in BOLGELER.items():
@@ -30,10 +33,10 @@ for b, info in BOLGELER.items():
     B = {"ad": info["ad"], "kutu": {"lon": info["lon"], "lat": info["lat"]}, "hucre": [list(h) for h in hucre], "sst": sst, "anom": an, "istasyonlar": ist}
     if b == "marmara":
         z = oz.set_index(["tarih", "enlem", "boylam"])
-        feats = {k: [[None] * len(hucre) for _ in gunler] for k in OZ}; km2 = [[None] * len(hucre) for _ in gunler]; goz = [[0] * len(hucre) for _ in gunler]
+        feats = {k: [[None] * len(hucre) for _ in gunler] for k in OZ + OZ_EK}; km2 = [[None] * len(hucre) for _ in gunler]; goz = [[0] * len(hucre) for _ in gunler]
         for r in oz.itertuples():
             i = di[r.tarih]; j = ix[(r.enlem, r.boylam)]
-            for k in OZ: feats[k][i][j] = nn(getattr(r, k))
+            for k in OZ + OZ_EK: feats[k][i][j] = nn(getattr(r, k))
             goz[i][j] = int(r.gozlendi); km2[i][j] = nn(r.musilaj_km2) if r.gozlendi == 1 else None
         gun = {k: [None] * len(gunler) for k in OZ_GUN}
         for r in oz.drop_duplicates("tarih").itertuples():
@@ -70,7 +73,7 @@ json.dump(yeni, open(os.path.join(VERI, "yeni_bloklar.json"), "w"), separators=(
 # index.html'deki veri bloklarını güncelle
 def oku(f): return json.load(open(os.path.join(VERI, f)))
 bloklar = {"v-replay": out, "v-model": oku("model.json"), "v-metrik": oku("model_metrikleri.json"), "v-ozet": oku("ozet_tablolar.json"),
-           "v-calcofi": oku("calcofi_oksijen.json"), "v-yeni": yeni, "v-kaynak": oku("KAYNAKLAR.json") if os.path.exists(os.path.join(VERI, "KAYNAKLAR.json")) else {}}
+           "v-calcofi": oku("calcofi_oksijen.json"), "v-yeni": yeni, "v-tur4": oku("tur4_sayfa.json"), "v-katalog": oku("katalog_sayfa.json"), "v-kaynak": oku("KAYNAKLAR.json") if os.path.exists(os.path.join(VERI, "KAYNAKLAR.json")) else {}}
 yol = os.path.join(DEPO, "index.html"); s = open(yol, encoding="utf-8").read()
 for ad, v in bloklar.items():
     js = json.dumps(v, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")

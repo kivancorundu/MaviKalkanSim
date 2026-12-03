@@ -1,0 +1,699 @@
+{
+ "erisim": "2026-12-03",
+ "zenodo": {
+  "14363935": {
+   "baslik": "Mucilage appearance in the Adriatic Sea during summer 2024",
+   "tarih": "2024-12-10",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "publication",
+   "dosya_sayisi": 1,
+   "toplam_kb": 1258,
+   "doi": "10.5281/zenodo.14363935",
+   "yazarlar": "Totti, Cecilia; Ubaldi, Marika"
+  },
+  "15632998": {
+   "baslik": "Will 2025 witness another extensive mucilage outbreak in the Marmara Sea?",
+   "tarih": "2025-06-10",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "publication",
+   "dosya_sayisi": 1,
+   "toplam_kb": 988,
+   "doi": "10.5281/zenodo.15632998",
+   "yazarlar": "Hadjal, Madjid; Hu, Chuanmin; Barnes, Brian"
+  },
+  "13224761": {
+   "baslik": "Marine mucilage in the Sea of Marmara and its effects on the marine ecosystem: mass deaths",
+   "tarih": "2021-12-26",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "publication",
+   "dosya_sayisi": 1,
+   "toplam_kb": 2303,
+   "doi": "10.3906/zoo-2108-14",
+   "yazarlar": "Karadurmuş, Uğur; Received, Mustafa Sari B; Online, Published"
+  },
+  "23501307": {
+   "baslik": "Environmental Problems Stimulated by COVID-19: Mucilage in the Marmara Sea and Its Externalities",
+   "tarih": "2022-06",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "publication",
+   "dosya_sayisi": 1,
+   "toplam_kb": 675,
+   "doi": "10.5281/zenodo.23501307",
+   "yazarlar": "Akar, Sevda Mutlu"
+  },
+  "13193408": {
+   "baslik": "Changes in abundance and community structure of the zooplankton population during the 2008 mucilage event in the northeastern Marmara Sea",
+   "tarih": "2015-01-02",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "publication",
+   "dosya_sayisi": 1,
+   "toplam_kb": 465,
+   "doi": "10.3906/zoo-1308-11",
+   "yazarlar": "Okyar, Melek İşinibilir; Üstün, Funda; Orun, Deniz Ayşe"
+  },
+  "21709916": {
+   "baslik": "Microplastic entrapment in floating marine mucilage of the northern Adriatic Sea",
+   "tarih": "2026-07-30",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 55,
+   "toplam_kb": 1791,
+   "doi": "10.5281/zenodo.21709916",
+   "yazarlar": "Budhiraja, Vaibhav"
+  },
+  "18670471": {
+   "baslik": "rbcl-alignment of Entomoneis decussata isolated from mucilage in the Sea of Marmara (Türkiye)",
+   "tarih": "2026-02-17",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 3,
+   "toplam_kb": 1083,
+   "doi": "10.5281/zenodo.18670471",
+   "yazarlar": "Górecka, Ewa"
+  },
+  "22048481": {
+   "baslik": "Sea of Marmara coastal transformation — analysis scripts",
+   "tarih": "2026-08-21",
+   "lisans": "mit-license",
+   "erisim_hakki": "open",
+   "tur": "software",
+   "dosya_sayisi": 1,
+   "toplam_kb": 3631,
+   "doi": "10.5281/zenodo.22048481",
+   "yazarlar": "Lemenkova, Polina"
+  },
+  "5584751": {
+   "baslik": "IT12-M   Alto Adriatico",
+   "tarih": "2021-10-20",
+   "lisans": "cc-by-sa-4.0",
+   "erisim_hakki": "open",
+   "tur": "publication",
+   "dosya_sayisi": 1,
+   "toplam_kb": 1424,
+   "doi": "10.5281/zenodo.5584751",
+   "yazarlar": "Pugnetti, Alessandra; Bastianini, Mauro; Cataletto, Bruno"
+  },
+  "6860705": {
+   "baslik": "Dynamics of the euphotic zone in the Black Sea: The synergy of data from profiling floats, machine learning and numerical modeling",
+   "tarih": "2022-07-18",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 3,
+   "toplam_kb": 1362256,
+   "doi": "10.5281/zenodo.6860705",
+   "yazarlar": "Stanev, Emil; Wahle, Kathrin; Staneva, Joanna"
+  },
+  "20721936": {
+   "baslik": "Processed multisensor dataset and derived analysis tables for the Samothraki anticyclonic circulation and thermal-front system in the northeastern Aegean Sea, 2018–2021",
+   "tarih": "2026-06-16",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 1,
+   "toplam_kb": 47533,
+   "doi": "10.5281/zenodo.20721936",
+   "yazarlar": "Gourdomichalis, Panagiotis; Oikonomou, Emmanouil"
+  },
+  "8135301": {
+   "baslik": "Bloom Events Detection - WQeMS Raster Products",
+   "tarih": "2023-07-11",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 1,
+   "toplam_kb": 911,
+   "doi": "10.5281/zenodo.8135301",
+   "yazarlar": "Bauer, Philipp; Bernert, Hendrik; Graosque, Jones"
+  },
+  "15693706": {
+   "baslik": "Multi-Sensor Harmful Algal Bloom Severity and Speciation Dataset",
+   "tarih": "2025-06-18",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 1,
+   "toplam_kb": 129203,
+   "doi": "10.5281/zenodo.15693706",
+   "yazarlar": "LaHaye, Nicholas; Luis, Kelly; Gierach, Michelle"
+  },
+  "15675414": {
+   "baslik": "Riverine  Fluxes towards the Black Sea under Climate Change",
+   "tarih": "2025-06-16",
+   "lisans": "cc-by-sa-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 1,
+   "toplam_kb": 26027,
+   "doi": "10.5281/zenodo.15675414",
+   "yazarlar": "van Gils, Jos; Loos, Sibren; Pathak, Devanshi"
+  },
+  "15537197": {
+   "baslik": "Temperature, Salinity and Ecosystem Parameters for the Black Sea under climate change scenarios",
+   "tarih": "2025-05-28",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 6,
+   "toplam_kb": 330971,
+   "doi": "10.5281/zenodo.15537197",
+   "yazarlar": "Acar, Ali Osman; Arkin, Sinan; Fach, Bettina"
+  },
+  "13315919": {
+   "baslik": "Water Body Checklists: Sea of Marmara Species List",
+   "tarih": "2024-08-13",
+   "lisans": "cc-zero",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 1,
+   "toplam_kb": 15,
+   "doi": "10.5281/zenodo.13315919",
+   "yazarlar": "Anne Thessen"
+  },
+  "13951712": {
+   "baslik": "Global River Discharge Reanalysis dataset (GRDR)",
+   "tarih": "2024-10-18",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 8,
+   "toplam_kb": 98372510,
+   "doi": "10.5281/zenodo.13951712",
+   "yazarlar": "Feng, Dongmei; Gleason, Colin"
+  },
+  "5796636": {
+   "baslik": "Data from: Cyclone-anticyclone asymmetry of eddy detection on gridded altimetry product in the Mediterranean Sea",
+   "tarih": "2021-12-21",
+   "lisans": "cc-zero",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 6,
+   "toplam_kb": 2783216,
+   "doi": "10.5061/dryad.zcrjdfnbv",
+   "yazarlar": "Alexandre, Stegner; Briac, Le Vu; Franck, Dumas"
+  },
+  "15100739": {
+   "baslik": "TUBITAK's  BRIDGE-BS CRUISE DATA",
+   "tarih": "2025-03-28",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 1,
+   "toplam_kb": 357,
+   "doi": "10.5281/zenodo.15100739",
+   "yazarlar": "Mutlu, Sabri; ATABAY, HAKAN; TÜBİTAK Marmara Research Center"
+  },
+  "16753790": {
+   "baslik": "CTD data from South-Western Black Sea, September 2021",
+   "tarih": "2025-08-06",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 1,
+   "toplam_kb": 1791,
+   "doi": "10.5281/zenodo.16753790",
+   "yazarlar": "Örek, Hasan; Yücel, Mustafa; Salihoglu, Baris"
+  },
+  "17043577": {
+   "baslik": "Bio-chemical data from South-Western Black Sea, September 2021",
+   "tarih": "2025-09-03",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "embargoed",
+   "tur": "dataset",
+   "dosya_sayisi": 0,
+   "toplam_kb": 0,
+   "doi": "10.5281/zenodo.17043577",
+   "yazarlar": "Yücel, Mustafa; ÖREK, HASAN; Salihoglu, Baris"
+  },
+  "22897105": {
+   "baslik": "A large-scale dataset of Sentinel-2 MSI-derived remote sensing reflectance for diverse bloom-forming taxa in optically complex waters",
+   "tarih": "2026-10-12",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 13,
+   "toplam_kb": 5976725,
+   "doi": "10.5281/zenodo.22897105",
+   "yazarlar": "Li, Jianzhong; Li, Junda; Wang, Gaolun"
+  },
+  "13230002": {
+   "baslik": "Postmucilage status of teleost fish assemblages in the Sea of Marmara",
+   "tarih": "2024-03-21",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "publication",
+   "dosya_sayisi": 1,
+   "toplam_kb": 2540,
+   "doi": "10.55730/1300-0179.3170",
+   "yazarlar": "Sari, Mustafa; Karadurmuş, Uğur; Online, Published"
+  },
+  "10493728": {
+   "baslik": "Mucilage Hazard on the Marmara Sea Coasts Between Tekirdağ and Istanbul",
+   "tarih": "2024-01-11",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "publication",
+   "dosya_sayisi": 1,
+   "toplam_kb": 647,
+   "doi": "10.5281/zenodo.10493728",
+   "yazarlar": "Melike Önce; Sevil Yılmaz"
+  },
+  "7349753": {
+   "baslik": "A global Lagrangian eddy dataset based on satellite altimetry (GLED v1.0)",
+   "tarih": "2022-11-26",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 3,
+   "toplam_kb": 22393360,
+   "doi": "10.5281/zenodo.7349753",
+   "yazarlar": "Liu, Tongya; Abernathey, Ryan"
+  },
+  "5090196": {
+   "baslik": "Data from: A daily global mesoscale ocean eddy dataset from satellite altimetry",
+   "tarih": "2016-05-20",
+   "lisans": "cc-zero",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 3,
+   "toplam_kb": 20094912,
+   "doi": "10.5061/dryad.gp40h",
+   "yazarlar": "Faghmous, James H.; Frenger, Ivy; Yao, Yuanshun"
+  },
+  "17425853": {
+   "baslik": "Dataset for 'Integrating Global Ocean Profiles Data and Altimetry-Derived Eddies', published at ESSD",
+   "tarih": "2025-10-23",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 2,
+   "toplam_kb": 17275187,
+   "doi": "10.5281/zenodo.17425853",
+   "yazarlar": "Simoes-Sousa, Iury Tercio; Tandon, Amit; B Rocha, Cesar"
+  },
+  "20607854": {
+   "baslik": "A global eddy-collocated temperature and salinity profile dataset",
+   "tarih": "2026-06-09",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 31,
+   "toplam_kb": 33658922,
+   "doi": "10.5281/zenodo.20607854",
+   "yazarlar": "He, Qingyou"
+  },
+  "12795659": {
+   "baslik": "Turkish Straits System - Temperature",
+   "tarih": "2024-07-22",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 2,
+   "toplam_kb": 28170133,
+   "doi": "10.5281/zenodo.12795659",
+   "yazarlar": "Aydogdu, Ali"
+  },
+  "5607591": {
+   "baslik": "Salinity and horizontal components of velocity of the eastern part of the Black Sea",
+   "tarih": "2021-10-27",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "dataset",
+   "dosya_sayisi": 21,
+   "toplam_kb": 3650706,
+   "doi": "10.5281/zenodo.5607591",
+   "yazarlar": "Artem   I.   Mizyuk; Oksana  S.  Puzina; Gennadiy   K.   Korotaev"
+  },
+  "13229954": {
+   "baslik": "The length-weight relationship and condition factors of coastal small-sized adult and juvenile fish species following dense mucilage in the Sea of Marmara, Türkiye",
+   "tarih": "2024-03-06",
+   "lisans": "cc-by-4.0",
+   "erisim_hakki": "open",
+   "tur": "publication",
+   "dosya_sayisi": 1,
+   "toplam_kb": 611,
+   "doi": "10.55730/1300-0179.3165",
+   "yazarlar": "Şen, Yusuf; Daban, İsmail Burak; Öztekin, Alkan"
+  }
+ },
+ "pangaea": {
+  "849278": {
+   "baslik": "Abundance of phytoplankton in the Marmara Sea collected during the Bilim 2 cruise in Oktober 2008",
+   "zaman": "2008-10-01T12:21:00/2008-10-04T14:35:00",
+   "kutu_veya_nokta": "40.00606 26.20276 41.17096 29.07596",
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "yayin": "2015-09-10",
+   "degiskenler": [
+    "Event label",
+    "Optional event label",
+    "Date/Time of event",
+    "Latitude of event",
+    "Longitude of event",
+    "DEPTH, water",
+    "Cerataulina pelagica",
+    "Chaetoceros affinis",
+    "Chaetoceros curvisetus",
+    "Chaetoceros danicus",
+    "Chaetoceros decipiens",
+    "Chaetoceros gracilis"
+   ]
+  },
+  "849264": {
+   "baslik": "Abundance of phytoplankton in the Marmara Sea collected during the Bilim 2 cruise in April 2008",
+   "zaman": "2008-04-11T05:58:00/2008-04-15T05:25:00",
+   "kutu_veya_nokta": "40.0058 26.00376 41.25618 29.1684",
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "yayin": "2015-09-10",
+   "degiskenler": [
+    "Event label",
+    "Optional event label",
+    "Date/Time of event",
+    "Latitude of event",
+    "Longitude of event",
+    "DEPTH, water",
+    "Bacillaria paxillifer",
+    "Cerataulina pelagica",
+    "Chaetoceros affinis",
+    "Chaetoceros anastomosans",
+    "Chaetoceros curvisetus",
+    "Chaetoceros danicus"
+   ]
+  },
+  "804046": {
+   "baslik": "Physical oceanography measured on water bottle samples during CUBUKLU cruise MARMARA_SEA_3211",
+   "zaman": "1995-02-21T18:49:00/1995-02-25T12:42:00",
+   "kutu_veya_nokta": "40.385 27.305 40.9083 29.1567",
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "yayin": "2012-12-13",
+   "degiskenler": [
+    "Event label",
+    "Date/Time of event",
+    "Latitude of event",
+    "Longitude of event",
+    "DEPTH, water",
+    "Pressure, water",
+    "Temperature, water",
+    "Salinity",
+    "Oxygen"
+   ]
+  },
+  "804038": {
+   "baslik": "Physical oceanography measured on water bottle samples during CUBUKLU cruise MARMARA_SEA_307",
+   "zaman": "1992-12-02T11:07:00/1992-12-03T19:42:00",
+   "kutu_veya_nokta": "40.62 27.355 40.8983 28.92",
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "yayin": "2012-12-13",
+   "degiskenler": [
+    "Event label",
+    "Date/Time of event",
+    "Latitude of event",
+    "Longitude of event",
+    "DEPTH, water",
+    "Pressure, water",
+    "Temperature, water",
+    "Salinity",
+    "Oxygen"
+   ]
+  },
+  "916129": {
+   "baslik": "CO2 system variability of the northern Adriatic Sea (12/2014 - 01/2017)",
+   "zaman": "2014-12-15T08:10:00/2017-01-27T16:55:00",
+   "kutu_veya_nokta": "44.757 12.75 45.068 13.515",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yayin": "2020-05-11",
+   "degiskenler": [
+    "Event label",
+    "Cruise/expedition",
+    "Station label",
+    "DATE/TIME",
+    "LONGITUDE",
+    "LATITUDE",
+    "ELEVATION",
+    "Pressure, water",
+    "DEPTH, water",
+    "Temperature, water",
+    "Salinity",
+    "Oxygen"
+   ]
+  },
+  "846015": {
+   "baslik": "Biogeochemical and carbonate chemistry monthly variations in the Gulf of Trieste (C1 station) Italy",
+   "zaman": "2011-03-15T10:43:00/2013-09-19T09:22:00",
+   "kutu_veya_nokta": "45.7008,13.71",
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "yayin": "2015-05-07",
+   "degiskenler": [
+    "DATE/TIME",
+    "DEPTH, water",
+    "Temperature, water",
+    "Salinity",
+    "Oxygen",
+    "Chlorophyll a",
+    "Phaeopigments",
+    "Depth of Secchi Disk",
+    "Suspended matter, total",
+    "Nitrogen, total, particulate",
+    "Carbon, organic, particulate",
+    "Oxygen"
+   ]
+  },
+  "846034": {
+   "baslik": "Variation of physico-chemical features in area of freshwater discharge: the gulf of Trieste (Northern Adriatic Sea)",
+   "zaman": "2011-03-30T07:19:00/2013-02-19T13:46:00",
+   "kutu_veya_nokta": "45.6545 13.558 45.7213 13.638",
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "yayin": "2015-05-07",
+   "degiskenler": [
+    "Event label",
+    "Station label",
+    "DATE/TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "Cruise/expedition",
+    "Depth, bathymetric",
+    "DEPTH, water",
+    "Temperature, water",
+    "Conductivity",
+    "Oxygen",
+    "Oxygen"
+   ]
+  },
+  "846021": {
+   "baslik": "Biogeochemical variations in the gulf of Trieste, Italy (2011-2013)",
+   "zaman": "2011-03-30T07:18:00/2013-02-19T13:46:00",
+   "kutu_veya_nokta": "45.619 13.558 45.721 13.675",
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "yayin": "2015-05-07",
+   "degiskenler": [
+    "Event label",
+    "Station label",
+    "DATE/TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "Depth, bathymetric",
+    "DEPTH, water",
+    "Temperature, water",
+    "Conductivity",
+    "Salinity",
+    "Oxygen",
+    "Chlorophyll a"
+   ]
+  },
+  "864864": {
+   "baslik": "Biogeochemical and physico-chemical characteristics in the gulf of Trieste, Italy",
+   "zaman": "2011-03-30T07:18:00/2013-02-19T13:46:00",
+   "kutu_veya_nokta": "45.619 13.558 45.7213 13.675",
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "yayin": "2015",
+   "degiskenler": []
+  },
+  "853605": {
+   "baslik": "Biogeochemistry from nine cruises in Northern Adriatic Sea during NA64",
+   "zaman": "1965-01-26T04:15:00/1965-12-27T14:35:00",
+   "kutu_veya_nokta": "44.23333 12.66667 45.83333 15.0",
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "yayin": "2015-09-29",
+   "degiskenler": [
+    "Event label",
+    "Date/Time of event",
+    "Latitude of event",
+    "Longitude of event",
+    "DEPTH, water",
+    "Temperature, water",
+    "Salinity",
+    "Density, sigma-theta (0)",
+    "Phosphate",
+    "Nitrate"
+   ]
+  },
+  "964012": {
+   "baslik": "A global database of dissolved organic matter (DOM) concentration measurements in coastal waters (CoastDOM v.1)",
+   "zaman": "1978-05-25T00:00:00/2022-03-02T00:00:00",
+   "kutu_veya_nokta": "-64.819 -177.971 80.385 175.301",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yayin": "2023-12-12",
+   "degiskenler": [
+    "Location",
+    "Sample ID",
+    "DATE/TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "ELEVATION",
+    "DEPTH, water",
+    "Temperature, water",
+    "Salinity",
+    "Suspended solids, total",
+    "Chlorophyll a",
+    "Quality flag, chlorophyll a"
+   ]
+  },
+  "964633": {
+   "baslik": "Nutrients in water sampled during the PHYCOB cruise in the Southwestern Black Sea in 2021",
+   "zaman": "2021-09-12T04:20:00/2021-09-17T10:00:00",
+   "kutu_veya_nokta": "42.2335 28.1249 44.5821 31.04768333",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yayin": "2024-01-09",
+   "degiskenler": [
+    "Event label",
+    "Latitude of event",
+    "Longitude of event",
+    "Date/Time of event",
+    "DEPTH, water",
+    "Phosphate",
+    "Silicate",
+    "Nitrate and Nitrite",
+    "Ammonium",
+    "Oxygen, dissolved",
+    "pH"
+   ]
+  },
+  "963988": {
+   "baslik": "Chlorophyll a and nutrients in water during the PHYCOB cruise in the Southwestern Black Sea in 2021",
+   "zaman": "2021-09-12T04:20:00/2021-09-17T10:00:00",
+   "kutu_veya_nokta": "42.2335 28.1249 44.5821 31.04768333",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yayin": "2024-01-09",
+   "degiskenler": [
+    "Event label",
+    "DEPTH, water",
+    "Chlorophyll a, total",
+    "Chlorophyll a, size fraction < 2 µm",
+    "Chlorophyll a, size fraction > 2 µm",
+    "Cyanobacteria",
+    "Picoeukaryotes",
+    "Picoeukaryotes",
+    "Heterotrophic prokaryotes",
+    "Nitrogen, organic, particulate",
+    "Carbon, organic, particulate",
+    "Carbon/Nitrogen, molar ratio"
+   ]
+  },
+  "964007": {
+   "baslik": "Species determination by OBIS from water samples taken during the PHYCOB cruise in the Southwestern Black Sea in 2021",
+   "zaman": "2021-09-12T04:20:00/2021-09-17T10:00:00",
+   "kutu_veya_nokta": "42.2335 28.1249 44.5821 31.04768333",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yayin": "2024-01-09",
+   "degiskenler": [
+    "Event label",
+    "Latitude of event",
+    "Longitude of event",
+    "Date/Time of event",
+    "Code",
+    "Code",
+    "Provenance/source",
+    "Scientific name",
+    "Scientific name",
+    "Kingdom",
+    "Phylum",
+    "Class"
+   ]
+  },
+  "963977": {
+   "baslik": "Physical oceanography during the PHYCOB cruise with focus on harmfula algal species in the Southwestern Black Sea in 2021",
+   "zaman": "2021-09-12T04:04:48/2021-09-17T10:33:11",
+   "kutu_veya_nokta": "42.2335 28.12483 44.582 31.04933",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yayin": "2024-01-09",
+   "degiskenler": [
+    "Event label",
+    "Station label",
+    "Type",
+    "DATE/TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "Depth, bathymetric",
+    "Comment",
+    "File name",
+    "Investigator",
+    "DEPTH, water",
+    "Quality flag, water depth"
+   ]
+  },
+  "991564": {
+   "baslik": "CTD and nutrient data collected by the RV TÜBİTAK MARMARA during the ASTRA cruise in September 2025 (Western Black Sea, North-Eastern Marmara Sea)",
+   "zaman": "2025-09-06T06:19:00/2025-09-20T12:11:00",
+   "kutu_veya_nokta": "40.720001 28.119499 44.587601 31.049801",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yayin": "2026-02-23",
+   "degiskenler": [
+    "Event label",
+    "Campaign",
+    "Station label",
+    "Type",
+    "DATE/TIME",
+    "LONGITUDE",
+    "LATITUDE",
+    "ELEVATION",
+    "DEPTH, water",
+    "Temperature, water",
+    "Salinity",
+    "Density, sigma-theta (0)"
+   ]
+  },
+  "690568": {
+   "baslik": "Microplankton abundance at Station SEPT-1997-GN36199704606MNB04 in the euphotic zone of the Aegean Sea in September 1997. Part 2 - dinoflagellates",
+   "zaman": "1997-09-20T00:00:00",
+   "kutu_veya_nokta": "36.25,24.105",
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "yayin": "2008",
+   "degiskenler": [
+    "DEPTH, water",
+    "Alexandrium peruvianum",
+    "Alexandrium spp.",
+    "Amphidinium crassum",
+    "Amphidinium pelagicum",
+    "Amphidinium spp.",
+    "Amphisolenia globifera",
+    "Amphisolenia schroederi",
+    "Cachonina niei",
+    "Ceratium carriense",
+    "Ceratium concilians",
+    "Ceratium declinatum"
+   ]
+  },
+  "683833": {
+   "baslik": "Hydrology dataset based on 111 CTD stations in the North Aegean Sea during June 1998 from the project INTERREGAEGEAN",
+   "zaman": "1998-06-15T17:00:00/1998-06-23T07:10:00",
+   "kutu_veya_nokta": "39.05 23.73 40.83 25.99",
+   "lisans": "https://creativecommons.org/licenses/by/3.0/",
+   "yayin": "2008-02-25",
+   "degiskenler": []
+  },
+  "930423": {
+   "baslik": "High-Performance Liquid Chromatography in the Black Sea (29/03/2019) - Station 307",
+   "zaman": null,
+   "kutu_veya_nokta": "None,None",
+   "lisans": "https://creativecommons.org/licenses/by/4.0/",
+   "yayin": "2021-04-15",
+   "degiskenler": []
+  }
+ }
+}
