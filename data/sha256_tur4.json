@@ -924,14 +924,6 @@
    "degisken": "nflh"
   }
  },
- "erddap_sss_coastwatchSMOSv662SSS1day": {
-  "erisim": "2026-12-03",
-  "dosyalar": {},
-  "not": {
-   "erddap": "coastwatchSMOSv662SSS1day",
-   "degisken": "sss"
-  }
- },
  "erddap_ccichl_pmlEsaCCI60OceanColorDaily": {
   "erisim": "2026-12-03",
   "dosyalar": {

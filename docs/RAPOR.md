@@ -1,5 +1,7 @@
 # Mavi Kalkan: gerçek veriyle yeniden kurulum raporu
 
+**Güncel durum (tur 4, 2026-12-03):** 72 kaynak grubu incelendi (`data/VERI_KATALOGU.md`); ikinci olay (Kuzey Adriyatik 2024) eklendi; yedi yeni aday küme önceden kayıtlı kuralı geçmedi, model A korundu (aynı gün AUC 0,59 [0,48-0,71]); olaylar arası aktarılabilirlik ve havuzlu eğitimin üstünlüğü gösterilemedi; Marmara'da kalıcılık tabanı (AUC 0,70) modelden yüksek. Ayrıntı: bölüm 17-21 (aşağıda; bölüm 1-16 önceki turlardır).
+
 ## 1. Özet
 Simülasyon, uydurma ekosistem modelinden çıkarılıp kayıtlı gerçek veriyi gün gün yeniden oynatan bir sayfaya çevrildi. Risk, bu verilerle eğitilmiş yerel bir lojistik regresyon modelinden gelir; model katsayıları JSON'a aktarıldı ve tarayıcıda JavaScript ile çalışır (sunucu ve dış API yok). JS çıkarımı Python ile 5e-13 farkla aynı sonucu verir (`node scripts/test_model.js`).
 
@@ -213,3 +215,81 @@ Tur 3'te sayfaya konan CCMP, ICOADS, altimetri kanalları ortak (iki olaylı) k�
 **Ablasyon (aile düzeyinde, ortak S8 kümesi üzerinde).** 10 aile (O, EW, ET, ER, AE, PR, MU, CH, OP, CC): her aile için (a) yalnız o aile, (b) S8'den o aileyi çıkarma; E1 (Marmara blokları ve Adriyatik blokları ayrı ayrı), E2 (iki yön) ve E3 (havuz) için AUC ve ΔAUC (S8'e göre) tarih-bootstrap %95 aralığıyla. Ayrıca özellik başına tek değişkenli AUC (yön, iki olayda) ve işaret uyumu tablosu. Bilgi amaçlı: rastgele orman (300 ağaç, min_samples_leaf=5) S8 girdileriyle E1/E2/E3. Aday seçimi bu tablolardan yapılmaz.
 
 **Genel kurallar.** Test kümesi üzerinde ayar yok: C ızgarası, ağaç sayısı, eşikler, etiket tanımları, özellik tanımları bu bölümden sonra değiştirilmez. Yalnızca bilgi için (seçime girmeyen) duyarlılık analizleri: Adriyatik etiketi için "en az 3 yamalı hücre-gün" ve "yamaların ≥%25'i müsilaj" tanımları; Marmara eşiği 0,1/0,25/0,5/1 km². E1'de hiçbir aday kuralı geçmezse mevcut model (A) korunur ve bu açıkça yazılır; E2/E3 iddiaları yalnızca yukarıdaki sayısal ölçütleri geçerse yapılır.
+
+## 18. Tur 4: derin veri taraması, ne bulundu, ne engelli (erişim 2026-12-03)
+Tarama Zenodo (REST), PANGAEA (arama ve jsonld üstverisi), Dryad, Harvard Dataverse, Mendeley (public-api), GitHub (raw.githubusercontent.com; API'nin depo uç noktaları bu oturumda kapalı), OBIS, GBIF, NOAA ERDDAP sunucuları (coastwatch.pfeg, erddap.emodnet), Open-Meteo, NASA POWER ve WebSearch ile yapıldı. **Katalog (`data/VERI_KATALOGU.md`, `data/veri_katalogu.json`): 72 kaynak grubu; her biri gerçekten açıldı ya da indirilmesi denendi; lisans, kapsam, değişken, çözünürlük, indirme sonucu, karar (KULLANILDI 17, BAĞLAM 7, ELENDİ 39, ERİŞİLEMEDİ 9) ve neden yazılı.** Zenodo/PANGAEA için lisans ve kapsam açık API anlık görüntüsünden alındı (`data/veri_katalogu_ustveri.json`).
+
+| İstenen | Sonuç |
+|---|---|
+| 1. Ek müsilaj etiketi / olay tablosu | **BULUNDU (kısmen).** Kuzey Adriyatik Haziran-Temmuz 2024: GitHub `germanasergi/mucilage-detection`, depo yazarının 2 Sentinel-2 döşemesinde (T32TQQ, T32TQR; 12,3-12,95°D, 44,1-45,6°K) 16 tarihte 256x256 yamayı gözle etiketlemesi (1 425 yama, 220 müsilaj). Olayın varlığı Totti & Ubaldi 2024 (HAN 77, CC BY 4.0) ile bağımsız doğrulanır. 211 hücre-gün (89 pozitif), OISST maskesi sonrası 194 satır (86 pozitif). Lisans yok, tek gözlemci, doğruluk raporu yok; yalnızca ayrı deneyde. **Bulunamadı:** Marmara 2007/2008/2022-2025 hücre düzeyi etiketi, Ege/Karadeniz 2021 etiketi, Adriyatik 1988-2012 olayları için tarihli/yerli tablo (yalnızca yıl listesi var; Zenodo, PANGAEA, Dryad, Dataverse, OSF, figshare'de etiket tablosu yok). Mendeley'de 2021 olayının mikrobiyal topluluk verisi (222g3wvcb2) var ama dosyalar S3 yönlendirmesinde engelli ve etiket değil. Küresel bloom Rrs veri seti (Zenodo 22897105, 143 olay) Türkiye/İtalya/Hırvatistan/Yunanistan'dan olay içermiyor. |
+| 1b. Pratt etiketlerinin bağımsız kontrolü | **YAPILDI.** Abacı vd. SPIE 2022 el maskeleri (8 döşeme-tarih, 9-19 Mayıs 2021) döşeme ızgarasına konumlandırıldı (su maskeleriyle coğrafya doğrulandı). Ortak 3 tarihte 17 hücre-günde Spearman rho 0,86; ama 0,5 km² eşiğinde ikili uyum %53; el maskesi 15, Pratt 7 pozitif; toplam alan 79 km² (el) / 26 km² (Pratt). Pratt müsilajı eksik saptıyor: negatif etiketlerin bir kısmı yanlış-negatif. |
+| 2. In-situ kimya (Marmara 2021 pH, nitrat, fosfat, O₂, klorofil) | **Yine bulunamadı.** PANGAEA, Zenodo, Dryad, Dataverse'te Oca-Tem 2021 Marmara kimyası yok. Bulunanlar (bağlam): Nisan 2021 Kapıdağ oksijeni; ASTRA 2025; PHYCOB Eylül 2021 (Karadeniz); BRIDGE-BS 2022-2024; Marmara fitoplankton Nisan/Ekim 2008 (PANGAEA 849264/849278, CC BY 3.0, 2008 olayı dönemi); Kuzey Adriyatik 2011-2017 biyojeokimya (PANGAEA 846015, 916129, 846034). GLODAP (NCEI) 503 döndü. SeaDataNet CDI değerleri giriş ister (kullanılmadı). |
+| 3. Atmosfer / okyanus girdileri | **ALINDI:** Open-Meteo ERA5 (saatlik rüzgâr, sıcaklık, basınç, ışınım, yağış, bulut), NASA POWER (AOD_55 aerosol, ışınım vb.), MUR SST 0,01°, Aqua MODIS R2022SQ (klorofil, POC, Kd490, nFLH), ESA OC-CCI v6 (klorofil, CDOM+detritus soğurma, partikül geri saçılım), CPC 2024, OISST Adriyatik 2024. **Engelli/elendi:** SMOS tuzluluğu, VIIRS klorofil, DINEOF boşluksuz ürünler, ACSPO SST (ERDDAP coastwatch.noaa.gov'a yönleniyor, host kapalı); Open-Meteo Marine (Marmara 2021 değerleri boş); Open-Meteo Flood (GloFAS) ve Air Quality API (host kapalı); ASCAT (2022'de bitiyor). |
+| 4. Nehir, besin yükü, nüfus/atıksu, arazi örtüsü | **Bulunamadı / erişilemedi.** GRDR (1984-2018), DOORS nehir akıları (model, 2015'te biter) 2021/2024'ü kapsamaz; GHSL, WorldPop, SEDAC, EEA/Corine, Copernicus Land, GEBCO hostları bağlantı kurulamadı. ETOPO180 (ERDDAP) erişilebilir ama statiktir. |
+| 5. Girdili kaynaklar | Copernicus Marine/CDS/Earthdata/CDSE/GEE/Kaggle: kural gereği kullanılmadı; çoğuna bağlantı da kurulamadı. oceancolor.gsfc.nasa.gov bu istemciye 444 döndürdü; tarayıcı kimliği taklit edilmedi. |
+
+## 19. Tur 4 sonuçları (bölüm 17'deki önceden kayıtlı kurallara göre; `scripts/egit_v5.py`, `data/model_metrikleri_v5.json`)
+**Düzeltme (önceden kayıt metninde):** Adriyatik taban oranı "%46" yazılmıştı; doğrusu 86/194 = %44 (OISST'siz 17 satır atılmadan 89/211 = %42). Marmara %20. Karar kuralları etkilenmedi.
+Satırlar: Marmara 297 (59 pozitif, 19 tarih; tur 3 ile aynı), Adriyatik 194 (86 pozitif, 16 tarih, 17 hücre). Etiketler farklı tanımlıdır; sonuçlar Marmara değeri olarak okunmamalıdır.
+
+**E1: Marmara içi seçim (aynı gün, ay-bloğu dışarıda bırakma; A, tur 3 sonuçlarını aynen yeniden üretti).**
+
+| Küme | AUC [%95] | Brier beceri [%95] | Log kaybı |
+|---|---|---|---|
+| A (tur 1-3, 8 girdi) | 0,59 [0,48; 0,71] | 0,043 [-0,09; 0,12] | 0,5116 |
+| X1 (A, GSOD yerine ERA5, 8) | 0,54 [0,43; 0,68] | -0,127 [-0,41; 0,04] | 0,5961 |
+| X2 (A + ERA5 sakin gün + ışınım, 10) | 0,59 [0,47; 0,72] | -0,042 [-0,31; 0,09] | 0,5439 |
+| X3 (A + POWER aerosol, 9) | 0,59 [0,48; 0,71] | 0,039 [-0,11; 0,12] | 0,5116 |
+| X4 (A + MUR, 10) | 0,58 [0,48; 0,70] | 0,042 [-0,08; 0,12] | 0,5079 |
+| X5 (A + MODIS klorofil/POC/Kd490/nFLH, 12) | 0,62 [0,48; 0,73] | 0,049 [-0,14; 0,16] | 0,5074 |
+| X6 (A + OC-CCI, 11) | 0,58 [0,46; 0,71] | -0,006 [-0,18; 0,09] | 0,5231 |
+| X7 (A + tüm yeni girdiler, 22) | 0,63 [0,52; 0,74] | 0,006 [-0,19; 0,11] | 0,5258 |
+| Seçim süreci (iç içe) | 0,63 [0,52; 0,74] | -0,002 [-0,21; 0,12] | — |
+
+**Karar: A korundu.** En iyi aday X5: LL_A − LL_X5 = 0,0043 (< 0,01); eşleşik bootstrap %0,7'nci yüzdelik -0,027 (< 0). X5'in kendi ΔAUC'si 0,029 [-0,08; 0,10], ΔBrier beceri 0,006 [-0,07; 0,06] (sıfırı kapsıyor, iyimser). İç içe süreç − A: ΔAUC 0,036 [-0,02; 0,09], ΔBrier beceri -0,044 [-0,15; 0,02]: ΔAUC aralığı sıfırı kapsıyor ve ΔBSS negatif, yani **aynı gün için iyileşme gösterilemedi**. En yüksek tek AUC X7'de (0,63 [0,52-0,74]) ama kendi kural ölçütünü (log kaybı) geçmedi. `data/model.json` DEĞİŞMEDİ (sürüm 4, katsayılar aynı); `node scripts/test_model.js`: JS = Python farkı 5e-13.
+
+**Taban çizgileri.** Eğitim taban oranı (Brier beceri referansı) ve kalıcılık (aynı hücrede ≤21 gün önceki son gözlenmiş etiket, etiket geçmişini kullanır): **Marmara kalıcılık AUC 0,70 [0,64; 0,76] (n=228, doğruluk %79), model A 0,59'dan yüksektir**; Adriyatik kalıcılık AUC 0,59 [0,50; 0,68] (n=177). Yani yalnızca çevre verisiyle çalışan model, "orası geçen hafta müsilajlıydı" bilgisinden daha zayıftır (kalıcılık bir uydu saptama geçmişi gerektirir; çevre modelinde yoktur).
+
+**E2: olaylar arası aktarım (AUC; %99 aralık; Bonferroni 9 küme).** Bir olayda eğitilir, diğerinde sınanır:
+
+| Küme | Marmara→Adriyatik | Adriyatik→Marmara | Marmara içi | Adriyatik içi |
+|---|---|---|---|---|
+| S0 yalnız OISST (4) | 0,48 [0,25; 0,69] | 0,50 [0,27; 0,70] | 0,42 | 0,31 |
+| S1 OISST+ERA5 rüzgâr/sıcaklık/basınç (9) | 0,50 [0,30; 0,65] | 0,43 [0,22; 0,63] | 0,53 | 0,35 |
+| S2 S1+ışınım (10) | 0,49 [0,29; 0,65] | 0,41 [0,21; 0,63] | 0,55 | 0,32 |
+| S3 S1+CPC yağış (11) | 0,59 [0,46; 0,71] | 0,58 [0,36; 0,70] | 0,56 | 0,40 |
+| S4 S1+POWER aerosol (10) | 0,50 [0,30; 0,65] | 0,42 [0,22; 0,64] | 0,55 | 0,36 |
+| S5 S1+MUR (11) | 0,51 [0,36; 0,65] | 0,44 [0,24; 0,63] | 0,59 | 0,35 |
+| S6 S1+MODIS klorofil/POC/Kd490/nFLH (13) | 0,50 [0,33; 0,66] | 0,44 [0,24; 0,64] | 0,51 | 0,33 |
+| S7 S1+OC-CCI (12) | 0,49 [0,29; 0,66] | 0,42 [0,22; 0,62] | 0,55 | 0,34 |
+| S8 hepsi (22) | 0,59 [0,47; 0,71] | 0,48 [0,29; 0,68] | 0,58 | 0,35 |
+
+**Karar: hiçbir küme "aktarılabilir" ölçütünü (iki yönde de %99 alt sınır > 0,5) geçmedi; olaylar arası aktarılabilirlik gösterilemedi.** En yakın olanlar ablasyon kümeleri (seçilemez, sonradan bakıldı): yalnız CPC yağış (Marmara→Adriyatik 0,72 [0,50; 0,88], Adriyatik→Marmara 0,67 [0,45; 0,82]), yalnız ERA5 rüzgâr (0,58 [0,46; 0,71] ve 0,72 [0,57; 0,86]), OISST'siz S8 (0,64 [0,52; 0,76] ve 0,59 [0,43; 0,77]); hiçbirinde iki yön birden eşiği geçmiyor. Rastgele orman (S8, bilgi): Marmara içi 0,62 [0,53; 0,69], Adriyatik içi 0,33, Marmara→Adriyatik 0,44, Adriyatik→Marmara 0,44.
+Adriyatik içi blok doğrulamada AUC hemen her kümede 0,5'in altında (S8: 0,35 [0,20; 0,53]). Bu bir gözlemdir; olası neden 16 tarihte güçlü mevsimsel eğilim ve tarihler arası otokorelasyondur (post-hoc tanılama: Adriyatik'te "yalnız tarih" AUC 0,63; SST/hava sıcaklığı tarihle ρ=+0,6…+0,75, 30 günlük yağış ρ=−0,97; `data/zaman_kontrol_v5.json`, `scripts/egit_v5_zaman_kontrol.py`), ama bu sınanmadı.
+
+**E3: iki olaylı havuz.** Marmara blokları için havuz − yalnız-Marmara ΔAUC (%97,5 aralık): S1 -0,032 [-0,17; 0,11] (ΔBSS 0,161), S8 0,042 [-0,10; 0,16] (ΔBSS 0,049); olay göstergeli varyant S1 0,004 [-0,15; 0,14], S8 0,058 [-0,19; 0,25]. Aralıkların hepsi sıfırı kapsıyor: **ikinci olayla havuzlu eğitimin iyileştirdiği gösterilemedi.** (Adriyatik blokları ikincil: S1 0,194 [-0,02; 0,40], S8 0,225 [0,03; 0,40].)
+
+**Ablasyon: hangi veri işe yarıyor?** S8'den aile çıkarınca eşleşik ΔAUC (%95 tarih-bootstrap; negatif = aile işe yarıyor; ayrıntı sayfada ve `model_metrikleri_v5.json`):
+- **Rüzgâr (ERA5 EW):** çıkarınca Marmara içi -0,11 [-0,21; -0,00], Adriyatik→Marmara -0,03 [-0,06; -0,00]. Tek değişkenli AUC (iki olay): ERA5 3 günlük rüzgâr Marmara 0,27 [0,17; 0,38], Adriyatik 0,41 [0,31; 0,51]; GSOD ruzgar3 0,26 [0,20; 0,34] (Marmara); sakin gün oranı 0,66 / 0,54. Az rüzgâr, çok müsilaj: iki olayda aynı yön, Marmara'da güçlü, Adriyatik'te zayıf (aralık 0,5'in hemen altında kalıyor).
+- **CPC yağış (PR):** çıkarınca Marmara→Adriyatik -0,07 [-0,14; -0,01], Adriyatik→Marmara -0,09 [-0,17; -0,01]: iki yönde de aktarımı düşüren tek aile; ama 30 günlük yağış Adriyatik'te tarihle ρ=−0,97 (mevsimsel kuruma), yani büyük olasılıkla bir zaman vekilidir (sınanmadı).
+- **OISST (O):** çıkarınca Adriyatik→Marmara 0,11 [0,03; 0,23]: SST aktarımı **kötüleştiriyor** (yalnız-SST AUC Marmara içi 0,42, Adriyatik içi 0,31).
+- **MUR (MU):** çıkarınca Marmara içi -0,04 [-0,08; -0,01] (küçük, tek ortam); diğer ortamlarda katkı yok.
+- **Katkı yok (aralıklar sıfırı kapsıyor ya da ΔAUC ≈ 0):** ERA5 sıcaklık/basınç (ET), ERA5 ışınım (ER), POWER aerosol (AE), MODIS klorofil (CH), MODIS POC/Kd490/nFLH (OP), ESA OC-CCI (CC).
+Bu ablasyon önceden kayıtlı seçimin parçası değildir, 10 aile × 6 ortam = 60 karşılaştırmadır (düzeltilmemiş çoklu karşılaştırma): **hipotez üretir, kanıt değildir.**
+
+**Adriyatik etiket tanımı duyarlılığı (bilgi).** "≥3 yamalı hücre-gün" (n=165, 81 pozitif): S1 Marmara→Adriyatik 0,47, Adriyatik→Marmara 0,41; S8 0,56 / 0,45. "Yamaların ≥%25'i müsilaj" (194 satır, 51 pozitif): S1 0,49 / 0,42; S8 0,61 / 0,51. Sonuç etiket tanımına göre değişiyor; aktarılabilirlik hiçbirinde görülmüyor. Marmara 0,5 km² eşiği duyarlılığı tur 3'te yapıldı (A: 0,1→0,54; 0,25→0,47; 0,5→0,59; 1,0→0,40); A değişmediğinden yeniden hesaplanmadı.
+
+**Etiket kontrolü (bilgi, eğitime girmedi).** Abacı vd. (SPIE 2022) el maskeleri (T35TPE/TPF, 9, 12, 14, 17, 19 Mayıs 2021) döşeme ızgarasına konumlandırıldı; su maskeleri Marmara kıyı geometrisine oturuyor (TPE: 40,37-40,64°K, 28,18-29,11°D; TPF: 40,56-41,54°K, 28,19-29,50°D). Pratt ile ortak 3 tarihte 17 hücre-gün: Spearman ρ=0,86 (p<0,001); 0,5 km² eşiğinde ikili uyum %53 (el maskesi 15, Pratt 7 pozitif; Pratt pozitiflerinin hepsi el maskesinde de pozitif); toplam alan 79 km² (el) ve 26 km² (Pratt). Pratt çokgenleri müsilajın yaklaşık üçte birini yakalıyor; negatif etiketlerin bir kısmı yanlış-negatif. (El maskesindeki 0 "etiketsiz"dir; ayrıca 9 ve 12 Mayıs Pratt'ta yoktur: 11 hücre-gün, 6 el-pozitif; `data/etiket_capraz_kontrol.json`.) Adriyatik yamalarının konumlandırılması (T32TQQ/TQR sol-üst köşeleri) için akıl yürütme: yama merkezlerinin en batı boylamı kıyı şeridini enlem boyunca izliyor (44,2°K'de 12,38°D, 44,4°K'de 12,32°D, 45,2°K'de 12,33°D); bu bir makul-lük kontrolüdür, kanıt değildir.
+
+**Sonuç (tur 4).** (1) Dağıtılan model değişmedi (A; aynı gün AUC 0,59 [0,48-0,71], Brier beceri +0,043; 48/72 saatte şans düzeyinde). (2) Yedi yeni aday küme önceden kayıtlı kuralı geçmedi. (3) İkinci olayla bile olaylar arası aktarılabilirlik ve havuzlu eğitimin üstünlüğü gösterilemedi. (4) Marmara'da kalıcılık tabanı modelden iyidir. (5) Çevre verileri arasında yalnızca rüzgâr (ve olasılıkla zaman vekili olan yağış) sinyal taşıyor; SST aktarımı kötüleştiriyor; okyanus rengi (klorofil, POC, Kd490, nFLH, OC-CCI), aerosol, ışınım, sıcaklık ve basınç katkısız.
+
+## 20. Tur 4 sınırlar ve doğrulanmayanlar
+- Hâlâ yalnızca iki olay (iki deniz, iki yıl, her biri tek mevsim). Olay-bloklu doğrulama ancak iki olayla ve yalnız iki yönle yapılabilir; üçüncü bir olay olmadığı için "ablasyondan çıkan rüzgâr hipotezi" sınanamadı.
+- Marmara etiketleri bağımsız el maskesine göre müsilajı eksik saptıyor (yanlış-negatif). Adriyatik etiketleri tek gözlemcinin gözle etiketlemesidir (doğruluk raporu yok; lisans belirtilmemiş; Sentinel-2 döşeme köşesi varsayımı). İki etiketin tanımı aynı değildir; Adriyatik hücre-gün başına ortalama 6,8 yamaya dayanır, yama sayısı etiketi etkiler.
+- Marmara 2021 pH/nitrat/fosfat/O₂/klorofil ölçümü yine bulunamadı; kimya eğitime girmedi. Nehir debisi, nüfus/atıksu ve arazi örtüsü için erişilebilir veri yok (hostlar kapalı).
+- ERA5, POWER ve OC-CCI/MODIS analiz/uydu ürünleridir (0,25°, 0,5°×0,625°, 4 km); kıyı hücreleri karışık kara-deniz piksellerini içerir. MUR ve OC-CCI hücre geçerlilik oranı değişkendir (MUR hücrelerin %32'sinde Marmara'da boş).
+- Doğrulanmadı: Pratt ve Adriyatik etiketlerinin gerçek müsilajla örtüşmesi (yalnızca Mayıs 2021'in 3 ortak tarihinde el maskesiyle kısmi kontrol); Open-Meteo ERA5 değerlerinin kıyı rüzgârıyla uyumu (Marmara'da GSOD ile r=0,60); olayın dışındaki başka yıllarda (2022-2025) herhangi bir şey.
+- Sayfa yalnızca ekiplere haber verir; denize madde bırakmaz; önleme iddiası yoktur.
+
+## 21. Tur 4 yeniden üretim
+`scripts/23_adriyatik_etiket.py`, `24_indir_tur4.py` (`HAM4` ham klasör), `25_ozellikler_tur4.py`, `29_etiket_capraz_kontrol.py`, `26_katalog_ustveri.py`, `27_katalog.py`, `egit_v5.py` (~45 dk tek çekirdek), `egit_v5_zaman_kontrol.py`, `28_sayfa_tur4.py`, `30_kaynaklar_tur4.py`, `08_replay.py` (sayfaya gömer), `node scripts/test_model.js`. Bağımlılıklar: pandas, numpy, scikit-learn, netCDF4, pyproj, shapely, scipy, Pillow.

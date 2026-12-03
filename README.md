@@ -18,11 +18,15 @@ NOAA PSL ICOADS (aylık 1°), NOAA altimetri (SLA ve ondan hesaplanan girdap kin
 ## Tur 3 (CCMP rüzgâr, MODIS klorofil, CPC yağış, kimya taraması)
 Marmara 2021 pH/nitrat/fosfat/oksijen serisi ve ek müsilaj etiketi yine bulunamadı (EMODnet yalnız konum verir; SeaDataNet CDI'da 2021 için 74 Marmara kaydı görünür ama indirme giriş ister, kullanılmadı). Bulunan tek 2021 Marmara ölçümü Nisan 2021 Kapıdağ oksijenidir (Karadurmuş & Sarı 2022) ve sayfada gösterilir. Yeni uydu/analiz girdileri önceden kayıtlı kuralla denendi: aynı gün için iyileşme gösterilemedi (iç içe ΔAUC +0,03, aralık sıfırı kapsıyor), model tur 1 girdileriyle kaldı (AUC 0,59). Ayrıntı: `docs/RAPOR.md` bölüm 13-16, künye: `data/KAYNAKLAR.md` bölüm 12-17.
 
+## Tur 4 (derin veri taraması, ikinci olay, olaylar arası aktarım)
+72 kaynak grubu gerçekten açıldı ya da indirilmesi denendi (içlerinde yüzün üzerinde ayrı Zenodo/PANGAEA/GitHub/ERDDAP kaydı); lisans, kapsam, indirme sonucu, karar ve neden `data/VERI_KATALOGU.md` ile sayfadaki "Veri paketleri" bölümünde (17 kullanıldı, 7 bağlam, 39 elendi, 9 erişilemedi). Yeni gerçek kanallar: Open-Meteo ERA5, NASA POWER aerosol, MUR SST 0,01°, MODIS R2022SQ (klorofil, POC, Kd490, nFLH), ESA OC-CCI v6, CPC 2024, OISST Adriyatik 2024. İkinci olay: Kuzey Adriyatik Haz-Tem 2024 (GitHub'da gözle etiketlenmiş Sentinel-2 yamaları; olay Totti & Ubaldi 2024 ile doğrulanır). Pratt etiketleri, Abacı vd. el maskeleriyle bağımsız kontrol edildi: alan ilişkisi güçlü (ρ=0,86) ama 0,5 km² eşiğinde uyum %53 (Pratt müsilajı eksik saptıyor).
+Sonuç (önceden kayıtlı kurallarla, `docs/RAPOR.md` bölüm 17-21): yedi yeni aday küme kuralı geçmedi, **model A korundu** (aynı gün AUC 0,59 [0,48-0,71]); model bir olayda eğitilip diğerinde sınanınca şansın üstünde aktarım gösterilemedi (en geniş küme Marmara→Adriyatik AUC 0,59, Adriyatik→Marmara 0,48); iki olaylı havuz tek olaylıdan iyi değil; Marmara'da basit kalıcılık tabanı (AUC 0,70) modelden yüksek. Ablasyon: yalnız rüzgâr (ve muhtemelen zaman vekili olan yağış) sinyal taşıyor, SST aktarımı kötüleştiriyor, okyanus rengi/aerosol/ışınım katkısız.
+
 ## Kaynaklar
-Kullanılan: NOAA OISST v2.1, NOAA GSOD, NOAA WOD (tarihsel bağlam), PrattSAVI/Musilaj etiketleri, CalCOFI (yalnızca oksijen ilişkisi, Türk denizlerine aktarılamadı). Tur 2: ICOADS, NOAA altimetri, resmî CalCOFI alındı; Ocean Eddy atlası 2021'i kapsamadığı için kullanılamadı. Künye: `data/KAYNAKLAR.md`.
+Kullanılan: NOAA OISST v2.1, NOAA GSOD, NOAA WOD (tarihsel bağlam), PrattSAVI/Musilaj etiketleri, CalCOFI (yalnızca oksijen ilişkisi, Türk denizlerine aktarılamadı). Tur 4: Adriyatik 2024 etiketleri (germanasergi/mucilage-detection), ERA5, POWER, MUR, MODIS R2022SQ, OC-CCI. Tur 2: ICOADS, NOAA altimetri, resmî CalCOFI alındı; Ocean Eddy atlası 2021'i kapsamadığı için kullanılamadı. Künye: `data/KAYNAKLAR.md`.
 
 ## Yapı
-`scripts/` (indirme, işleme, `egit.py`, `test_model.js`), `data/` (küçük işlenmiş tablolar, `model.json`, `model_metrikleri.json`), `docs/RAPOR.md`.
+`scripts/` (indirme, işleme, `egit.py` ... `egit_v5.py`, `test_model.js`), `data/` (küçük işlenmiş tablolar, `model.json`, `model_metrikleri*.json`, `VERI_KATALOGU.md`), `docs/RAPOR.md`.
 Test: `node scripts/test_model.js` (JS çıkarımı = Python, fark < 1e-6).
 
 ## Ekipler ve güvenlik

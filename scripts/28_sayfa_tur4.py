@@ -16,7 +16,8 @@ out = {"surum": 5, "etiket": V["etiket"], "satirlar": V["satirlar"], "taban": V[
               "tanim": {k: a["ozellikler"] for k, a in E1["adaylar"].items()},
               "secim": {k: E1["secim"][k] for k in ("en_iyi_aday", "ll_A_eksi_ll_aday", "fark_yuzdelik_0_7", "fark_90", "secilen")}, "fark_en_iyi": E1["fark_en_iyi_aday"],
               "tum_fark": E1["tum_adaylar_fark"], "nested": {"auc": E1["nested"]["roc_auc"], "auc95": E1["nested"]["roc_auc_95_tarih_bootstrap"], "bss": E1["nested"]["brier_beceri_skoru"], "bss95": E1["nested"]["brier_beceri_95_tarih_bootstrap"], "blok_secimleri": {b: v["secilen"] for b, v in E1["nested"]["blok_secimleri"].items()}, "fark_A": E1["nested"]["fark_A"]}},
-       "kumeler": {}, "ablasyon": V["ablasyon"], "tek_degisken": V["tek_degisken"], "rastgele_orman": {k: ox(v) for k, v in V["rastgele_orman_S8"].items()}, "duyarlilik_adriyatik": V["duyarlilik_adriyatik"]}
+       "kumeler": {}, "ablasyon": V["ablasyon"], "tek_degisken": V["tek_degisken"], "rastgele_orman": {k: ox(v) for k, v in V["rastgele_orman_S8"].items()}, "duyarlilik_adriyatik": V["duyarlilik_adriyatik"],
+       "etiket_kontrol": {k: v for k, v in json.load(open(os.path.join(VERI, "etiket_capraz_kontrol.json"))).items() if k != "kaynak_sha256"}, "adriyatik_etiket": json.load(open(os.path.join(VERI, "adriyatik_etiket_ozet.json")))}
 for ad in V["E2"]:
     e2 = V["E2"][ad]; e3 = V["E3"][ad]
     out["kumeler"][ad] = {"ic_M": ox(V["E1_ic_M"][ad]), "ic_A": ox(V["E1_ic_A"][ad]), "M_to_A": ox(e2["M_to_A"]), "A_to_M": ox(e2["A_to_M"]), "aktarilabilir": e2["aktarilabilir"],
