@@ -1,0 +1,1034 @@
+{
+ "oisst_adr_2024": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240501.nc": {
+    "bayt": 1540972,
+    "sha256": "b6d0ca618c2c9c2fa57420577ac1dd7ba912b243c9251649e200895bdfc403db"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240502.nc": {
+    "bayt": 1542539,
+    "sha256": "7e888d7d66483fb6527b643da1e83519b11a20d7f40abaaa54c8bc837e3b748c"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240503.nc": {
+    "bayt": 1540986,
+    "sha256": "66c1cf2d19f7557c98cd9b7d6a0ed872c3e24ad4f52ac962e3d63e2f3859859a"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240504.nc": {
+    "bayt": 1541172,
+    "sha256": "e9e07d017f3b7a5271a2a013dfe532b91cba72c9dc60d1c688f47efa52ee5f84"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240505.nc": {
+    "bayt": 1538496,
+    "sha256": "4d9210039bc8f2e716bc030d58458c9b73de52288e59ac9c8e6f3e238166d296"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240506.nc": {
+    "bayt": 1520305,
+    "sha256": "68fd8ae1f9fd9174cfa1cf55fbcddabf6d2a4fa275fe62a4e40be6296bb4d046"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240507.nc": {
+    "bayt": 1514397,
+    "sha256": "891fab6f47b66b82171f0cc3c9506b28477ad712193464a2efdd31e111abe067"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240508.nc": {
+    "bayt": 1515484,
+    "sha256": "ca080606df3c250bbfb60a9fc392319cf6e05de0ed4da97c07ed0f0d28a870cb"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240509.nc": {
+    "bayt": 1513154,
+    "sha256": "fa8bb450de6a5e704f1980ce70ee3031434a9d93df9d24e66965510407ca7811"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240510.nc": {
+    "bayt": 1513055,
+    "sha256": "a1cea0f0ea1652987c92e445c6ce2274a9e8db747436843939ddcff3c6532f91"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240511.nc": {
+    "bayt": 1514336,
+    "sha256": "a83323323f9baade993e4f18331af1996f87e22a8ea9785b640ee67a38a75319"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240512.nc": {
+    "bayt": 1512197,
+    "sha256": "b20a6eb57059c3f6e9e7d9f86be2f1f3214aa78779d26459c3ef297b6d788fc4"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240513.nc": {
+    "bayt": 1513117,
+    "sha256": "4e2cdb3b6633696d4cc2434cc5f544eef23ffbe18ca5e00e5d2cb4e0efd32bc3"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240514.nc": {
+    "bayt": 1512975,
+    "sha256": "48cb89a93cae528b10047b880f225fc3044c514f7b1e95a5ba7d702b776e6d3d"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240515.nc": {
+    "bayt": 1513612,
+    "sha256": "b23561a54a8809a774ff18edbb1f7266a99b9093a8f9664616fb7d7e0de180e4"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240516.nc": {
+    "bayt": 1511623,
+    "sha256": "9978c753bb6a1e461a480229f724a241eef1795343cf8d526be5a9a876bba503"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240517.nc": {
+    "bayt": 1514834,
+    "sha256": "658efed9af0000606a0897871bf2a166de8923452d76d0f8b177e0d69c7957de"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240518.nc": {
+    "bayt": 1517658,
+    "sha256": "86403882f7d17f4a259f749a514af11379ffb47cde21bea1c3f562b3b02ea30c"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240519.nc": {
+    "bayt": 1516406,
+    "sha256": "47c56c54e64f0842c885132485f762c2d724aaba4e4ba4b25d8ceb0558d99d84"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240520.nc": {
+    "bayt": 1515032,
+    "sha256": "fca6d26d49f1704b170f2354175439f0f215852697d23d5e0969318b23e85271"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240521.nc": {
+    "bayt": 1516441,
+    "sha256": "faf2794c4ce9a9b751e74daf7413b35710867688b5956d8963b967b6f81f1b20"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240522.nc": {
+    "bayt": 1516222,
+    "sha256": "89ca81ccb39b65dff8905d11c1afda11450adefabc2c7399c22662505a3f18d8"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240523.nc": {
+    "bayt": 1516763,
+    "sha256": "1931e6b953b4d879d2371b56b82f57e9511fa003007a19c0ebdcb7c22ebaa450"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240524.nc": {
+    "bayt": 1516352,
+    "sha256": "98c7cb17f5b3f469573374b2f8b360fa7a9714eb68bd7e896429bb82c8153b2e"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240525.nc": {
+    "bayt": 1516268,
+    "sha256": "1e4fa220ed6e2446df5db9d9909ab06d9c4f4cadaa7fd335bfeedbf6cfac028b"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240526.nc": {
+    "bayt": 1514479,
+    "sha256": "d82dcfe21d50cc1693b60d8fc5be6b986a42863f6a99046a50247e1317ec9a93"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240527.nc": {
+    "bayt": 1516258,
+    "sha256": "4409b38958970e2cc748fa83b7b487d9efe39feb61f67f0aa2cba1bdfa2c0437"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240528.nc": {
+    "bayt": 1520592,
+    "sha256": "667f104bfbe3babeb7d4ef3dcab58ae9756d5d1a3c17801313af07556f842d95"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240529.nc": {
+    "bayt": 1523746,
+    "sha256": "8766c15fb69862a0356689cdae94f2c7c98d13f360e56c40c9e39e90751b9d5a"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240530.nc": {
+    "bayt": 1521130,
+    "sha256": "2de9acad70ec7272ec1e9bbf8fcb3d635644913ad9aa57d15afca4c155a5fa22"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240531.nc": {
+    "bayt": 1522535,
+    "sha256": "0f41bbf425a3d4fa9c32d80adf711e1e4236beac60d89d854190d00e6f980857"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240601.nc": {
+    "bayt": 1525784,
+    "sha256": "979d9aa075f38df3d8c346e2cba40196a0fb44f09e93b1c449f545721721f041"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240602.nc": {
+    "bayt": 1531698,
+    "sha256": "50715eed1affa0e5ae451980011d66f333b4584cbb93c99e025fa782b4a16b97"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240603.nc": {
+    "bayt": 1544222,
+    "sha256": "15b985b1065024617a33ab49d71291ad8416b1df467af6a07ed8ccd6d09a140b"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240604.nc": {
+    "bayt": 1527097,
+    "sha256": "bb1c68819d740adbe02403941efc5960526fba57180aaa740a9dfa51c8701216"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240605.nc": {
+    "bayt": 1525479,
+    "sha256": "b004c23681d0ccbed49737570f3f2d122c78d1838ab71b4c5e358cf4dc7061ad"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240606.nc": {
+    "bayt": 1524734,
+    "sha256": "c62b700bcb6360bdce08c378fa808bf7bfbd475819de2eec3a810254d5dd98a8"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240607.nc": {
+    "bayt": 1525285,
+    "sha256": "b835e9ae60021bae61c51efef707452c991a6d5aa411b24d49c9c26fffbcbbfc"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240608.nc": {
+    "bayt": 1523153,
+    "sha256": "ca1ca4aa4f833a7fbff4b83f9d54d24afc7e515342b66464d4b07b4e40e458ee"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240609.nc": {
+    "bayt": 1526795,
+    "sha256": "e66dba1815c394f9bed78f1a9fe030deb0ce3aaa0a57a48b633bde06be6d7fa7"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240610.nc": {
+    "bayt": 1529143,
+    "sha256": "91370f47f57aaa8c17bdfa884b3ad0355b0aee63b71acfc745690bde05b44221"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240611.nc": {
+    "bayt": 1527996,
+    "sha256": "7729ad994c831470a140cfced9692bd65309ae4715538eb5b221c290d84c2d24"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240612.nc": {
+    "bayt": 1529777,
+    "sha256": "60f9517e6dbfee5c30a424d511c07c0a3259719c49833b1737939dfe2df9b733"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240613.nc": {
+    "bayt": 1531819,
+    "sha256": "3e38866c705916e87dcf1f654dc28da2a904225cbe724cfc9f4fc1c3bfac4a4f"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240614.nc": {
+    "bayt": 1529394,
+    "sha256": "de0145b8eedd67a1ae269fb09ae42ad598cf2d9b0436ba19522304ea6020692f"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240615.nc": {
+    "bayt": 1525362,
+    "sha256": "15cd715025533737425d1005b00fc61e407ac2a7c319497d2e1752f4a0be216f"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240616.nc": {
+    "bayt": 1527245,
+    "sha256": "98109892beaf1f0747094c690fec00c91a37eab04611e0a748141724e6cf2b8f"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240617.nc": {
+    "bayt": 1529028,
+    "sha256": "797cd2970a724f0dd97a9db6115d85bd6a60add8d45a3c03cf2eb8f6f299ae87"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240618.nc": {
+    "bayt": 1528763,
+    "sha256": "524344ac678f0598aa4ecc8253f0e8bd950a5f78269b9d6f4293ae5349ba17e3"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240619.nc": {
+    "bayt": 1531198,
+    "sha256": "15c07f66619787036432ced7927b6a561a562c7724fbe3744217c4513f600266"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240620.nc": {
+    "bayt": 1531904,
+    "sha256": "6458d88a806663f24d6cdc0f770c205c865bd0a6758596b6d1aa8bdf6f27c4f6"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240621.nc": {
+    "bayt": 1535760,
+    "sha256": "986c4ac29d16f040d76c9ec5237836f397b00dce7545629fd065fd525939f37e"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240622.nc": {
+    "bayt": 1535237,
+    "sha256": "d2b55ff7b84c9610c519fe632e8be881d6ea35d7ba0a324f8a767dc4c0bb5977"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240623.nc": {
+    "bayt": 1534706,
+    "sha256": "6cb815bfdae1933f05bfd82dbf767070dfd6b8b4d6502379cb29563085fbc832"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240624.nc": {
+    "bayt": 1536175,
+    "sha256": "a4c92763f2709d8ab8e090eff0a38612bf9f31b4c9eb567dd420e682a4eff7ba"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240625.nc": {
+    "bayt": 1535694,
+    "sha256": "2928580e686acb2c46ded20a7ebc5ea0bff8d519b1f4c628e870df94143b8fbe"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240626.nc": {
+    "bayt": 1531653,
+    "sha256": "c7fe3ec7b44227fc9b1446ca4674d3892bf780c746471652188c425c72df10b3"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240627.nc": {
+    "bayt": 1531005,
+    "sha256": "afb653ae78bd87b3432923c2eee3c738d427c421b85ad23337aff707d33ea1ec"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240628.nc": {
+    "bayt": 1530476,
+    "sha256": "10aaf604d32f71e5a4bbfcbb1c24af0bf64902f5932d01b49828f437e7d77417"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240629.nc": {
+    "bayt": 1530643,
+    "sha256": "5d12fd6f3a297ba99e2387b93ebe027c8e770c69930de98ac58276114ccd0256"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240630.nc": {
+    "bayt": 1529781,
+    "sha256": "ead18587a413b56e06942026425b60e913ac7bd2d4fb45705d89f7c12a0ad788"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240701.nc": {
+    "bayt": 1538647,
+    "sha256": "186d037838daf3618f92c8dcee51c9f51cfc48c9bcfa9226a94b854a3e00f9e4"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240702.nc": {
+    "bayt": 1540948,
+    "sha256": "a56bf7432dc79193db1bd2b8bab283e5c0ab88939199ca6cf10891bb879d4bc1"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240703.nc": {
+    "bayt": 1540629,
+    "sha256": "3c487a42f349199fdf4148d757622f4fc068e7db746055362f1eef917f2566d0"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240704.nc": {
+    "bayt": 1539211,
+    "sha256": "dd3b93eba92397b52fdf438fe8d2eceeae2054934dfe436f02bf531347cc51c0"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240705.nc": {
+    "bayt": 1546969,
+    "sha256": "24ded154de20c71f454476d2e0f73bdc18b8efe703da1c4472ec8ef03f4f851f"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240706.nc": {
+    "bayt": 1560378,
+    "sha256": "d000241877c5f27a13cff82d29d636c0e5480d52d7a16eabeb633bd8b51940e6"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240707.nc": {
+    "bayt": 1550617,
+    "sha256": "10dc75674e313ce6333012798df1670a25e17c08284df1f9ab4aa771243f13b2"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240708.nc": {
+    "bayt": 1547107,
+    "sha256": "fe8ceac4ee55e721ea8b65ea4a9ec46f0ffc632d28cbf27c4e2e799751344564"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240709.nc": {
+    "bayt": 1538314,
+    "sha256": "cc97a6ba48e600c4ac19ee8854190147cafad70421dcaa65b65c5c5748f6545a"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240710.nc": {
+    "bayt": 1539565,
+    "sha256": "0fa2b353b92a8fffa38dc44d1726f401e4d4a9bf9b6052df83076a594ac2d11d"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240711.nc": {
+    "bayt": 1533692,
+    "sha256": "ed94747b12eedddffd18f88db33c73ed133fe925afe4f755a5d30621dccb2b88"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240712.nc": {
+    "bayt": 1532171,
+    "sha256": "5c3ac953a65b0f1ab515cdf4a5a623bcdf877af7276ea5a810949559127c917e"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240713.nc": {
+    "bayt": 1533465,
+    "sha256": "d2d846c029cf9d2c5f774328d41b08126bd72274ce8837ebdb0160400ada98d2"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240714.nc": {
+    "bayt": 1534290,
+    "sha256": "566687b83505654b310d015722ec7531eaa36fd2de00e6b8be3484000ca80826"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240715.nc": {
+    "bayt": 1531844,
+    "sha256": "f8e348a6adb2615466c5fbc293a3d5d82594710b28e944c136edcf0d1a9f5fea"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240716.nc": {
+    "bayt": 1533947,
+    "sha256": "19b59d54c0cac56a10370afef37ea2af679ec2a34446d4612fc39f7776cd7080"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240717.nc": {
+    "bayt": 1533731,
+    "sha256": "cac936e08928c2263bde83ee4682edf493edf4487e088957d4d257a9bb804322"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240718.nc": {
+    "bayt": 1533844,
+    "sha256": "c917d98fd7bd6085268fbf3f7350be71443da6de4b009f56f75826d8c39ad8f9"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240719.nc": {
+    "bayt": 1534361,
+    "sha256": "f64c473940306ec2a3604b76c3651348cc5f62a99d4fe164005498b8a962a70d"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240720.nc": {
+    "bayt": 1530349,
+    "sha256": "5b1e43b475cf0d3aaebf470e97b87417b1b3e128eb41c0cafab58ee114359196"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240721.nc": {
+    "bayt": 1527547,
+    "sha256": "4dbf15fb78f474668c41a4bb594a67b3f278d17b51e27b5ffa903477c8cb505d"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240722.nc": {
+    "bayt": 1527579,
+    "sha256": "b129075e37196353fb029c4450b86e98b5f5f7324109a5cc0417a73759841d8e"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240723.nc": {
+    "bayt": 1530542,
+    "sha256": "67d8d9b4a6eac120799030f7af632e5e185b9f4faa3d1799286e80335437b714"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240724.nc": {
+    "bayt": 1532010,
+    "sha256": "a4642eb4bf47d19bf947259680f58240551332d50ee25dcf89448efe9fdf4a74"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240725.nc": {
+    "bayt": 1533106,
+    "sha256": "8d25083e67a8731d838dfe853e81a0996ffcb41d55df524dc5b31156d0f3b4fa"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240726.nc": {
+    "bayt": 1534875,
+    "sha256": "3c155e17d5564f7b4cb3e65c4bfd1ea6182047290ad91bffee55b72e35245cbc"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240727.nc": {
+    "bayt": 1535833,
+    "sha256": "90dcd370106f03deacf6f3680a8594ada103fdb27674d104553e71d4bfaa6a2e"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240728.nc": {
+    "bayt": 1535234,
+    "sha256": "32b6b90f166b7240a71c3512f53354c42f561a5ea0a5db20fb9b79edec450c8c"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240729.nc": {
+    "bayt": 1536358,
+    "sha256": "f3b05eea865096b8d9856dc814be8d986c6071ad0a757f32070fc577424d20ae"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240730.nc": {
+    "bayt": 1533624,
+    "sha256": "84e5ab66de608bdf0e9c91e304b394aad143418531ff3070405cb772d3df8bfd"
+   },
+   "oisst_adr_2024/oisst-avhrr-v02r01.20240731.nc": {
+    "bayt": 1532906,
+    "sha256": "f2aacecceb1c23161ab02b92c25865c123ab5b5a8c95b5cd8842a35f9c9dbb3e"
+   }
+  }
+ },
+ "cpc_precip_2024": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "cpc_precip_2024/precip.2024.nc": {
+    "bayt": 66061518,
+    "sha256": "0fa9a77e01ce1dc7f440bcb1243146b37542f021c28de4ba92fa156ada229065"
+   }
+  }
+ },
+ "nasa_power": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "nasa_power/M_40.375_27.375.json": {
+    "bayt": 39483,
+    "sha256": "6206b4c04a4e0222bde476095d432a386e0c7c04de90bc099b16519abbe0a2bb"
+   },
+   "nasa_power/M_40.375_27.625.json": {
+    "bayt": 39483,
+    "sha256": "1d1e1a9e9e11c5ddab6b3d599692d29c2c15fbc0474e547ee41fb6ade560253b"
+   },
+   "nasa_power/M_40.375_28.125.json": {
+    "bayt": 39487,
+    "sha256": "d5285e828a41e3f96e32a7fb21b53e56e00b552fdb6f91de519561fd84f01881"
+   },
+   "nasa_power/M_40.375_28.375.json": {
+    "bayt": 39487,
+    "sha256": "a27de8bcbbbef206e7e683ce9c28a49f10af9ee59610d31f652d43c0d6edd25e"
+   },
+   "nasa_power/M_40.375_28.625.json": {
+    "bayt": 39366,
+    "sha256": "8989062ab0a6383d6c323f96bd76c3325690aca95307feb6fb443e94e8d1da05"
+   },
+   "nasa_power/M_40.375_28.875.json": {
+    "bayt": 39366,
+    "sha256": "d33420560db7ffbcb1857af58e4e5132b6d0abeff170d55d15f8ad7bf30e174c"
+   },
+   "nasa_power/M_40.625_27.125.json": {
+    "bayt": 39440,
+    "sha256": "eae2390f2b8055984acde576d76a66606a1d03851ce3f95a2d036b488ee74aa5"
+   },
+   "nasa_power/M_40.625_27.375.json": {
+    "bayt": 39483,
+    "sha256": "f308f69da4bb733ed6dba48c6ca25f2f44194769115c2a14cc6bf28605e7edc6"
+   },
+   "nasa_power/M_40.625_27.625.json": {
+    "bayt": 39483,
+    "sha256": "dd8746af121e53ee6119f639ef9f22e363947aa1c46de696e8c087cde5cd7b74"
+   },
+   "nasa_power/M_40.625_27.875.json": {
+    "bayt": 39494,
+    "sha256": "ac9870ec9b9b6f35d54254bb0ca54174139137f6875819e1a3c2082330f7feef"
+   },
+   "nasa_power/M_40.625_28.125.json": {
+    "bayt": 39487,
+    "sha256": "3ebdc362c939e6051d1751de70d1340a84c6a8337cd534db7881f2ff6dd531ad"
+   },
+   "nasa_power/M_40.625_28.375.json": {
+    "bayt": 39487,
+    "sha256": "480d6278d4a51e77ea117a01c1dd49d80bcf9f7470867007d5606440e97ab657"
+   },
+   "nasa_power/M_40.625_28.625.json": {
+    "bayt": 39366,
+    "sha256": "e79dc8db53f8e5655a69add19e9b54231a415896ca40985e6b559436c16cee75"
+   },
+   "nasa_power/M_40.625_28.875.json": {
+    "bayt": 39366,
+    "sha256": "1e61acff57da9046f13fc568feeedc6c845d432c2a950cc948701f1b40053d3c"
+   },
+   "nasa_power/M_40.625_29.125.json": {
+    "bayt": 39206,
+    "sha256": "c46c6eb320a29f8857abc3f595aa0afd2431f3833cc8b2ae35014bc85847d522"
+   },
+   "nasa_power/M_40.875_27.625.json": {
+    "bayt": 39404,
+    "sha256": "3713a6719bf567d9a26042918735232ea867d92d57d38bd3b24be2e9406eed51"
+   },
+   "nasa_power/M_40.875_27.875.json": {
+    "bayt": 39500,
+    "sha256": "5648105769556a1d538be157a339bfeaa7a18739da64d148296c460db85de6f7"
+   },
+   "nasa_power/M_40.875_28.125.json": {
+    "bayt": 39493,
+    "sha256": "d370b27b9170dd3127278cf482c54aeda0bc3bf68457851fedec22276a5b2a26"
+   },
+   "nasa_power/M_40.875_28.375.json": {
+    "bayt": 39492,
+    "sha256": "897e01d7728576770eba87df14affa3a4413b44f3b62ce1b27103383b33548e8"
+   },
+   "nasa_power/M_40.875_28.625.json": {
+    "bayt": 39476,
+    "sha256": "c0a8a284b841e37844dc6319252a0369e7ba589d4c869425b2aa7d1f5a486f89"
+   },
+   "nasa_power/M_40.875_28.875.json": {
+    "bayt": 39476,
+    "sha256": "26ed1133f19e43096e563004e0656fdb0586b2a84cd03faeb6207d93b364087f"
+   },
+   "nasa_power/M_40.875_29.125.json": {
+    "bayt": 39468,
+    "sha256": "745f754bc6cd6ad16f15861c52d1d8e43b1f6d2aba217adc90dd12699f2e1ca0"
+   },
+   "nasa_power/A_44.125_12.375.json": {
+    "bayt": 13419,
+    "sha256": "b438523264dcb355829c9fb2190fa1889b37b8d972ce2c396896600598527310"
+   },
+   "nasa_power/A_44.125_12.625.json": {
+    "bayt": 13419,
+    "sha256": "d46808512c8a726e821f8ca69a330d6ac05d727ce2f532b0c85e04cee242a515"
+   },
+   "nasa_power/A_44.125_12.875.json": {
+    "bayt": 13517,
+    "sha256": "9c2486246b0b02ac81ed53de416555ab330e30fcf71b28f197f7c1a3209925b2"
+   },
+   "nasa_power/A_44.375_12.375.json": {
+    "bayt": 13490,
+    "sha256": "a4a6161f6da16aacf198f9d737f96cc55e2a516c8d0ec611e7b278a09c27968f"
+   },
+   "nasa_power/A_44.375_12.625.json": {
+    "bayt": 13490,
+    "sha256": "5f39047a1e1e953116cb27ee3ba279c079cdb8d625e71b5a37b626834d8fca7d"
+   },
+   "nasa_power/A_44.375_12.875.json": {
+    "bayt": 13506,
+    "sha256": "8cf436e6183f3ea49d6533adf924f107227c12f38efbc9ed371f8f50d32bde56"
+   },
+   "nasa_power/A_44.625_12.375.json": {
+    "bayt": 13490,
+    "sha256": "3cce76c5943da5ca47416aba8fc0b5bd82b40b5d8f911ee72b6ea200271748a2"
+   },
+   "nasa_power/A_44.625_12.625.json": {
+    "bayt": 13488,
+    "sha256": "2a138beb466144a359d6867832a9b99e583c927a076b8bdb071357709ee8b029"
+   },
+   "nasa_power/A_44.625_12.875.json": {
+    "bayt": 13506,
+    "sha256": "2bd7829fd66881144191679b7a2205b3fafb16d0673a87359fd6c0db133a9a94"
+   },
+   "nasa_power/A_44.875_12.375.json": {
+    "bayt": 13515,
+    "sha256": "c146cce1a42c0a52197bc731a19d8a8cb34f9668b45b7593a7ea0b226288e548"
+   },
+   "nasa_power/A_44.875_12.625.json": {
+    "bayt": 13515,
+    "sha256": "405e3538a1e2f510a33095b381469475b7bbfc8ae26522bd4f79abf3df63e2c6"
+   },
+   "nasa_power/A_44.875_12.875.json": {
+    "bayt": 13521,
+    "sha256": "3e2de04d2f0b0285b5c1d3a38991a21128f1eec46bb1b2d533530a9ebb00db3e"
+   },
+   "nasa_power/A_45.125_12.375.json": {
+    "bayt": 13527,
+    "sha256": "758f7c416105ef9b2086c675277a9c164f0c080d0201092055afc5d8d4500165"
+   },
+   "nasa_power/A_45.125_12.625.json": {
+    "bayt": 13527,
+    "sha256": "8c79c4bb7ed0b84bcf28d7029910a11273bd6618c2d34922f134e10986a243ef"
+   },
+   "nasa_power/A_45.125_12.875.json": {
+    "bayt": 13533,
+    "sha256": "24334be2e892fee24d4e8f4338c8a8df81b732164d49c800077580f4d91ffd47"
+   },
+   "nasa_power/A_45.375_12.375.json": {
+    "bayt": 13535,
+    "sha256": "e4a86189fbdd424d9cfa599093c13a6a354e3a7b7b6e2e5ab3fd1332af1a96b7"
+   },
+   "nasa_power/A_45.375_12.625.json": {
+    "bayt": 13535,
+    "sha256": "782f53a75e884ed082a48f1786fcf41b9f1282db4e79355d270ea0766716d90a"
+   },
+   "nasa_power/A_45.375_12.875.json": {
+    "bayt": 13539,
+    "sha256": "82e8e1e88353c41a29020837c99f051933e67620586c061a7f369accb54670d1"
+   },
+   "nasa_power/A_45.625_12.625.json": {
+    "bayt": 13535,
+    "sha256": "2c3658c10cf77dfc832e8b6d14823ce877ca3fa2359c6cb31368be072c5aad09"
+   },
+   "nasa_power/A_45.625_12.875.json": {
+    "bayt": 13540,
+    "sha256": "82ee359bf02f30673976ee7378ac249491c3bdb1c6073b17f9796d62422fbc61"
+   }
+  }
+ },
+ "erddap_mur_jplMURSST41": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "erddap_mur/M_20201120_20201219.nc": {
+    "bayt": 8972824,
+    "sha256": "e6477afb20f571924daf452853773de36e49254461af255c1be3eecb169bc337"
+   },
+   "erddap_mur/M_20201220_20210118.nc": {
+    "bayt": 8972824,
+    "sha256": "ef7c3df9cb7c917fa57bdebb3f6c47b99655ff6a1b201836524dabab3d09a8ef"
+   },
+   "erddap_mur/M_20210119_20210217.nc": {
+    "bayt": 8972824,
+    "sha256": "a914ddb338186f6087ad4efbc2488709a19a0151c01bba22ebacc3d6ba72962e"
+   },
+   "erddap_mur/M_20210218_20210319.nc": {
+    "bayt": 8394472,
+    "sha256": "30a872a0cc8378d7ff9d90360ebf9ec3d3d028715100949731bfd2fb71f81f2b"
+   },
+   "erddap_mur/M_20210320_20210418.nc": {
+    "bayt": 8972824,
+    "sha256": "a62291e34e782412c52c1586874c7f586c552c9de554bb6d48edd07b1ae8b868"
+   },
+   "erddap_mur/M_20210419_20210518.nc": {
+    "bayt": 8972824,
+    "sha256": "952f4d9dfa900d87d18a73eb6c9859c8dd3250c3032cffdf9bba6f1016ad4de1"
+   },
+   "erddap_mur/M_20210519_20210617.nc": {
+    "bayt": 8972824,
+    "sha256": "34a7d3cc37a391d7bd25839afaddc67045ff8287d86a1cfb1a7d390ee1c4abe7"
+   },
+   "erddap_mur/M_20210618_20210717.nc": {
+    "bayt": 8972824,
+    "sha256": "d0b3e55d278245a843cad147a4b567ee7881f80d0d6dd98f78d2b9d32fcb0316"
+   },
+   "erddap_mur/M_20210718_20210816.nc": {
+    "bayt": 8972824,
+    "sha256": "d7b2cf49b90e719a1f449f66a7233220d26bd594e65ddf5ea0ec2558579b6823"
+   },
+   "erddap_mur/M_20210817_20210831.nc": {
+    "bayt": 4635184,
+    "sha256": "131297b497638b8405bc6131e44e93a5eb6d2bb736ed3eed5158ddeafe7770a8"
+   },
+   "erddap_mur/A_20240501_20240530.nc": {
+    "bayt": 6213320,
+    "sha256": "9ac253961d881b5d3050d960ab570a40ea4385f58dc7d6e78a09f6e0a7f20b71"
+   },
+   "erddap_mur/A_20240531_20240629.nc": {
+    "bayt": 6213320,
+    "sha256": "9cab0156ae4c44905b8cd2bed9ad16ef45a30f6570ac8be2337e8896e831408e"
+   },
+   "erddap_mur/A_20240630_20240729.nc": {
+    "bayt": 6213320,
+    "sha256": "9232b26f18b07aabdb917e288a18800a379b5cc3c15cf3be4b119f26edfcecd0"
+   },
+   "erddap_mur/A_20240730_20240731.nc": {
+    "bayt": 608392,
+    "sha256": "4859a3cb58acadb2e76e21f78ca3b866de44389f1a54654c54d5a517a175909e"
+   }
+  },
+  "not": {
+   "erddap": "jplMURSST41",
+   "degisken": "analysed_sst"
+  }
+ },
+ "openmeteo_era5": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "openmeteo_era5/M_40.375_27.375.json": {
+    "bayt": 491867,
+    "sha256": "a4a55cd36eae2a72f3ef38edd64bc41305cb522d5f827f1108b474f6c0d83600"
+   },
+   "openmeteo_era5/M_40.375_27.625.json": {
+    "bayt": 491837,
+    "sha256": "3e221d9e6fc4adca7a3c3aa8ce6156208c93de3755acebc19f61f43be468eb17"
+   },
+   "openmeteo_era5/M_40.375_28.125.json": {
+    "bayt": 485754,
+    "sha256": "779cb1c7141c7da3585cb36876bf45200e4cf290bdec1f0197cb0375db3cc4ba"
+   },
+   "openmeteo_era5/M_40.375_28.375.json": {
+    "bayt": 484064,
+    "sha256": "27be3fb2882c1252c572f458baf5d5d8d0f905aaec230612ddc376830f2e2bf5"
+   },
+   "openmeteo_era5/M_40.375_28.625.json": {
+    "bayt": 491038,
+    "sha256": "1fdf490869c890e93b9e37e62158e2cfcce62e94ee0b80bf9dc5754368c856e2"
+   },
+   "openmeteo_era5/M_40.375_28.875.json": {
+    "bayt": 489533,
+    "sha256": "cf5333020fb9682cdecb782d3b07ecd53a1f3cf823ae154c84118da7a11096ed"
+   },
+   "openmeteo_era5/M_40.625_27.125.json": {
+    "bayt": 490947,
+    "sha256": "b994cd0e37671dae2f862440931703f820d00a39b23dd1fcc1ca12f6d8e0adea"
+   },
+   "openmeteo_era5/M_40.625_27.375.json": {
+    "bayt": 491029,
+    "sha256": "a01918c5a2c381d1a1036393ab2100dfb9864a0cb066a8df47b9aa93dd36d323"
+   },
+   "openmeteo_era5/M_40.625_27.625.json": {
+    "bayt": 483451,
+    "sha256": "bb3231456601e2fe7654d7bc0d337387347230e3e8073fc5e3cc5e65fc60f4b6"
+   },
+   "openmeteo_era5/M_40.625_27.875.json": {
+    "bayt": 492039,
+    "sha256": "557c7c268281078d3f4928074eebdc6a700de9a2034d6d1ef2a1a5d765630fae"
+   },
+   "openmeteo_era5/M_40.625_28.125.json": {
+    "bayt": 492210,
+    "sha256": "1969c0b9f0bd3bedbfd6ab3458aa8bdf380baa06fc99d1df51103d5f65195a24"
+   },
+   "openmeteo_era5/M_40.625_28.375.json": {
+    "bayt": 491803,
+    "sha256": "ef2bc9e9ddc47aa23a41888efbdf4933700e006f34f9577e63a61a42d3b3b6e8"
+   },
+   "openmeteo_era5/M_40.625_28.625.json": {
+    "bayt": 491234,
+    "sha256": "3c9898935ec18edae63a48aebd96d947a89a42c10462ff8cd9954c0ade29fc14"
+   },
+   "openmeteo_era5/M_40.625_28.875.json": {
+    "bayt": 490355,
+    "sha256": "8dc73834ef7b88a2034072dfe0ccb8be772083a187245a78d5c0c592538d4e71"
+   },
+   "openmeteo_era5/M_40.625_29.125.json": {
+    "bayt": 483004,
+    "sha256": "89cfe6a99c6d3c79217907a2982b3dd69cb54253213e52a2b8327b1fa27020d5"
+   },
+   "openmeteo_era5/M_40.875_27.625.json": {
+    "bayt": 491382,
+    "sha256": "7582da74d9c645f898b92cf800f0e7e4bcb2c5d702e99a273ab04da4d6674b2e"
+   },
+   "openmeteo_era5/M_40.875_27.875.json": {
+    "bayt": 491322,
+    "sha256": "34109ad3adf044f4933c6beb3011f690604734dd37173a29c95e43f6e51c0bde"
+   },
+   "openmeteo_era5/M_40.875_28.125.json": {
+    "bayt": 491419,
+    "sha256": "93b364a3e671363bd40c7951658e2a1bd4d2372c92f50d06b02f7d966c43e52d"
+   },
+   "openmeteo_era5/M_40.875_28.375.json": {
+    "bayt": 491574,
+    "sha256": "10a2c96f2e6579bf0d4702b2a17a06217216a60f46878bdc26757576e44c060c"
+   },
+   "openmeteo_era5/M_40.875_28.625.json": {
+    "bayt": 491604,
+    "sha256": "11add920de16d92474f7b829588e733c6b73485e5a45ff6886f497089f5347c9"
+   },
+   "openmeteo_era5/M_40.875_28.875.json": {
+    "bayt": 491007,
+    "sha256": "d8cebb48b072ad199df3b7da570debb4e7340866c32533a2bb65faacfad09822"
+   },
+   "openmeteo_era5/M_40.875_29.125.json": {
+    "bayt": 490855,
+    "sha256": "d772d01bd144c5f3486cf95217dd3329ebb9437ee275d9df17136146e6e0a620"
+   },
+   "openmeteo_era5/A_44.125_12.375.json": {
+    "bayt": 160937,
+    "sha256": "efa8eb8b339f947211c2d74efacb9d979823d5613bf54aa2b6c43f852aeb577b"
+   },
+   "openmeteo_era5/A_44.125_12.625.json": {
+    "bayt": 161007,
+    "sha256": "df438cec4bd9b52537a42f941a0b7f96807d8309c3b99174bf715897dc4bb53a"
+   },
+   "openmeteo_era5/A_44.125_12.875.json": {
+    "bayt": 160995,
+    "sha256": "109b9fc704aa43081012fe5b4431fa269bdc88b9317dbc47f3d210b96b307c07"
+   },
+   "openmeteo_era5/A_44.375_12.375.json": {
+    "bayt": 160950,
+    "sha256": "b7aad1ab65f9c468b2e58e52677deb3083631eddc64774cbbfde46e227f65529"
+   },
+   "openmeteo_era5/A_44.375_12.625.json": {
+    "bayt": 160980,
+    "sha256": "8a8bf369865569886972e6a7dd38be1989658d672c348a4d0bb3beaf3aa6f7ab"
+   },
+   "openmeteo_era5/A_44.375_12.875.json": {
+    "bayt": 161032,
+    "sha256": "c0b055dcba9fd7634015ea9623e98e1deefa8535c08c2f368bcd9ce02455659e"
+   },
+   "openmeteo_era5/A_44.625_12.375.json": {
+    "bayt": 160913,
+    "sha256": "45b1bb5e65d3dc7df7a0a75c906e9b92055a3edd448a8398e7dd7c380c17fc0c"
+   },
+   "openmeteo_era5/A_44.625_12.625.json": {
+    "bayt": 161107,
+    "sha256": "25ac176dd1c5594ae250faa943cdf3da7309c3dffee1e641581ceb2d14414311"
+   },
+   "openmeteo_era5/A_44.625_12.875.json": {
+    "bayt": 161121,
+    "sha256": "3676575db3e4f884d1e7e9297f10e5dcfa47d121c31c10d3061da2f6dc537138"
+   },
+   "openmeteo_era5/A_44.875_12.375.json": {
+    "bayt": 161029,
+    "sha256": "3a6544f3157df8d29e4c605c1b0073565b5f480afb9774e130d336c7dcb386af"
+   },
+   "openmeteo_era5/A_44.875_12.625.json": {
+    "bayt": 161228,
+    "sha256": "293be64c391b3b28c0ac4177aafa131c4a3ef62be7523eaddfe7db2ce7b9a32b"
+   },
+   "openmeteo_era5/A_44.875_12.875.json": {
+    "bayt": 161253,
+    "sha256": "cab4fa2747042748f30c453b1b187769668025701676443f376e5634dc05577d"
+   },
+   "openmeteo_era5/A_45.125_12.375.json": {
+    "bayt": 161028,
+    "sha256": "545b47b189792012e12ca29bded80007d90c66eed4359869d429a0a6ac70b5d8"
+   },
+   "openmeteo_era5/A_45.125_12.625.json": {
+    "bayt": 161207,
+    "sha256": "7f5dd69fd031a6c7b8414b131dcd37b81f22ce48cc2a93e52ef442325ddc1988"
+   },
+   "openmeteo_era5/A_45.125_12.875.json": {
+    "bayt": 161218,
+    "sha256": "30263821b4d4d8a69b09e606df76a88942347090365f7c86a9e744cb55f5d2aa"
+   },
+   "openmeteo_era5/A_45.375_12.375.json": {
+    "bayt": 161082,
+    "sha256": "d9dd94a8fdd9d045c4249545166c4beefa7b645d45ae858b0e97acfef141a824"
+   },
+   "openmeteo_era5/A_45.375_12.625.json": {
+    "bayt": 161105,
+    "sha256": "a734b83d3c4802adb02bb83e8a3a0aa92fa6383b699777d94dbcc2affec89875"
+   },
+   "openmeteo_era5/A_45.375_12.875.json": {
+    "bayt": 161198,
+    "sha256": "d636049f95d083cd32cb897c2b813274f282e099ebc65a86c4cb56fc9be5bba2"
+   },
+   "openmeteo_era5/A_45.625_12.625.json": {
+    "bayt": 161000,
+    "sha256": "62d3ab7da1fb7bd97cbe492a765e648c48c06f18468f40c7bd91c9c11ab598cc"
+   },
+   "openmeteo_era5/A_45.625_12.875.json": {
+    "bayt": 160972,
+    "sha256": "db73145f1412c8cd3e45fe50d12fcc678578e3654bfa9867382f6ba85c00d233"
+   }
+  }
+ },
+ "erddap_chl_erdMH1chla1day_R2022SQ": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "erddap_chl/M_20201120_20210217.nc": {
+    "bayt": 803696,
+    "sha256": "cf7fbbe19c4e0f4a7f2d9455c8b388d54ddf49edaba966d08cda36a4ea038000"
+   },
+   "erddap_chl/M_20210218_20210518.nc": {
+    "bayt": 803696,
+    "sha256": "7959df756e209ac689c7918496630c090165facfa972fc52b3dc2c51148c42b0"
+   },
+   "erddap_chl/M_20210519_20210816.nc": {
+    "bayt": 803696,
+    "sha256": "a5d3afb10e9d1263ee407156664d93448eab16da035cb9b169fff31349237c7e"
+   },
+   "erddap_chl/M_20210817_20210831.nc": {
+    "bayt": 138896,
+    "sha256": "c1d19e96cf892a7b071218a86235619950440383a84653ac82bba2f691b0bf17"
+   },
+   "erddap_chl/A_20240501_20240729.nc": {
+    "bayt": 564900,
+    "sha256": "f41946d0df862663959ae63fc5342c58e81697391da0ab581e9c4b26673cb933"
+   },
+   "erddap_chl/A_20240730_20240731.nc": {
+    "bayt": 18244,
+    "sha256": "aa05bad661b268ca6fcce57dab757b319cb01c3310978bb71ce9b0c3ff41c377"
+   }
+  },
+  "not": {
+   "erddap": "erdMH1chla1day_R2022SQ",
+   "degisken": "chlor_a"
+  }
+ },
+ "erddap_poc_erdMPOC1day_R2022SQ": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "erddap_poc/M_20201120_20210217.nc": {
+    "bayt": 803408,
+    "sha256": "d8b5f75edfc3a7f631c2f3140c9ebe5747746ea34d7ba719d25934a4862f43c8"
+   },
+   "erddap_poc/M_20210218_20210518.nc": {
+    "bayt": 803408,
+    "sha256": "12119e94dadb94a279cd4bdf85a03f3176b48b068876de633de705b2eb652fb3"
+   },
+   "erddap_poc/M_20210519_20210816.nc": {
+    "bayt": 803408,
+    "sha256": "0b25e740335c18f5c10cff6cc6d6085aa6b559086ccf269a98a2e71883b4028a"
+   },
+   "erddap_poc/M_20210817_20210831.nc": {
+    "bayt": 138608,
+    "sha256": "7937aca3fce3a840cd1c591659f25ff4d5866756267d87a00d73751b35ae7527"
+   },
+   "erddap_poc/A_20240501_20240729.nc": {
+    "bayt": 564612,
+    "sha256": "34d2cf10a9e1648a616f5c5c5d84602d1ad1e62932828c90bd81a2c967e95730"
+   },
+   "erddap_poc/A_20240730_20240731.nc": {
+    "bayt": 17956,
+    "sha256": "54c49199a83e283f6808c4443a1d35045c46b5055d634a5c6636e15559532c59"
+   }
+  },
+  "not": {
+   "erddap": "erdMPOC1day_R2022SQ",
+   "degisken": "poc"
+  }
+ },
+ "erddap_kd490_erdMH1kd4901day_R2022SQ": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "erddap_kd490/M_20201120_20210217.nc": {
+    "bayt": 803212,
+    "sha256": "cfac27cf861de5456eb36e32f0eca0de29850d781ba464f8dc73b0d7065e7d0f"
+   },
+   "erddap_kd490/M_20210218_20210518.nc": {
+    "bayt": 803212,
+    "sha256": "7fbaa7f1073731016a5db07b575ce0b92672f47db0f3be8857f1ab6e365ae4e7"
+   },
+   "erddap_kd490/M_20210519_20210816.nc": {
+    "bayt": 803212,
+    "sha256": "2796a7fde51da65a03691292346bcdd2afc4b54eb1f2f70cd893a3c914486bb8"
+   },
+   "erddap_kd490/M_20210817_20210831.nc": {
+    "bayt": 138412,
+    "sha256": "c9417ef5906eca2aee6cb0732081b238a102a0c1e7e3647de70399d7ccb70be6"
+   },
+   "erddap_kd490/A_20240501_20240729.nc": {
+    "bayt": 564416,
+    "sha256": "52b285ecf6021975a804bca02be5287d6357c03da7c51c983572411d2dc94313"
+   },
+   "erddap_kd490/A_20240730_20240731.nc": {
+    "bayt": 17760,
+    "sha256": "6744f3837bad460743905dc731bf6a17b1e03df809cd7f827482bcbac380a1fa"
+   }
+  },
+  "not": {
+   "erddap": "erdMH1kd4901day_R2022SQ",
+   "degisken": "Kd_490"
+  }
+ },
+ "erddap_cflh_erdMH1cflh1day_R2022SQ": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "erddap_cflh/M_20201120_20210217.nc": {
+    "bayt": 803568,
+    "sha256": "e213719b6b33af6232372accc0a53a71767adb52518716ece19a489655bb6695"
+   },
+   "erddap_cflh/M_20210218_20210518.nc": {
+    "bayt": 803568,
+    "sha256": "6e2c1c86b1a282fb59175b40436f4ba4f696815533baad98134dcb01fe8d20ef"
+   },
+   "erddap_cflh/M_20210519_20210816.nc": {
+    "bayt": 803568,
+    "sha256": "4e92beb67940103920d0fc6a6997a8a30b54d81b24186ea0ed0b3a2b21e5683a"
+   },
+   "erddap_cflh/M_20210817_20210831.nc": {
+    "bayt": 138768,
+    "sha256": "f0c2812c8e6ebd2228eb75445f6f900efe75f329a2a6557337a85eb98e9dc4a7"
+   },
+   "erddap_cflh/A_20240501_20240729.nc": {
+    "bayt": 564772,
+    "sha256": "525ccb0906817f2c699707417fb3d67d6d764db295fac25c593cc1a3fee07ffa"
+   },
+   "erddap_cflh/A_20240730_20240731.nc": {
+    "bayt": 18116,
+    "sha256": "3fb76726d98dceaaea4daa9c88c47523129f5f7a1502f2275730e8036467a7dc"
+   }
+  },
+  "not": {
+   "erddap": "erdMH1cflh1day_R2022SQ",
+   "degisken": "nflh"
+  }
+ },
+ "erddap_sss_coastwatchSMOSv662SSS1day": {
+  "erisim": "2026-12-03",
+  "dosyalar": {},
+  "not": {
+   "erddap": "coastwatchSMOSv662SSS1day",
+   "degisken": "sss"
+  }
+ },
+ "erddap_ccichl_pmlEsaCCI60OceanColorDaily": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "erddap_ccichl/M_20201120_20210217.nc": {
+    "bayt": 789216,
+    "sha256": "8259581d284481937d697743f493e9714cda9d3478f0e7cd58378ab762eaf760"
+   },
+   "erddap_ccichl/M_20210218_20210518.nc": {
+    "bayt": 789216,
+    "sha256": "3ae9d5a1e5212bd48b5f5f62ef835f551131c0d4b220dbdd676e4cd762a57f9c"
+   },
+   "erddap_ccichl/M_20210519_20210816.nc": {
+    "bayt": 789216,
+    "sha256": "e2f016a2064f4a11d2287e8e4d3bd76caeaf074b6abb5735d50c6e4578b81651"
+   },
+   "erddap_ccichl/M_20210817_20210831.nc": {
+    "bayt": 149016,
+    "sha256": "09bf34a798c025b9a19e4352feb832706e59daa0beb248cd84e9be4e43ef6519"
+   },
+   "erddap_ccichl/A_20240501_20240729.nc": {
+    "bayt": 560392,
+    "sha256": "25025e28f570760584c8fdf05a4e6aeeae11cce0530aca0696db4315da1b6142"
+   },
+   "erddap_ccichl/A_20240730_20240731.nc": {
+    "bayt": 30280,
+    "sha256": "11d5db795c7ee72d6b404e4821025328942a948efb6cf49c8751fe2dd7d96b8d"
+   }
+  },
+  "not": {
+   "erddap": "pmlEsaCCI60OceanColorDaily",
+   "degisken": "chlor_a"
+  }
+ },
+ "erddap_cciadg_pmlEsaCCI60OceanColorDaily": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "erddap_cciadg/M_20201120_20210217.nc": {
+    "bayt": 789372,
+    "sha256": "212daa6da96b562c65b1eb7064625df778ff1c53066c2ffae136040e4de4d326"
+   },
+   "erddap_cciadg/M_20210218_20210518.nc": {
+    "bayt": 789372,
+    "sha256": "fe10da732609cfb8dc26af27e41508085f125e6c0a5f5b30a0824d84e90308c0"
+   },
+   "erddap_cciadg/M_20210519_20210816.nc": {
+    "bayt": 789372,
+    "sha256": "e8b4936e87822c31f516cca277bfe55e917f3525d439be52d45ba7b69005304c"
+   },
+   "erddap_cciadg/M_20210817_20210831.nc": {
+    "bayt": 149172,
+    "sha256": "e6f91fb8d36dd5cb89d3d09ab2bc119973c4865a1b70ed05bc725dc9b797cb93"
+   },
+   "erddap_cciadg/A_20240501_20240729.nc": {
+    "bayt": 560548,
+    "sha256": "039db42a43f2eb18f88bce9855ea661959edd437192dc82e3a8327bc6030e7cb"
+   },
+   "erddap_cciadg/A_20240730_20240731.nc": {
+    "bayt": 30436,
+    "sha256": "81c806ee7368468ee91e4cc5f5b61e271abaae61458ab42efc38b26f3bbb4a7b"
+   }
+  },
+  "not": {
+   "erddap": "pmlEsaCCI60OceanColorDaily",
+   "degisken": "adg_443"
+  }
+ },
+ "erddap_ccibbp_pmlEsaCCI60OceanColorDaily": {
+  "erisim": "2026-12-03",
+  "dosyalar": {
+   "erddap_ccibbp/M_20201120_20210217.nc": {
+    "bayt": 789336,
+    "sha256": "d60c2aa0825cc608bbc63c6ca2faf8f1c348010694b3c42554e02bbe6d8c4200"
+   },
+   "erddap_ccibbp/M_20210218_20210518.nc": {
+    "bayt": 789336,
+    "sha256": "bb34e05971e4ee007692d185729299902b88e01b40c293cc2de828d014141dfd"
+   },
+   "erddap_ccibbp/M_20210519_20210816.nc": {
+    "bayt": 789336,
+    "sha256": "039c4d65a9a13dc81ec315c30bbe6297ffcdf4f8590e16a3f24dcc9588eb914d"
+   },
+   "erddap_ccibbp/M_20210817_20210831.nc": {
+    "bayt": 149136,
+    "sha256": "0d4fbfb0831d97a2734305ec389352d63e95287eaa04b60f00e7723ecbfc48da"
+   },
+   "erddap_ccibbp/A_20240501_20240729.nc": {
+    "bayt": 560512,
+    "sha256": "bb0eb8221911213a0a43a79d903b924e47e7f5e704f50939b62df42c46abc04e"
+   },
+   "erddap_ccibbp/A_20240730_20240731.nc": {
+    "bayt": 30400,
+    "sha256": "90699883baea7632d75d2e42458d03470a4c43d4fdfdb71e1a4d9611af04b231"
+   }
+  },
+  "not": {
+   "erddap": "pmlEsaCCI60OceanColorDaily",
+   "degisken": "bbp_560"
+  }
+ }
+}
