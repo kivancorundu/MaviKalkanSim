@@ -71,3 +71,21 @@ def ozellik(refl):
     ndwi = (b03 - b08) / (b03 + b08 + e)
     return np.stack([b02, b03, b04, b05, b06, b08, b11, b12, ndvi, fai, ndwi, b04 / (b03 + e), b03 / (b02 + e)])
 OZ_AD = ["B02", "B03", "B04", "B05", "B06", "B08", "B11", "B12", "NDVI", "FAI", "NDWI", "B04/B03", "B03/B02"]
+
+# ---------------------------------------------------------------- döşeme coğrafyası ve 0,25° hücre ızgarası
+import pyproj
+_GEO = {}
+def tile_geo(c, tile):
+    """(epsg, sol-üst E, sol-üst K) STAC'tan; döşeme başına bir kez."""
+    if tile not in _GEO:
+        it = next(c.search(collections=["sentinel-2-l2a"], query={"grid:code": {"eq": f"MGRS-{tile}"}}, datetime="2024-06-01/2024-06-30", limit=1).items())
+        tr = it.assets["blue"].to_dict()["proj:transform"]; code = it.properties.get("proj:code") or f"EPSG:{it.properties['proj:epsg']}"
+        _GEO[tile] = (int(code.split(":")[1]), float(tr[2]), float(tr[5]))
+    return _GEO[tile]
+SAHIP = 1667   # 100 km / 60 m: döşemenin kendi 100 km karesi (örtüşme şeridi sayılmaz)
+def hucre_izgara(epsg, ulE, ulN, n=1830, adim=0.25):
+    """60 m piksel merkezleri için 0,25° hücre merkezi enlem/boylam (float32, n x n)."""
+    tr = pyproj.Transformer.from_crs(epsg, 4326, always_xy=True)
+    cc, rr = np.meshgrid(np.arange(n), np.arange(n)); E = ulE + 60.0 * (cc + 0.5); N = ulN - 60.0 * (rr + 0.5)
+    lo, la = tr.transform(E, N)
+    return (np.floor(la / adim) * adim + adim / 2).astype(np.float32), (np.floor(lo / adim) * adim + adim / 2).astype(np.float32)
