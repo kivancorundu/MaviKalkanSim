@@ -1,0 +1,209 @@
+{
+ "kutu_tanimi": {
+  "marmara": {
+   "enlem": [
+    40.2,
+    41.2
+   ],
+   "boylam": [
+    26.5,
+    30.0
+   ]
+  },
+  "karadeniz_bati_tr_kiyi": {
+   "enlem": [
+    41.0,
+    42.5
+   ],
+   "boylam": [
+    28.0,
+    31.0
+   ]
+  }
+ },
+ "erisim_tarihi": "2026-12-02",
+ "veri_setleri": {
+  "DIN (nitrat+nitrit+amonyum)": {
+   "erddap_veri_seti": "oceanbrowser_opendap_b600_1f93_4a8a",
+   "toplam_gozlem": 172824,
+   "toplam_2015_2023": 32295,
+   "kutular": {
+    "marmara": {
+     "toplam": 199,
+     "yillik_2013_2023": {
+      "2013": 171,
+      "2014": 19,
+      "2016": 4,
+      "2019": 1
+     }
+    },
+    "karadeniz_bati_tr_kiyi": {
+     "toplam": 3254,
+     "yillik_2013_2023": {
+      "2013": 725,
+      "2014": 210,
+      "2015": 2,
+      "2016": 88,
+      "2017": 100,
+      "2018": 18,
+      "2019": 247,
+      "2020": 448,
+      "2021": 8
+     }
+    }
+   }
+  },
+  "fosfat": {
+   "erddap_veri_seti": "oceanbrowser_opendap_b5af_c754_5058",
+   "toplam_gozlem": 1282587,
+   "toplam_2015_2023": 179612,
+   "kutular": {
+    "marmara": {
+     "toplam": 269,
+     "yillik_2013_2023": {
+      "2013": 170,
+      "2014": 19,
+      "2016": 4,
+      "2019": 1
+     }
+    },
+    "karadeniz_bati_tr_kiyi": {
+     "toplam": 10121,
+     "yillik_2013_2023": {
+      "2013": 844,
+      "2014": 214,
+      "2015": 5,
+      "2016": 102,
+      "2017": 121,
+      "2018": 20,
+      "2019": 405,
+      "2020": 466,
+      "2021": 7
+     }
+    }
+   }
+  },
+  "klorofil-a": {
+   "erddap_veri_seti": "oceanbrowser_opendap_2fe6_fb7f_9405",
+   "toplam_gozlem": 18280422,
+   "toplam_2015_2023": 10212537,
+   "kutular": {
+    "marmara": {
+     "toplam": 9778,
+     "yillik_2013_2023": {
+      "2013": 62,
+      "2016": 4,
+      "2019": 1
+     }
+    },
+    "karadeniz_bati_tr_kiyi": {
+     "toplam": 4364,
+     "yillik_2013_2023": {
+      "2013": 116,
+      "2014": 8,
+      "2015": 9,
+      "2016": 1291,
+      "2017": 215,
+      "2019": 189,
+      "2020": 188,
+      "2021": 1405
+     }
+    }
+   }
+  },
+  "cozunmus_oksijen": {
+   "erddap_veri_seti": "oceanbrowser_opendap_65a4_6bce_c857",
+   "toplam_gozlem": 35337612,
+   "toplam_2015_2023": 14273749,
+   "kutular": {
+    "marmara": {
+     "toplam": 11189,
+     "yillik_2013_2023": {
+      "2013": 170,
+      "2014": 19,
+      "2015": 11,
+      "2016": 15,
+      "2017": 36,
+      "2019": 184,
+      "2021": 287
+     }
+    },
+    "karadeniz_bati_tr_kiyi": {
+     "toplam": 130098,
+     "yillik_2013_2023": {
+      "2013": 19847,
+      "2014": 51251,
+      "2015": 3264,
+      "2016": 10394,
+      "2017": 617,
+      "2018": 10271,
+      "2019": 2478,
+      "2020": 381,
+      "2021": 6286,
+      "2022": 11890
+     }
+    }
+   }
+  },
+  "silikat": {
+   "erddap_veri_seti": "oceanbrowser_opendap_0c83_3fe5_2760",
+   "toplam_gozlem": 1053231,
+   "toplam_2015_2023": 137290,
+   "kutular": {
+    "marmara": {
+     "toplam": 220,
+     "yillik_2013_2023": {
+      "2013": 98,
+      "2014": 22,
+      "2016": 4,
+      "2018": 48,
+      "2019": 1
+     }
+    },
+    "karadeniz_bati_tr_kiyi": {
+     "toplam": 9467,
+     "yillik_2013_2023": {
+      "2013": 871,
+      "2014": 228,
+      "2015": 9,
+      "2016": 107,
+      "2017": 100,
+      "2018": 92,
+      "2019": 382,
+      "2020": 467
+     }
+    }
+   }
+  },
+  "amonyum": {
+   "erddap_veri_seti": "oceanbrowser_opendap_4bbe_6e20_612e",
+   "toplam_gozlem": 434383,
+   "toplam_2015_2023": 70007,
+   "kutular": {
+    "marmara": {
+     "toplam": 199,
+     "yillik_2013_2023": {
+      "2013": 171,
+      "2014": 19,
+      "2016": 4,
+      "2019": 1
+     }
+    },
+    "karadeniz_bati_tr_kiyi": {
+     "toplam": 3656,
+     "yillik_2013_2023": {
+      "2013": 848,
+      "2014": 219,
+      "2015": 2,
+      "2016": 98,
+      "2017": 47,
+      "2018": 13,
+      "2019": 265,
+      "2020": 466,
+      "2021": 4
+     }
+    }
+   }
+  }
+ }
+}

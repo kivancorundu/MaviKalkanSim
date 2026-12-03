@@ -1,0 +1,106 @@
+{
+ "sorgu_tarihi": "2026-12-02",
+ "kutu": "POLYGON((26.5 40.2, 30.0 40.2, 30.0 41.2, 26.5 41.2, 26.5 40.2))",
+ "yillar": {
+  "2015": {
+   "kayit": 16,
+   "P02": {
+    "DOXY": 4
+   },
+   "veri_merkezi_EDMO": {
+    "https://edmo.seadatanet.org/report/802": 16
+   }
+  },
+  "2016": {
+   "kayit": 20,
+   "P02": {
+    "DOXY": 6,
+    "NTRA": 2,
+    "PHOS": 2,
+    "SLCA": 2,
+    "AMON": 2,
+    "NTRI": 2
+   },
+   "veri_merkezi_EDMO": {
+    "https://edmo.seadatanet.org/report/802": 16,
+    "https://edmo.seadatanet.org/report/696": 4
+   }
+  },
+  "2017": {
+   "kayit": 38,
+   "P02": {
+    "DOXY": 24
+   },
+   "veri_merkezi_EDMO": {
+    "https://edmo.seadatanet.org/report/802": 38
+   }
+  },
+  "2018": {
+   "kayit": 51,
+   "P02": {
+    "NTRA": 12,
+    "SLCA": 12
+   },
+   "veri_merkezi_EDMO": {
+    "https://edmo.seadatanet.org/report/802": 50,
+    "https://edmo.seadatanet.org/report/696": 1
+   }
+  },
+  "2019": {
+   "kayit": 81,
+   "P02": {
+    "DOXY": 37,
+    "NTRA": 1,
+    "PHOS": 1,
+    "SLCA": 1,
+    "AMON": 1,
+    "NTRI": 1
+   },
+   "veri_merkezi_EDMO": {
+    "https://edmo.seadatanet.org/report/802": 77,
+    "https://edmo.seadatanet.org/report/2696": 2,
+    "https://edmo.seadatanet.org/report/696": 2
+   }
+  },
+  "2020": {
+   "kayit": 25,
+   "P02": {},
+   "veri_merkezi_EDMO": {
+    "https://edmo.seadatanet.org/report/802": 24,
+    "https://edmo.seadatanet.org/report/4614": 1
+   }
+  },
+  "2021": {
+   "kayit": 74,
+   "P02": {
+    "DOXY": 62,
+    "NTRA": 59,
+    "SLCA": 59,
+    "TPHS": 59
+   },
+   "veri_merkezi_EDMO": {
+    "https://edmo.seadatanet.org/report/802": 74
+   }
+  },
+  "2022": {
+   "kayit": 10,
+   "P02": {},
+   "veri_merkezi_EDMO": {
+    "https://edmo.seadatanet.org/report/802": 10
+   }
+  },
+  "2023": {
+   "kayit": 37,
+   "P02": {
+    "NTRA": 37,
+    "PHOS": 37,
+    "TPHS": 24
+   },
+   "veri_merkezi_EDMO": {
+    "https://edmo.seadatanet.org/report/802": 37
+   }
+  }
+ },
+ "toplam_kayit": 352,
+ "not": "Yalnız üstveri; veri indirilemedi (giriş gerekir)."
+}

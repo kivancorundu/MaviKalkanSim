@@ -1,0 +1,3317 @@
+{
+ "surum": 3,
+ "gorev": "Marmara 2021: 0.25 derece hücrede uydu ile müsilaj tespiti (>=0.5 km2) olasılığı",
+ "dogrulama": "Ay bloklarına göre dışarıda bırakma, +-7 gün arındırma, iç içe C seçimi, tarih-bootstrap GA (2000)",
+ "onkayit": "docs/RAPOR.md bölüm 9 (egit_v3.py çalıştırılmadan önce commit edildi)",
+ "secilen_kume": "A",
+ "ufuklar": {
+  "0": {
+   "ozellikler": [
+    "sst",
+    "anom",
+    "sst_d7",
+    "anom7",
+    "ruzgar3",
+    "ruzgar7",
+    "hava3",
+    "basinc3"
+   ],
+   "secilen_C": {
+    "Oca-Şub": 0.01,
+    "Nis": 0.01,
+    "May": 0.3,
+    "Haz": 0.03,
+    "Tem": 0.01
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.5902293120638085,
+   "roc_auc_95_tarih_bootstrap": [
+    0.47981230701273464,
+    0.7051161753691079
+   ],
+   "brier": 0.16200974094901008,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": 0.042654211074885096,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.09018071194937011,
+    0.12166283507105145
+   ],
+   "logloss": 0.5116321783546671,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 50,
+    "FP": 157,
+    "FN": 9,
+    "TN": 81
+   },
+   "precision": 0.24154589371980675,
+   "recall": 0.847457627118644,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.2763157894736842,
+     "brier": 0.06132114132433243,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.7732142857142857,
+     "brier": 0.12710292159150594,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.716,
+     "brier": 0.30563182090063784,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.6448051948051948,
+     "brier": 0.18077905741468392,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.08713252618539326,
+     "brier_taban": 0.05744143159620246
+    }
+   },
+   "nihai_katsayilar_standart": {
+    "sst": -0.08787950956577546,
+    "anom": -0.09509253940645859,
+    "sst_d7": 0.19881512992872982,
+    "anom7": -0.19128782269147393,
+    "ruzgar3": -0.3055737827741997,
+    "ruzgar7": -0.28000195953277135,
+    "hava3": -0.021085110336055785,
+    "basinc3": -0.24470371625638127
+   },
+   "nihai_C": 0.03
+  },
+  "1": {
+   "ozellikler": [
+    "sst",
+    "anom",
+    "sst_d7",
+    "anom7",
+    "ruzgar3",
+    "ruzgar7",
+    "hava3",
+    "basinc3"
+   ],
+   "secilen_C": {
+    "Oca-Şub": 0.01,
+    "Nis": 0.01,
+    "May": 1.0,
+    "Haz": 0.01,
+    "Tem": 0.01
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.5747756729810569,
+   "roc_auc_95_tarih_bootstrap": [
+    0.4666545134523509,
+    0.7233329077849947
+   ],
+   "brier": 0.16364579119126388,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": 0.032986484920168535,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.06888041046525195,
+    0.09155254928399308
+   ],
+   "logloss": 0.5275775820751752,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 45,
+    "FP": 151,
+    "FN": 14,
+    "TN": 87
+   },
+   "precision": 0.22959183673469388,
+   "recall": 0.7627118644067796,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.32894736842105265,
+     "brier": 0.0652853006878753,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.7839285714285714,
+     "brier": 0.12331461188179767,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.6906666666666665,
+     "brier": 0.3234236080324765,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.6811688311688312,
+     "brier": 0.17745009575054493,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.08497537093762211,
+     "brier_taban": 0.05744143159620246
+    }
+   },
+   "nihai_katsayilar_standart": {
+    "sst": -0.08617100486290004,
+    "anom": -0.060674613984724735,
+    "sst_d7": 0.1096351269031949,
+    "anom7": -0.22235827894589894,
+    "ruzgar3": -0.34137345877689146,
+    "ruzgar7": -0.22294062635306228,
+    "hava3": -0.007226980640647892,
+    "basinc3": -0.280157077252586
+   },
+   "nihai_C": 0.03
+  },
+  "2": {
+   "ozellikler": [
+    "sst",
+    "anom",
+    "sst_d7",
+    "anom7",
+    "ruzgar3",
+    "ruzgar7",
+    "hava3",
+    "basinc3"
+   ],
+   "secilen_C": {
+    "Oca-Şub": 0.01,
+    "Nis": 0.01,
+    "May": 0.1,
+    "Haz": 0.01,
+    "Tem": 0.01
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.4621848739495798,
+   "roc_auc_95_tarih_bootstrap": [
+    0.3339669209996018,
+    0.6435937688522019
+   ],
+   "brier": 0.17215571637575786,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": -0.017300250875595724,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.09353017972692473,
+    0.02976631593468578
+   ],
+   "logloss": 0.5490321369454696,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 43,
+    "FP": 164,
+    "FN": 16,
+    "TN": 74
+   },
+   "precision": 0.20772946859903382,
+   "recall": 0.7288135593220338,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.40789473684210525,
+     "brier": 0.07772693928013476,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.7339285714285714,
+     "brier": 0.12477137448022595,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.708,
+     "brier": 0.3520586735916584,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.6077922077922078,
+     "brier": 0.1791763789704715,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.08951830826989071,
+     "brier_taban": 0.05744143159620246
+    }
+   },
+   "nihai_katsayilar_standart": {
+    "sst": -0.025458973001549916,
+    "anom": -0.08652789351995427,
+    "sst_d7": 0.004061605621882255,
+    "anom7": -0.12107833133714772,
+    "ruzgar3": -0.18321622300440063,
+    "ruzgar7": -0.09834958433254512,
+    "hava3": 0.03118231338215309,
+    "basinc3": -0.1530576269201684
+   },
+   "nihai_C": 0.01
+  },
+  "3": {
+   "ozellikler": [
+    "sst",
+    "anom",
+    "sst_d7",
+    "anom7",
+    "ruzgar3",
+    "ruzgar7",
+    "hava3",
+    "basinc3"
+   ],
+   "secilen_C": {
+    "Oca-Şub": 0.01,
+    "Nis": 0.01,
+    "May": 0.1,
+    "Haz": 0.01,
+    "Tem": 0.01
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.43198974505056265,
+   "roc_auc_95_tarih_bootstrap": [
+    0.2926908424392944,
+    0.6236121785917939
+   ],
+   "brier": 0.17493606746630208,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": -0.033729864259790965,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.10328420243407015,
+    0.017517668325835938
+   ],
+   "logloss": 0.5613385573937106,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 38,
+    "FP": 153,
+    "FN": 21,
+    "TN": 85
+   },
+   "precision": 0.19895287958115182,
+   "recall": 0.6440677966101694,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.39473684210526316,
+     "brier": 0.08325175898305179,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.692857142857143,
+     "brier": 0.12772971870779787,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.7360000000000001,
+     "brier": 0.3612033568875767,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.7357142857142858,
+     "brier": 0.17778039673624627,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.09031361624780952,
+     "brier_taban": 0.05744143159620246
+    }
+   },
+   "nihai_katsayilar_standart": {
+    "sst": -0.45008159476568227,
+    "anom": -0.30169909115103105,
+    "sst_d7": -0.5709574249674478,
+    "anom7": -0.236801045305993,
+    "ruzgar3": -0.41543223193660545,
+    "ruzgar7": -0.38221754768797694,
+    "hava3": 0.0573293211890848,
+    "basinc3": -1.1187064667277957
+   },
+   "nihai_C": 0.3
+  }
+ },
+ "adaylar": {
+  "0": {
+   "A": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.3,
+     "Haz": 0.03,
+     "Tem": 0.01
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.5902293120638085,
+    "roc_auc_95_tarih_bootstrap": [
+     0.47981230701273464,
+     0.7051161753691079
+    ],
+    "brier": 0.16200974094901008,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": 0.042654211074885096,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.09018071194937011,
+     0.12166283507105145
+    ],
+    "logloss": 0.5116321783546671,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 50,
+     "FP": 157,
+     "FN": 9,
+     "TN": 81
+    },
+    "precision": 0.24154589371980675,
+    "recall": 0.847457627118644,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.2763157894736842,
+      "brier": 0.06132114132433243,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7732142857142857,
+      "brier": 0.12710292159150594,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.716,
+      "brier": 0.30563182090063784,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.6448051948051948,
+      "brier": 0.18077905741468392,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.08713252618539326,
+      "brier_taban": 0.05744143159620246
+     }
+    },
+    "nihai_katsayilar_standart": {
+     "sst": -0.08787950956577546,
+     "anom": -0.09509253940645859,
+     "sst_d7": 0.19881512992872982,
+     "anom7": -0.19128782269147393,
+     "ruzgar3": -0.3055737827741997,
+     "ruzgar7": -0.28000195953277135,
+     "hava3": -0.021085110336055785,
+     "basinc3": -0.24470371625638127
+    },
+    "nihai_C": 0.03
+   },
+   "B": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "ic_sst_anom",
+     "ic_air_anom",
+     "ic_wspd_anom",
+     "ic_slp_anom",
+     "ic_rhum_anom"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.01,
+     "Haz": 0.01,
+     "Tem": 0.03
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.4990742059535679,
+    "roc_auc_95_tarih_bootstrap": [
+     0.38509962214730803,
+     0.6495079017086995
+    ],
+    "brier": 0.1757699812333696,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.038657616310700194,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.17325049660865055,
+     0.0487841794386881
+    ],
+    "logloss": 0.5371950986933,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 36,
+     "FP": 117,
+     "FN": 23,
+     "TN": 121
+    },
+    "precision": 0.23529411764705882,
+    "recall": 0.6101694915254238,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.3026315789473684,
+      "brier": 0.051092254721885125,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7517857142857143,
+      "brier": 0.16071251842131146,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.7533333333333332,
+      "brier": 0.3351380441939111,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.6272727272727272,
+      "brier": 0.18128162432091818,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.1009651398508915,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   },
+   "C": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "alt_sla7",
+     "eke_kuzey_ege7",
+     "eke_karadeniz_bati7"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.03,
+     "Haz": 0.03,
+     "Tem": 0.01
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.5482837202677682,
+    "roc_auc_95_tarih_bootstrap": [
+     0.44769817532079753,
+     0.6860375555059969
+    ],
+    "brier": 0.1611361452634917,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": 0.04781645098623333,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.038589842306420694,
+     0.09983945071454939
+    ],
+    "logloss": 0.5034246250614258,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 51,
+     "FP": 148,
+     "FN": 8,
+     "TN": 90
+    },
+    "precision": 0.2562814070351759,
+    "recall": 0.864406779661017,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.22368421052631576,
+      "brier": 0.0654607965149661,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7517857142857143,
+      "brier": 0.12704060301028855,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.7506666666666667,
+      "brier": 0.3152429760321372,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.6285714285714286,
+      "brier": 0.17386682604192852,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.08000481378078138,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   },
+   "D": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "ic_sst_anom",
+     "ic_air_anom",
+     "ic_wspd_anom",
+     "ic_slp_anom",
+     "ic_rhum_anom",
+     "alt_sla7",
+     "eke_kuzey_ege7",
+     "eke_karadeniz_bati7"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.01,
+     "Haz": 0.01,
+     "Tem": 1.0
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.4856145848169776,
+    "roc_auc_95_tarih_bootstrap": [
+     0.3614184273785425,
+     0.6390063082209066
+    ],
+    "brier": 0.24456251867242787,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.44516555614799413,
+    "brier_beceri_95_tarih_bootstrap": [
+     -1.455324188088219,
+     0.02548634112438693
+    ],
+    "logloss": 0.7284608628079147,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 38,
+     "FP": 117,
+     "FN": 21,
+     "TN": 121
+    },
+    "precision": 0.24516129032258063,
+    "recall": 0.6440677966101694,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.25,
+      "brier": 0.05368343740765939,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7410714285714286,
+      "brier": 0.15849223664425602,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.756,
+      "brier": 0.33242569942179445,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.6045454545454545,
+      "brier": 0.18242382944365804,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.5672917534970126,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   }
+  },
+  "1": {
+   "A": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 1.0,
+     "Haz": 0.01,
+     "Tem": 0.01
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.5747756729810569,
+    "roc_auc_95_tarih_bootstrap": [
+     0.4666545134523509,
+     0.7233329077849947
+    ],
+    "brier": 0.16364579119126388,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": 0.032986484920168535,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.06888041046525195,
+     0.09155254928399308
+    ],
+    "logloss": 0.5275775820751752,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 45,
+     "FP": 151,
+     "FN": 14,
+     "TN": 87
+    },
+    "precision": 0.22959183673469388,
+    "recall": 0.7627118644067796,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.32894736842105265,
+      "brier": 0.0652853006878753,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7839285714285714,
+      "brier": 0.12331461188179767,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.6906666666666665,
+      "brier": 0.3234236080324765,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.6811688311688312,
+      "brier": 0.17745009575054493,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.08497537093762211,
+      "brier_taban": 0.05744143159620246
+     }
+    },
+    "nihai_katsayilar_standart": {
+     "sst": -0.08617100486290004,
+     "anom": -0.060674613984724735,
+     "sst_d7": 0.1096351269031949,
+     "anom7": -0.22235827894589894,
+     "ruzgar3": -0.34137345877689146,
+     "ruzgar7": -0.22294062635306228,
+     "hava3": -0.007226980640647892,
+     "basinc3": -0.280157077252586
+    },
+    "nihai_C": 0.03
+   },
+   "B": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "ic_sst_anom",
+     "ic_air_anom",
+     "ic_wspd_anom",
+     "ic_slp_anom",
+     "ic_rhum_anom"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.03,
+     "Haz": 0.01,
+     "Tem": 0.03
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.5309784930921521,
+    "roc_auc_95_tarih_bootstrap": [
+     0.4315667287841828,
+     0.6673674493844487
+    ],
+    "brier": 0.17175526858276305,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.014933930146593388,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.11164031178798504,
+     0.05649815532032582
+    ],
+    "logloss": 0.5279984313098565,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 34,
+     "FP": 106,
+     "FN": 25,
+     "TN": 132
+    },
+    "precision": 0.24285714285714285,
+    "recall": 0.576271186440678,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.35526315789473684,
+      "brier": 0.051556281929775495,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7785714285714286,
+      "brier": 0.1593183349654515,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.7213333333333334,
+      "brier": 0.3317552429030906,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.6805194805194805,
+      "brier": 0.17981427312113415,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.08283186130353391,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   },
+   "C": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "alt_sla7",
+     "eke_kuzey_ege7",
+     "eke_karadeniz_bati7"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.1,
+     "Haz": 0.01,
+     "Tem": 0.01
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.5098276598775103,
+    "roc_auc_95_tarih_bootstrap": [
+     0.40166398884818016,
+     0.6828940938628417
+    ],
+    "brier": 0.16589389415209221,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": 0.01970202504749674,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.04798622479892503,
+     0.059184664741725866
+    ],
+    "logloss": 0.5243303660417252,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 44,
+     "FP": 149,
+     "FN": 15,
+     "TN": 89
+    },
+    "precision": 0.22797927461139897,
+    "recall": 0.7457627118644068,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.2894736842105263,
+      "brier": 0.06942207899579673,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7696428571428571,
+      "brier": 0.12420457075187334,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.6933333333333334,
+      "brier": 0.33667328176147643,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.612987012987013,
+      "brier": 0.17602557925133214,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.08147086240254817,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   },
+   "D": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "ic_sst_anom",
+     "ic_air_anom",
+     "ic_wspd_anom",
+     "ic_slp_anom",
+     "ic_rhum_anom",
+     "alt_sla7",
+     "eke_kuzey_ege7",
+     "eke_karadeniz_bati7"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.03,
+     "Haz": 0.01,
+     "Tem": 0.03
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.513886910696482,
+    "roc_auc_95_tarih_bootstrap": [
+     0.4162283588335606,
+     0.6460870988021725
+    ],
+    "brier": 0.1734215036506428,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.024780024068168593,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.13281802811900245,
+     0.05014428102339419
+    ],
+    "logloss": 0.533597344270247,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 33,
+     "FP": 99,
+     "FN": 26,
+     "TN": 139
+    },
+    "precision": 0.25,
+    "recall": 0.559322033898305,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.31578947368421056,
+      "brier": 0.05401454979606797,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7696428571428571,
+      "brier": 0.15895851973806005,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.7173333333333333,
+      "brier": 0.3316698239660018,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.6123376623376624,
+      "brier": 0.18166081211281765,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.08862971039038406,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   }
+  },
+  "2": {
+   "A": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.1,
+     "Haz": 0.01,
+     "Tem": 0.01
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.4621848739495798,
+    "roc_auc_95_tarih_bootstrap": [
+     0.3339669209996018,
+     0.6435937688522019
+    ],
+    "brier": 0.17215571637575786,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.017300250875595724,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.09353017972692473,
+     0.02976631593468578
+    ],
+    "logloss": 0.5490321369454696,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 43,
+     "FP": 164,
+     "FN": 16,
+     "TN": 74
+    },
+    "precision": 0.20772946859903382,
+    "recall": 0.7288135593220338,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.40789473684210525,
+      "brier": 0.07772693928013476,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7339285714285714,
+      "brier": 0.12477137448022595,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.708,
+      "brier": 0.3520586735916584,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.6077922077922078,
+      "brier": 0.1791763789704715,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.08951830826989071,
+      "brier_taban": 0.05744143159620246
+     }
+    },
+    "nihai_katsayilar_standart": {
+     "sst": -0.025458973001549916,
+     "anom": -0.08652789351995427,
+     "sst_d7": 0.004061605621882255,
+     "anom7": -0.12107833133714772,
+     "ruzgar3": -0.18321622300440063,
+     "ruzgar7": -0.09834958433254512,
+     "hava3": 0.03118231338215309,
+     "basinc3": -0.1530576269201684
+    },
+    "nihai_C": 0.01
+   },
+   "B": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "ic_sst_anom",
+     "ic_air_anom",
+     "ic_wspd_anom",
+     "ic_slp_anom",
+     "ic_rhum_anom"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.01,
+     "Haz": 0.01,
+     "Tem": 0.01
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.4342686227033186,
+    "roc_auc_95_tarih_bootstrap": [
+     0.3314746276939182,
+     0.6009443168303927
+    ],
+    "brier": 0.17240677227231166,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.01878378701325456,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.10353636189223024,
+     0.03159413786061121
+    ],
+    "logloss": 0.5352459539287169,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 46,
+     "FP": 153,
+     "FN": 13,
+     "TN": 85
+    },
+    "precision": 0.23115577889447236,
+    "recall": 0.7796610169491526,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.32894736842105265,
+      "brier": 0.06275628169130676,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7482142857142857,
+      "brier": 0.15822777830111007,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.7200000000000001,
+      "brier": 0.336871551449901,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.6396103896103895,
+      "brier": 0.1776573589630751,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.07679805397735366,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   },
+   "C": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "alt_sla7",
+     "eke_kuzey_ege7",
+     "eke_karadeniz_bati7"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.1,
+     "Haz": 0.01,
+     "Tem": 0.01
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.4188149836205669,
+    "roc_auc_95_tarih_bootstrap": [
+     0.291042686688409,
+     0.610387159614579
+    ],
+    "brier": 0.17426473369272213,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.029762827726461438,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.08668695993181806,
+     0.019294768073669206
+    ],
+    "logloss": 0.5602498697981894,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 36,
+     "FP": 151,
+     "FN": 23,
+     "TN": 87
+    },
+    "precision": 0.1925133689839572,
+    "recall": 0.6101694915254238,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.22368421052631576,
+      "brier": 0.08259163972533157,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7285714285714285,
+      "brier": 0.125617163208024,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.7093333333333334,
+      "brier": 0.364795219469279,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.5727272727272728,
+      "brier": 0.1781252581729144,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.08434015280175335,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   },
+   "D": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "ic_sst_anom",
+     "ic_air_anom",
+     "ic_wspd_anom",
+     "ic_slp_anom",
+     "ic_rhum_anom",
+     "alt_sla7",
+     "eke_kuzey_ege7",
+     "eke_karadeniz_bati7"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.01,
+     "Haz": 0.01,
+     "Tem": 0.01
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.4166785358211081,
+    "roc_auc_95_tarih_bootstrap": [
+     0.3210457148927506,
+     0.5764174686049686
+    ],
+    "brier": 0.17405054522723504,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.028497148118128868,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.11624209967068391,
+     0.021516498994029246
+    ],
+    "logloss": 0.5406048921513896,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 36,
+     "FP": 128,
+     "FN": 23,
+     "TN": 110
+    },
+    "precision": 0.21951219512195122,
+    "recall": 0.6101694915254238,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.23684210526315785,
+      "brier": 0.0687284411764199,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7553571428571428,
+      "brier": 0.15902796444203568,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.7213333333333334,
+      "brier": 0.3380422957065841,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.5948051948051948,
+      "brier": 0.1790858261033234,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.07681378106567692,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   }
+  },
+  "3": {
+   "A": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.1,
+     "Haz": 0.01,
+     "Tem": 0.01
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.43198974505056265,
+    "roc_auc_95_tarih_bootstrap": [
+     0.2926908424392944,
+     0.6236121785917939
+    ],
+    "brier": 0.17493606746630208,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.033729864259790965,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.10328420243407015,
+     0.017517668325835938
+    ],
+    "logloss": 0.5613385573937106,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 38,
+     "FP": 153,
+     "FN": 21,
+     "TN": 85
+    },
+    "precision": 0.19895287958115182,
+    "recall": 0.6440677966101694,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.39473684210526316,
+      "brier": 0.08325175898305179,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.692857142857143,
+      "brier": 0.12772971870779787,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.7360000000000001,
+      "brier": 0.3612033568875767,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.7357142857142858,
+      "brier": 0.17778039673624627,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.09031361624780952,
+      "brier_taban": 0.05744143159620246
+     }
+    },
+    "nihai_katsayilar_standart": {
+     "sst": -0.45008159476568227,
+     "anom": -0.30169909115103105,
+     "sst_d7": -0.5709574249674478,
+     "anom7": -0.236801045305993,
+     "ruzgar3": -0.41543223193660545,
+     "ruzgar7": -0.38221754768797694,
+     "hava3": 0.0573293211890848,
+     "basinc3": -1.1187064667277957
+    },
+    "nihai_C": 0.3
+   },
+   "B": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "ic_sst_anom",
+     "ic_air_anom",
+     "ic_wspd_anom",
+     "ic_slp_anom",
+     "ic_rhum_anom"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.01,
+     "Haz": 0.01,
+     "Tem": 0.03
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.4424583392679106,
+    "roc_auc_95_tarih_bootstrap": [
+     0.3433083800954592,
+     0.6052176062392531
+    ],
+    "brier": 0.17578213989128227,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.03872946408900968,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.16017880106955285,
+     0.02962222535342365
+    ],
+    "logloss": 0.5432320660221186,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 42,
+     "FP": 116,
+     "FN": 17,
+     "TN": 122
+    },
+    "precision": 0.26582278481012656,
+    "recall": 0.711864406779661,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.32894736842105265,
+      "brier": 0.06861140915914045,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7267857142857143,
+      "brier": 0.16165311178010575,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.7493333333333333,
+      "brier": 0.34162692359554947,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.7584415584415585,
+      "brier": 0.17867946829968523,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.08103958914845402,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   },
+   "C": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "alt_sla7",
+     "eke_kuzey_ege7",
+     "eke_karadeniz_bati7"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.1,
+     "Haz": 0.01,
+     "Tem": 0.01
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.3863409770687936,
+    "roc_auc_95_tarih_bootstrap": [
+     0.2560376828917818,
+     0.5761111959692891
+    ],
+    "brier": 0.17797537037608213,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.051689672262086095,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.11608377683277116,
+     0.007126674864957699
+    ],
+    "logloss": 0.5773499970702477,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 34,
+     "FP": 143,
+     "FN": 25,
+     "TN": 95
+    },
+    "precision": 0.192090395480226,
+    "recall": 0.576271186440678,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.22368421052631576,
+      "brier": 0.08524789632424079,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.6767857142857143,
+      "brier": 0.12847856029984794,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.7213333333333334,
+      "brier": 0.376044219777654,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.6142857142857143,
+      "brier": 0.1789829445128189,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.08682548149969306,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   },
+   "D": {
+    "ozellikler": [
+     "sst",
+     "anom",
+     "sst_d7",
+     "anom7",
+     "ruzgar3",
+     "ruzgar7",
+     "hava3",
+     "basinc3",
+     "ic_sst_anom",
+     "ic_air_anom",
+     "ic_wspd_anom",
+     "ic_slp_anom",
+     "ic_rhum_anom",
+     "alt_sla7",
+     "eke_kuzey_ege7",
+     "eke_karadeniz_bati7"
+    ],
+    "secilen_C": {
+     "Oca-Şub": 0.01,
+     "Nis": 0.01,
+     "May": 0.01,
+     "Haz": 0.01,
+     "Tem": 0.01
+    },
+    "n": 297,
+    "pozitif": 59,
+    "tarih_sayisi": 19,
+    "roc_auc": 0.39495798319327735,
+    "roc_auc_95_tarih_bootstrap": [
+     0.2903422432021276,
+     0.5513277264628657
+    ],
+    "brier": 0.17724470478944637,
+    "brier_taban_oran": 0.16922802901855427,
+    "brier_beceri_skoru": -0.047372032974591693,
+    "brier_beceri_95_tarih_bootstrap": [
+     -0.15957178657796678,
+     0.010181984529319416
+    ],
+    "logloss": 0.5503642610108374,
+    "logloss_taban_oran": 0.5321227167685963,
+    "karisiklik_matrisi_esik_taban_oran": {
+     "TP": 28,
+     "FP": 112,
+     "FN": 31,
+     "TN": 126
+    },
+    "precision": 0.2,
+    "recall": 0.4745762711864407,
+    "taban_hep_negatif": {
+     "dogruluk": 0.8013468013468014,
+     "recall": 0.0
+    },
+    "blok_bazli": {
+     "Oca-Şub": {
+      "n": 40,
+      "pozitif": 2,
+      "tarih": 3,
+      "roc_auc": 0.22368421052631582,
+      "brier": 0.0721112084530321,
+      "brier_taban": 0.07701176399339883
+     },
+     "Nis": {
+      "n": 66,
+      "pozitif": 10,
+      "tarih": 4,
+      "roc_auc": 0.7160714285714286,
+      "brier": 0.1626550400066038,
+      "brier_taban": 0.1322314049586777
+     },
+     "May": {
+      "n": 55,
+      "pozitif": 25,
+      "tarih": 4,
+      "roc_auc": 0.744,
+      "brier": 0.3440130978460087,
+      "brier_taban": 0.34656102725223675
+     },
+     "Haz": {
+      "n": 92,
+      "pozitif": 22,
+      "tarih": 6,
+      "roc_auc": 0.688961038961039,
+      "brier": 0.18118688403317476,
+      "brier_taban": 0.1833119765477827
+     },
+     "Tem": {
+      "n": 44,
+      "pozitif": 0,
+      "tarih": 2,
+      "roc_auc": null,
+      "brier": 0.07800187798467917,
+      "brier_taban": 0.05744143159620246
+     }
+    }
+   }
+  }
+ },
+ "secim": {
+  "0": {
+   "ll": {
+    "A": 0.5116321783546671,
+    "B": 0.5371950986933,
+    "C": 0.5034246250614258,
+    "D": 0.7284608628079147
+   },
+   "en_iyi_aday": "C",
+   "ll_A_eksi_ll_aday": 0.008207553293241248,
+   "fark_90_tarih_bootstrap": [
+    -0.014420550234038305,
+    0.03291738305298913
+   ],
+   "secilen": "A",
+   "fark_secilen_veya_A": {
+    "kume": "A",
+    "dAUC": 0.0,
+    "dAUC_95": [
+     0.0,
+     0.0
+    ],
+    "dBSS": 0.0,
+    "dBSS_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "fark_en_iyi_aday": {
+    "kume": "C",
+    "dAUC": -0.041945591796040294,
+    "dAUC_95": [
+     -0.0932318572562873,
+     0.03354035306802042
+    ],
+    "dBSS": 0.005162239911348232,
+    "dBSS_95": [
+     -0.03490084753139745,
+     0.07423163959211053
+    ]
+   }
+  },
+  "1": {
+   "ll": {
+    "A": 0.5275775820751752,
+    "B": 0.5279984313098565,
+    "C": 0.5243303660417252,
+    "D": 0.533597344270247
+   },
+   "en_iyi_aday": "C",
+   "ll_A_eksi_ll_aday": 0.0032472160334499557,
+   "fark_90_tarih_bootstrap": [
+    -0.02254291469108622,
+    0.03181094788905239
+   ],
+   "secilen": "A",
+   "fark_secilen_veya_A": {
+    "kume": "A",
+    "dAUC": 0.0,
+    "dAUC_95": [
+     0.0,
+     0.0
+    ],
+    "dBSS": 0.0,
+    "dBSS_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "fark_en_iyi_aday": {
+    "kume": "C",
+    "dAUC": -0.06494801310354659,
+    "dAUC_95": [
+     -0.10886958673130646,
+     0.006276172587923111
+    ],
+    "dBSS": -0.013284459872671794,
+    "dBSS_95": [
+     -0.045649056181644485,
+     0.03232559321420865
+    ]
+   }
+  },
+  "2": {
+   "ll": {
+    "A": 0.5490321369454696,
+    "B": 0.5352459539287169,
+    "C": 0.5602498697981894,
+    "D": 0.5406048921513896
+   },
+   "en_iyi_aday": "B",
+   "ll_A_eksi_ll_aday": 0.013786183016752813,
+   "fark_90_tarih_bootstrap": [
+    -0.016640942364601025,
+    0.044090371971384365
+   ],
+   "secilen": "A",
+   "fark_secilen_veya_A": {
+    "kume": "A",
+    "dAUC": 0.0,
+    "dAUC_95": [
+     0.0,
+     0.0
+    ],
+    "dBSS": 0.0,
+    "dBSS_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "fark_en_iyi_aday": {
+    "kume": "B",
+    "dAUC": -0.02791625124626118,
+    "dAUC_95": [
+     -0.11009875977235746,
+     0.06541258836783732
+    ],
+    "dBSS": -0.0014835361376588363,
+    "dBSS_95": [
+     -0.07943732282177154,
+     0.06598303995105602
+    ]
+   }
+  },
+  "3": {
+   "ll": {
+    "A": 0.5613385573937106,
+    "B": 0.5432320660221186,
+    "C": 0.5773499970702477,
+    "D": 0.5503642610108374
+   },
+   "en_iyi_aday": "B",
+   "ll_A_eksi_ll_aday": 0.01810649137159205,
+   "fark_90_tarih_bootstrap": [
+    -0.019148011299307977,
+    0.05701292444039101
+   ],
+   "secilen": "A",
+   "fark_secilen_veya_A": {
+    "kume": "A",
+    "dAUC": 0.0,
+    "dAUC_95": [
+     0.0,
+     0.0
+    ],
+    "dBSS": 0.0,
+    "dBSS_95": [
+     0.0,
+     0.0
+    ]
+   },
+   "fark_en_iyi_aday": {
+    "kume": "B",
+    "dAUC": 0.01046859421734797,
+    "dAUC_95": [
+     -0.08185855728652383,
+     0.10458609927532009
+    ],
+    "dBSS": -0.004999599829218715,
+    "dBSS_95": [
+     -0.10208649404702641,
+     0.07553064701231661
+    ]
+   }
+  }
+ },
+ "nested": {
+  "0": {
+   "ozellikler": "iç içe seçim",
+   "secilen_C": {
+    "Oca-Şub": "C",
+    "Nis": "B",
+    "May": "A",
+    "Haz": "A",
+    "Tem": "A"
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.5459336276883634,
+   "roc_auc_95_tarih_bootstrap": [
+    0.44457328405080043,
+    0.6830547847187654
+   ],
+   "brier": 0.17003606956312628,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": -0.0047748623514571875,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.18693586579995797,
+    0.09491747713364666
+   ],
+   "logloss": 0.5324036313635615,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 50,
+    "FP": 178,
+    "FN": 9,
+    "TN": 60
+   },
+   "precision": 0.21929824561403508,
+   "recall": 0.847457627118644,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.22368421052631576,
+     "brier": 0.0654607965149661,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.7517857142857143,
+     "brier": 0.16071251842131146,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.716,
+     "brier": 0.30563182090063784,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.6448051948051948,
+     "brier": 0.18077905741468392,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.08713252618539326,
+     "brier_taban": 0.05744143159620246
+    }
+   },
+   "blok_secimleri": {
+    "Oca-Şub": {
+     "secilen": "C",
+     "ll_A_eksi_ll_aday": 0.0421716197922587,
+     "en_iyi_aday": "C"
+    },
+    "Nis": {
+     "secilen": "B",
+     "ll_A_eksi_ll_aday": 0.09387668814060915,
+     "en_iyi_aday": "B"
+    },
+    "May": {
+     "secilen": "A",
+     "ll_A_eksi_ll_aday": -0.00591693393440734,
+     "en_iyi_aday": "C"
+    },
+    "Haz": {
+     "secilen": "A",
+     "ll_A_eksi_ll_aday": 0.03106189738811182,
+     "en_iyi_aday": "D"
+    },
+    "Tem": {
+     "secilen": "A",
+     "ll_A_eksi_ll_aday": 0.05153263830257326,
+     "en_iyi_aday": "D"
+    }
+   }
+  },
+  "1": {
+   "ozellikler": "iç içe seçim",
+   "secilen_C": {
+    "Oca-Şub": "A",
+    "Nis": "B",
+    "May": "A",
+    "Haz": "A",
+    "Tem": "A"
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.5344680244979347,
+   "roc_auc_95_tarih_bootstrap": [
+    0.4395715549414399,
+    0.6879157983674308
+   ],
+   "brier": 0.17164661854318697,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": -0.014291896789553338,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.15666944098673957,
+    0.06341219034481077
+   ],
+   "logloss": 0.5480501485603657,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 46,
+    "FP": 173,
+    "FN": 13,
+    "TN": 65
+   },
+   "precision": 0.2100456621004566,
+   "recall": 0.7796610169491526,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.32894736842105265,
+     "brier": 0.0652853006878753,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.7785714285714286,
+     "brier": 0.1593183349654515,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.6906666666666665,
+     "brier": 0.3234236080324765,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.6811688311688312,
+     "brier": 0.17745009575054493,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.08497537093762211,
+     "brier_taban": 0.05744143159620246
+    }
+   },
+   "blok_secimleri": {
+    "Oca-Şub": {
+     "secilen": "A",
+     "ll_A_eksi_ll_aday": -0.030254260698081487,
+     "en_iyi_aday": "C"
+    },
+    "Nis": {
+     "secilen": "B",
+     "ll_A_eksi_ll_aday": 0.09429528438789134,
+     "en_iyi_aday": "B"
+    },
+    "May": {
+     "secilen": "A",
+     "ll_A_eksi_ll_aday": -0.013192843587882338,
+     "en_iyi_aday": "C"
+    },
+    "Haz": {
+     "secilen": "A",
+     "ll_A_eksi_ll_aday": 0.04770140090085004,
+     "en_iyi_aday": "D"
+    },
+    "Tem": {
+     "secilen": "A",
+     "ll_A_eksi_ll_aday": 0.07114864614446095,
+     "en_iyi_aday": "B"
+    }
+   }
+  },
+  "2": {
+   "ozellikler": "iç içe seçim",
+   "secilen_C": {
+    "Oca-Şub": "A",
+    "Nis": "B",
+    "May": "A",
+    "Haz": "B",
+    "Tem": "B"
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.4111237715425153,
+   "roc_auc_95_tarih_bootstrap": [
+    0.31469117540386016,
+    0.5692280329854694
+   ],
+   "brier": 0.17723545247887654,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": -0.047317359345030896,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.1335197891459795,
+    0.000181783312734864
+   ],
+   "logloss": 0.5615400373126711,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 45,
+    "FP": 163,
+    "FN": 14,
+    "TN": 75
+   },
+   "precision": 0.21634615384615385,
+   "recall": 0.7627118644067796,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.40789473684210525,
+     "brier": 0.07772693928013476,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.7482142857142857,
+     "brier": 0.15822777830111007,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.708,
+     "brier": 0.3520586735916584,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.6396103896103895,
+     "brier": 0.1776573589630751,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.07679805397735366,
+     "brier_taban": 0.05744143159620246
+    }
+   },
+   "blok_secimleri": {
+    "Oca-Şub": {
+     "secilen": "A",
+     "ll_A_eksi_ll_aday": 0.015139865089674314,
+     "en_iyi_aday": "D"
+    },
+    "Nis": {
+     "secilen": "B",
+     "ll_A_eksi_ll_aday": 0.14279742468429152,
+     "en_iyi_aday": "B"
+    },
+    "May": {
+     "secilen": "A",
+     "ll_A_eksi_ll_aday": 0.008194961205913318,
+     "en_iyi_aday": "C"
+    },
+    "Haz": {
+     "secilen": "B",
+     "ll_A_eksi_ll_aday": 0.19825601217080524,
+     "en_iyi_aday": "B"
+    },
+    "Tem": {
+     "secilen": "B",
+     "ll_A_eksi_ll_aday": 0.0787148849786627,
+     "en_iyi_aday": "B"
+    }
+   }
+  },
+  "3": {
+   "ozellikler": "iç içe seçim",
+   "secilen_C": {
+    "Oca-Şub": "A",
+    "Nis": "B",
+    "May": "A",
+    "Haz": "D",
+    "Tem": "D"
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.3750890186583108,
+   "roc_auc_95_tarih_bootstrap": [
+    0.2819121290940755,
+    0.5325014581616367
+   ],
+   "brier": 0.1817058462222348,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": -0.07373375011247374,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.1812195244141825,
+    -0.01514580082858624
+   ],
+   "logloss": 0.577955260411379,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 25,
+    "FP": 119,
+    "FN": 34,
+    "TN": 119
+   },
+   "precision": 0.1736111111111111,
+   "recall": 0.423728813559322,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.39473684210526316,
+     "brier": 0.08325175898305179,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.7267857142857143,
+     "brier": 0.16165311178010575,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.7360000000000001,
+     "brier": 0.3612033568875767,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.688961038961039,
+     "brier": 0.18118688403317476,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.07800187798467917,
+     "brier_taban": 0.05744143159620246
+    }
+   },
+   "blok_secimleri": {
+    "Oca-Şub": {
+     "secilen": "A",
+     "ll_A_eksi_ll_aday": -0.0009022663621849587,
+     "en_iyi_aday": "C"
+    },
+    "Nis": {
+     "secilen": "B",
+     "ll_A_eksi_ll_aday": 0.05503221575973763,
+     "en_iyi_aday": "B"
+    },
+    "May": {
+     "secilen": "A",
+     "ll_A_eksi_ll_aday": -0.0011313977938996265,
+     "en_iyi_aday": "C"
+    },
+    "Haz": {
+     "secilen": "D",
+     "ll_A_eksi_ll_aday": 0.10970410227269875,
+     "en_iyi_aday": "D"
+    },
+    "Tem": {
+     "secilen": "D",
+     "ll_A_eksi_ll_aday": 0.08082139860924364,
+     "en_iyi_aday": "D"
+    }
+   }
+  }
+ },
+ "karsilastirma_ufuk0": {
+  "yalniz_sst": {
+   "ozellikler": [
+    "sst"
+   ],
+   "secilen_C": {
+    "Oca-Şub": 0.01,
+    "Nis": 0.01,
+    "May": 0.01,
+    "Haz": 0.01,
+    "Tem": 0.01
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.22560888762284578,
+   "roc_auc_95_tarih_bootstrap": [
+    0.13634307336506168,
+    0.35649768518518515
+   ],
+   "brier": 0.17560217856098537,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": -0.037666039009012,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.10517574128368454,
+    -0.002752827356441212
+   ],
+   "logloss": 0.5485119712688344,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 45,
+    "FP": 221,
+    "FN": 14,
+    "TN": 17
+   },
+   "precision": 0.16917293233082706,
+   "recall": 0.7627118644067796,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.09210526315789475,
+     "brier": 0.08385123078221793,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.3517857142857143,
+     "brier": 0.13355095391047012,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.43933333333333335,
+     "brier": 0.346588685696658,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.45551948051948055,
+     "brier": 0.18279289536852822,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.09332069900027555,
+     "brier_taban": 0.05744143159620246
+    }
+   }
+  },
+  "yalniz_ruzgar": {
+   "ozellikler": [
+    "ruzgar3",
+    "ruzgar7"
+   ],
+   "secilen_C": {
+    "Oca-Şub": 0.1,
+    "Nis": 0.1,
+    "May": 1.0,
+    "Haz": 0.3,
+    "Tem": 0.1
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.6284361202107961,
+   "roc_auc_95_tarih_bootstrap": [
+    0.532253947396078,
+    0.7297675082134372
+   ],
+   "brier": 0.15486686728216392,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": 0.08486278437253314,
+   "brier_beceri_95_tarih_bootstrap": [
+    0.04077726892465992,
+    0.12421209507120631
+   ],
+   "logloss": 0.48498708126843176,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 43,
+    "FP": 111,
+    "FN": 16,
+    "TN": 127
+   },
+   "precision": 0.2792207792207792,
+   "recall": 0.7288135593220338,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.3092105263157895,
+     "brier": 0.08456515897900621,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.7776785714285714,
+     "brier": 0.11428924490141558,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.7020000000000001,
+     "brier": 0.3175606700048275,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.6876623376623376,
+     "brier": 0.16511123898508212,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.054856641437634884,
+     "brier_taban": 0.05744143159620246
+    }
+   }
+  },
+  "yalniz_yeni_icoads_altimetri": {
+   "ozellikler": [
+    "ic_sst_anom",
+    "ic_air_anom",
+    "ic_wspd_anom",
+    "ic_slp_anom",
+    "ic_rhum_anom",
+    "alt_sla7",
+    "eke_kuzey_ege7",
+    "eke_karadeniz_bati7"
+   ],
+   "secilen_C": {
+    "Oca-Şub": 0.01,
+    "Nis": 0.01,
+    "May": 0.01,
+    "Haz": 0.01,
+    "Tem": 0.01
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.38819256516165795,
+   "roc_auc_95_tarih_bootstrap": [
+    0.2689188031087046,
+    0.5299303912408169
+   ],
+   "brier": 0.17621293850232805,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": -0.04127513346508316,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.10710426333629587,
+    0.021432036105139385
+   ],
+   "logloss": 0.5553089031940303,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 29,
+    "FP": 81,
+    "FN": 30,
+    "TN": 157
+   },
+   "precision": 0.2636363636363636,
+   "recall": 0.4915254237288136,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.13157894736842107,
+     "brier": 0.06609256820983168,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.6616071428571428,
+     "brier": 0.15685618287594033,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.5706666666666668,
+     "brier": 0.34461242256483376,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.5665584415584415,
+     "brier": 0.19789210653533026,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.04952897487886034,
+     "brier_taban": 0.05744143159620246
+    }
+   }
+  },
+  "yalniz_icoads": {
+   "ozellikler": [
+    "ic_sst_anom",
+    "ic_air_anom",
+    "ic_wspd_anom",
+    "ic_slp_anom",
+    "ic_rhum_anom"
+   ],
+   "secilen_C": {
+    "Oca-Şub": 0.01,
+    "Nis": 0.01,
+    "May": 0.01,
+    "Haz": 0.01,
+    "Tem": 0.01
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.37587238285144564,
+   "roc_auc_95_tarih_bootstrap": [
+    0.26963305425046324,
+    0.5000880604005601
+   ],
+   "brier": 0.17476318390313314,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": -0.032708263026404394,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.09191987634437122,
+    0.02788198797583633
+   ],
+   "logloss": 0.5489622250811419,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 10,
+    "FP": 56,
+    "FN": 49,
+    "TN": 182
+   },
+   "precision": 0.15151515151515152,
+   "recall": 0.1694915254237288,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.7894736842105263,
+     "brier": 0.05769400409214169,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.5410714285714285,
+     "brier": 0.15496910893381077,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.5,
+     "brier": 0.34673140656279505,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.5,
+     "brier": 0.19508636022711726,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.05342663100147371,
+     "brier_taban": 0.05744143159620246
+    }
+   }
+  },
+  "yalniz_altimetri": {
+   "ozellikler": [
+    "alt_sla7",
+    "eke_kuzey_ege7",
+    "eke_karadeniz_bati7"
+   ],
+   "secilen_C": {
+    "Oca-Şub": 0.01,
+    "Nis": 0.01,
+    "May": 0.01,
+    "Haz": 0.01,
+    "Tem": 0.01
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.3040877367896311,
+   "roc_auc_95_tarih_bootstrap": [
+    0.19783739729948863,
+    0.457831985530344
+   ],
+   "brier": 0.1703647754509134,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": -0.006717246776150265,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.03652671195653569,
+    0.017060926912982742
+   ],
+   "logloss": 0.5350130081493829,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 37,
+    "FP": 127,
+    "FN": 22,
+    "TN": 111
+   },
+   "precision": 0.22560975609756098,
+   "recall": 0.6271186440677966,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.13157894736842107,
+     "brier": 0.08891134985953068,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.6633928571428571,
+     "brier": 0.1334097851737173,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.556,
+     "brier": 0.3446900986201765,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.5652597402597402,
+     "brier": 0.18426609535280616,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.05287277946606477,
+     "brier_taban": 0.05744143159620246
+    }
+   }
+  },
+  "rastgele_orman_D": {
+   "ozellikler": [
+    "sst",
+    "anom",
+    "sst_d7",
+    "anom7",
+    "ruzgar3",
+    "ruzgar7",
+    "hava3",
+    "basinc3",
+    "ic_sst_anom",
+    "ic_air_anom",
+    "ic_wspd_anom",
+    "ic_slp_anom",
+    "ic_rhum_anom",
+    "alt_sla7",
+    "eke_kuzey_ege7",
+    "eke_karadeniz_bati7"
+   ],
+   "secilen_C": {
+    "n_estimators": 300,
+    "min_samples_leaf": 5
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.6454564876798177,
+   "roc_auc_95_tarih_bootstrap": [
+    0.593513917824509,
+    0.7076221868057568
+   ],
+   "brier": 0.1618679048443152,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": 0.04349234708295335,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.12066891914234834,
+    0.13734895815228185
+   ],
+   "logloss": 0.501112579910781,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 51,
+    "FP": 127,
+    "FN": 8,
+    "TN": 111
+   },
+   "precision": 0.28651685393258425,
+   "recall": 0.864406779661017,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.1513157894736842,
+     "brier": 0.09461551761547503,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.7749999999999999,
+     "brier": 0.15506283127447826,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.8093333333333333,
+     "brier": 0.27607265385397806,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.6896103896103896,
+     "brier": 0.16949349183220833,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.0745137036248885,
+     "brier_taban": 0.05744143159620246
+    }
+   }
+  }
+ },
+ "ablasyon_ufuk0": {
+  "yalniz_sst": {
+   "ozellikler": [
+    "sst"
+   ],
+   "secilen_C": {
+    "Oca-Şub": 0.01,
+    "Nis": 0.01,
+    "May": 0.01,
+    "Haz": 0.01,
+    "Tem": 0.01
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.22560888762284578,
+   "roc_auc_95_tarih_bootstrap": [
+    0.13634307336506168,
+    0.35649768518518515
+   ],
+   "brier": 0.17560217856098537,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": -0.037666039009012,
+   "brier_beceri_95_tarih_bootstrap": [
+    -0.10517574128368454,
+    -0.002752827356441212
+   ],
+   "logloss": 0.5485119712688344,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 45,
+    "FP": 221,
+    "FN": 14,
+    "TN": 17
+   },
+   "precision": 0.16917293233082706,
+   "recall": 0.7627118644067796,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.09210526315789475,
+     "brier": 0.08385123078221793,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.3517857142857143,
+     "brier": 0.13355095391047012,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.43933333333333335,
+     "brier": 0.346588685696658,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.45551948051948055,
+     "brier": 0.18279289536852822,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.09332069900027555,
+     "brier_taban": 0.05744143159620246
+    }
+   }
+  },
+  "yalniz_ruzgar": {
+   "ozellikler": [
+    "ruzgar3",
+    "ruzgar7"
+   ],
+   "secilen_C": {
+    "Oca-Şub": 0.1,
+    "Nis": 0.1,
+    "May": 1.0,
+    "Haz": 0.3,
+    "Tem": 0.1
+   },
+   "n": 297,
+   "pozitif": 59,
+   "tarih_sayisi": 19,
+   "roc_auc": 0.6284361202107961,
+   "roc_auc_95_tarih_bootstrap": [
+    0.532253947396078,
+    0.7297675082134372
+   ],
+   "brier": 0.15486686728216392,
+   "brier_taban_oran": 0.16922802901855427,
+   "brier_beceri_skoru": 0.08486278437253314,
+   "brier_beceri_95_tarih_bootstrap": [
+    0.04077726892465992,
+    0.12421209507120631
+   ],
+   "logloss": 0.48498708126843176,
+   "logloss_taban_oran": 0.5321227167685963,
+   "karisiklik_matrisi_esik_taban_oran": {
+    "TP": 43,
+    "FP": 111,
+    "FN": 16,
+    "TN": 127
+   },
+   "precision": 0.2792207792207792,
+   "recall": 0.7288135593220338,
+   "taban_hep_negatif": {
+    "dogruluk": 0.8013468013468014,
+    "recall": 0.0
+   },
+   "blok_bazli": {
+    "Oca-Şub": {
+     "n": 40,
+     "pozitif": 2,
+     "tarih": 3,
+     "roc_auc": 0.3092105263157895,
+     "brier": 0.08456515897900621,
+     "brier_taban": 0.07701176399339883
+    },
+    "Nis": {
+     "n": 66,
+     "pozitif": 10,
+     "tarih": 4,
+     "roc_auc": 0.7776785714285714,
+     "brier": 0.11428924490141558,
+     "brier_taban": 0.1322314049586777
+    },
+    "May": {
+     "n": 55,
+     "pozitif": 25,
+     "tarih": 4,
+     "roc_auc": 0.7020000000000001,
+     "brier": 0.3175606700048275,
+     "brier_taban": 0.34656102725223675
+    },
+    "Haz": {
+     "n": 92,
+     "pozitif": 22,
+     "tarih": 6,
+     "roc_auc": 0.6876623376623376,
+     "brier": 0.16511123898508212,
+     "brier_taban": 0.1833119765477827
+    },
+    "Tem": {
+     "n": 44,
+     "pozitif": 0,
+     "tarih": 2,
+     "roc_auc": null,
+     "brier": 0.054856641437634884,
+     "brier_taban": 0.05744143159620246
+    }
+   }
+  }
+ },
+ "hassasiyet_etiket_esigi": {
+  "0.1": {
+   "pozitif": 143,
+   "n": 297,
+   "A": {
+    "roc_auc": 0.543774407410771,
+    "roc_auc_95": [
+     0.427091843177676,
+     0.6504450472625934
+    ],
+    "brier_beceri_skoru": 0.05000411217319678
+   }
+  },
+  "0.25": {
+   "pozitif": 99,
+   "n": 297,
+   "A": {
+    "roc_auc": 0.46918681767166615,
+    "roc_auc_95": [
+     0.3466085791306867,
+     0.6045462777016514
+    ],
+    "brier_beceri_skoru": -0.1406317890592741
+   }
+  },
+  "0.5": {
+   "pozitif": 59,
+   "n": 297,
+   "A": {
+    "roc_auc": 0.5902293120638085,
+    "roc_auc_95": [
+     0.4835154615791378,
+     0.7129613933990178
+    ],
+    "brier_beceri_skoru": 0.042654211074885096
+   }
+  },
+  "1.0": {
+   "pozitif": 32,
+   "n": 297,
+   "A": {
+    "roc_auc": 0.40188679245283015,
+    "roc_auc_95": [
+     0.2696679667793361,
+     0.6914732317039183
+    ],
+    "brier_beceri_skoru": -0.12043171887026571
+   }
+  }
+ },
+ "uyari": "Tek bir müsilaj olayı (2021) ve tek deniz; etiketler otomatik sınıflandırma çıktısıdır; sonuçlar tahmin yeteneğini kanıtlamaz."
+}

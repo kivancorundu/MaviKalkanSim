@@ -21,6 +21,12 @@ tur2 = {"icoads_psl_1deg_enh": y("icoads_ozet.json")["sha256"],
         "bridgebs_ctd_sep2021_txt": y("bridgebs_ctd_2021_ozet.json")["sha256"]}
 if os.path.exists(os.path.join(HAM2, "zenodo_15632998", "han.pdf")): tur2["zenodo_15632998_han_pdf"] = sha256(os.path.join(HAM2, "zenodo_15632998", "han.pdf"))
 sha["tur2"] = tur2
+# ---- Tur 3 (2026-12-02) ----
+kb = y("kimya_baglam.json")
+tur3 = {"ccmp_v31_erddap_csv": y("ccmp_ozet.json")["sha256"], "modis_aqua_chla_1day_erddap_nc": y("modis_klorofil_ozet.json")["sha256"], "cpc_precip_psl_nc": y("cpc_yagis_ozet.json")["sha256"],
+        "pangaea_991564_astra_2025": kb["astra_2025_marmara_kd"]["sha256"], "pangaea_phycob_2021": kb["phycob_2021_gb_karadeniz"]["sha256"],
+        "zenodo_15100739_bridgebs_xlsx": kb["bridgebs_2022_2024_tbs"]["sha256"], "zenodo_13224761_karadurmus_sari_pdf": kb["karadurmus_sari_2022"]["sha256_pdf"]}
+sha["tur3"] = tur3
 json.dump(sha, open(os.path.join(VERI, "sha256_ham.json"), "w"), indent=0)
 k = {"erisim_tarihi": "2026-11-30",
      "commitler": {d: commit(d) for d in ["gh_PrattSAVI_Musilaj", "gh_CalCOFI_2025-capstone-calcofi", "gh_MucilageDetection_mucilage_detection_spie22",
@@ -33,6 +39,14 @@ k = {"erisim_tarihi": "2026-11-30",
                                                  "17043577": "BRIDGE-BS GB Karadeniz biyokimya Eylül 2021: AMBARGOLU (2028-01-01), indirilemedi", "12795659": "Türk Boğazları Sistemi model çıktısı (gözlem değil)"},
               "reddedilen_sunucular": ["doi.org", "api.crossref.org", "www.pangaea.de", "data.mendeley.com", "figshare.com", "www.emodnet-chemistry.eu", "earth-search.aws.element84.com", "data.marine.copernicus.eu",
                                        "erddap.emodnet-physics.eu", "cds.climate.copernicus.eu", "rda.ucar.edu", "www.seadatanet.org", "data.ioos.us", "oceanview.pfeg.noaa.gov (CalCOFI ERDDAP yönlendirmesi)"]},
+     "tur3": {"erisim_tarihi": "2026-12-02",
+              "indirilen": ["RSS CCMP V3.1 6 saatlik rüzgâr (ERDDAP ccmp_31)", "Aqua MODIS günlük klorofil-a 4 km (ERDDAP erdMH1chla1day)", "NOAA PSL CPC günlük yağış 2020-2021", "PANGAEA 964633, 963988, 991564",
+                              "Zenodo 13224761 (Karadurmuş & Sarı 2022 PDF)", "Zenodo 15100739 (TÜBİTAK BRIDGE-BS 2022-2024)", "EMODnet Chemistry ERDDAP gözlem konumu listeleri (akış, kayıt yok)"],
+              "kullanilmayan_incelenen": {"CHIRPS pentad (ERDDAP)": "CPC ile r=-0,05: zaman ekseni uyuşmuyor", "ERDDAP nesdis/noaacw DINEOF klorofil": "coastwatch.noaa.gov'a yönlendirir (erişilemez)",
+                                          "Zenodo 5607591": "NEMO model 2008-2009 (gözlem değil)", "Zenodo 18215808, 12795659": "Türk Boğazları model çıktısı", "Zenodo 13193408": "2008 mücilaj olayı zooplankton, tek istasyon aylık; hücre düzeyi etiket yok",
+                                          "Zenodo 10493728": "ağır metal/oksijen, tarihsiz", "Zenodo 13951712 GRDR": "1984-2018 küresel nehir yeniden analizi, 2021 yok (18-19 GB dosyalar)"},
+              "erisilemeyen_sunucular": ["api.figshare.com", "api.datacite.org", "api.crossref.org", "api.openalex.org", "ws.pangaea.de", "erddap.emodnet-chemistry.eu", "cdi-chemistry.seadatanet.org", "emodnet-chemistry.maris.nl",
+                                         "emodnet-chemistry.webodv.awi.de", "nodc.ogs.it", "coastwatch.noaa.gov", "journals.tubitak.gov.tr", "linkinghub.elsevier.com", "www.mdpi.com"]},
      "dosya_sayilari": {"wod_osd_yil": len(sha["wod_osd"]), "oisst_gun": len(sha["oisst"]), "gsod_dosya": len(sha["gsod"]), "musilaj_geojson": len(sha["musilaj_geojson"])}}
 json.dump(k, open(os.path.join(VERI, "KAYNAKLAR.json"), "w"), ensure_ascii=False, indent=1)
 print(json.dumps(k, ensure_ascii=False, indent=1))

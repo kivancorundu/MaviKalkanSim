@@ -42,6 +42,43 @@
    "oceanview.pfeg.noaa.gov (CalCOFI ERDDAP yönlendirmesi)"
   ]
  },
+ "tur3": {
+  "erisim_tarihi": "2026-12-02",
+  "indirilen": [
+   "RSS CCMP V3.1 6 saatlik rüzgâr (ERDDAP ccmp_31)",
+   "Aqua MODIS günlük klorofil-a 4 km (ERDDAP erdMH1chla1day)",
+   "NOAA PSL CPC günlük yağış 2020-2021",
+   "PANGAEA 964633, 963988, 991564",
+   "Zenodo 13224761 (Karadurmuş & Sarı 2022 PDF)",
+   "Zenodo 15100739 (TÜBİTAK BRIDGE-BS 2022-2024)",
+   "EMODnet Chemistry ERDDAP gözlem konumu listeleri (akış, kayıt yok)"
+  ],
+  "kullanilmayan_incelenen": {
+   "CHIRPS pentad (ERDDAP)": "CPC ile r=-0,05: zaman ekseni uyuşmuyor",
+   "ERDDAP nesdis/noaacw DINEOF klorofil": "coastwatch.noaa.gov'a yönlendirir (erişilemez)",
+   "Zenodo 5607591": "NEMO model 2008-2009 (gözlem değil)",
+   "Zenodo 18215808, 12795659": "Türk Boğazları model çıktısı",
+   "Zenodo 13193408": "2008 mücilaj olayı zooplankton, tek istasyon aylık; hücre düzeyi etiket yok",
+   "Zenodo 10493728": "ağır metal/oksijen, tarihsiz",
+   "Zenodo 13951712 GRDR": "1984-2018 küresel nehir yeniden analizi, 2021 yok (18-19 GB dosyalar)"
+  },
+  "erisilemeyen_sunucular": [
+   "api.figshare.com",
+   "api.datacite.org",
+   "api.crossref.org",
+   "api.openalex.org",
+   "ws.pangaea.de",
+   "erddap.emodnet-chemistry.eu",
+   "cdi-chemistry.seadatanet.org",
+   "emodnet-chemistry.maris.nl",
+   "emodnet-chemistry.webodv.awi.de",
+   "nodc.ogs.it",
+   "coastwatch.noaa.gov",
+   "journals.tubitak.gov.tr",
+   "linkinghub.elsevier.com",
+   "www.mdpi.com"
+  ]
+ },
  "dosya_sayilari": {
   "wod_osd_yil": 74,
   "oisst_gun": 274,

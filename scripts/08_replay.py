@@ -1,17 +1,17 @@
 """Sayfanın kullandığı yeniden oynatma verisini (data/replay.json) üretir ve index.html içindeki veri bloklarına gömer.
-Girdi: data/oisst_gunluk.csv, data/gsod_gunluk.csv, data/ozellikler_marmara.csv, data/model.json, data/model_metrikleri.json, data/ozet_tablolar.json, data/calcofi_oksijen.json, data/KAYNAKLAR.json,
+Girdi (tur 3: data/ozellikler_marmara_tur3.csv, kimya_baglam.json, emodnet_gozlem_kapsam.json, ccmp/modis/cpc özetleri): data/oisst_gunluk.csv, data/gsod_gunluk.csv, data/ozellikler_marmara.csv, data/model.json, data/model_metrikleri.json, data/ozet_tablolar.json, data/calcofi_oksijen.json, data/KAYNAKLAR.json,
 tur 2: data/icoads_aylik.csv, data/altimetri_bolge_gunluk.csv, data/wod_pfl_karadeniz_2021.csv, data/wod_2020_2022_tarama.json, data/bridgebs_ctd_2021_ozet.json
 Marmara `oz`: hücre-gün özellikleri (model girdileri + alt_sla7); `oz_gun`: yalnız güne bağlı özellikler (ICOADS ve EKE; tüm hücrelerde aynı). Ek blok v-yeni: ICOADS aylık, altimetri kutuları, Argo Karadeniz, WOD taraması."""
 import os, sys, json, re
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
-OZ = ["sst", "anom", "sst_d7", "anom7", "ruzgar3", "ruzgar7", "hava3", "basinc3", "alt_sla7"]
+OZ = ["sst", "anom", "sst_d7", "anom7", "ruzgar3", "ruzgar7", "hava3", "basinc3", "alt_sla7", "ccmp_w3", "ccmp_w7", "chl7", "yag7", "yag30"]
 OZ_GUN = ["ic_sst_anom", "ic_air_anom", "ic_wspd_anom", "ic_slp_anom", "ic_rhum_anom", "eke_kuzey_ege7", "eke_karadeniz_bati7"]
 gunler = [f"{t:%Y-%m-%d}" for t in pd.date_range("2021-01-01", "2021-08-31")]
 o = pd.read_csv(os.path.join(VERI, "oisst_gunluk.csv")); o = o[o.tarih >= "2021-01-01"]
 g = pd.read_csv(os.path.join(VERI, "gsod_gunluk.csv")); g = g[g.tarih >= "2021-01-01"]
-oz = pd.read_csv(os.path.join(VERI, "ozellikler_marmara.csv"))
+oz = pd.read_csv(os.path.join(VERI, "ozellikler_marmara_tur3.csv"))
 def nn(x): return None if (x is None or (isinstance(x, float) and np.isnan(x))) else x
 out = {"tarihler": gunler, "bolgeler": {}}
 for b, info in BOLGELER.items():
@@ -61,6 +61,10 @@ top = {"dosya": len(tar["dosyalar"]), "cast_toplam": sum(v["cast_toplam"] for v 
        "pfl_2021_karadeniz": tar["dosyalar"]["wod_pfl_2021.nc"]["bolge_kutulari"]["karadeniz"], "turler": sorted({k.split("_")[1] for k in tar["dosyalar"]})}
 yeni = {"icoads": icoads, "alt": alt, "pfl": pfl, "wod_tarama": top, "bridgebs": json.load(open(os.path.join(VERI, "bridgebs_ctd_2021_ozet.json"))),
         "icoads_ozet": json.load(open(os.path.join(VERI, "icoads_ozet.json"))), "alt_ozet": json.load(open(os.path.join(VERI, "altimetri_ozet.json")))}
+yeni["tur3"] = {"kimya": json.load(open(os.path.join(VERI, "kimya_baglam.json"))), "emodnet": json.load(open(os.path.join(VERI, "emodnet_gozlem_kapsam.json"))),
+                "ccmp": {k: v for k, v in json.load(open(os.path.join(VERI, "ccmp_ozet.json"))).items() if k != "sha256"},
+                "modis": {k: v for k, v in json.load(open(os.path.join(VERI, "modis_klorofil_ozet.json"))).items() if k != "sha256"},
+                "cpc": {k: v for k, v in json.load(open(os.path.join(VERI, "cpc_yagis_ozet.json"))).items() if k != "sha256"}}
 json.dump(yeni, open(os.path.join(VERI, "yeni_bloklar.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 
 # index.html'deki veri bloklarını güncelle
