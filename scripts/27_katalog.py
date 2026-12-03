@@ -88,7 +88,7 @@ ekle(D_, "Open-Meteo Flood API (GloFAS nehir debisi) ve Air Quality API (toz)", 
 ekle(D_, "NCEP/NCAR reanaliz yüzey alanları (PSL)", "NOAA PSL", "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis/surface/", "NOAA açık", "1948-", "Yüzey değişkenleri", "2,5°", "Dizin listesi açıldı", "ELENDİ", "ERA5 (0,25°) varken Marmara/Adriyatik için fazla kaba (2,5°).")
 # ------------------------------------------------------------------ NEHİR / KARASAL / MODEL ÇIKTISI / DİĞER
 E_ = "Nehir, yük, model çıktısı, diğer"
-ekle(E_, "GRDR küresel nehir debisi yeniden analizi (Zenodo 13951712)", "Feng & Gleason 2024", "https://doi.org/10.5281/zenodo.13951712", zl(13951712), "Küresel 1984-2018", "Günlük debi", "98 GB (6 bölge dosyası)", "Üstveri açıldı", "ELENDİ", "2018'de bitiyor: 2021 ve 2024'ü kapsamaz; boyut sınırı.")
+ekle(E_, "GRDR küresel nehir debisi yeniden analizi (Zenodo 13951712)", "Feng & Gleason 2024", "https://doi.org/10.5281/zenodo.13951712", zl(13951712), "Küresel 1984-2018", "Günlük debi", "98 GB (8 dosya)", "Üstveri açıldı", "ELENDİ", "2018'de bitiyor: 2021 ve 2024'ü kapsamaz; boyut sınırı.")
 ekle(E_, "DOORS Karadeniz havzası nehir akıları (Zenodo 15675414)", "Deltares / DOORS", "https://doi.org/10.5281/zenodo.15675414", zl(15675414), "Karadeniz havzası, referans 1986-2015, senaryolar 2070-2100", "Simüle günlük akı", "26 MB", "Üstveri açıldı", "ELENDİ", "Model çıktısı, gözlem değil; 2021/2024'ü kapsamaz; Marmara/Adriyatik havzası yok.")
 ekle(E_, "Karadeniz NEMO-TURSEM ekosistem modeli (Zenodo 15537197)", "METU-IMS", "https://doi.org/10.5281/zenodo.15537197", zl(15537197), "Karadeniz yıllık 1995-2014, 2080-2099", "T, S, O₂, besin, klorofil (model)", "330 MB", "Üstveri açıldı", "ELENDİ", "Model, yıllık ortalama, Karadeniz.")
 ekle(E_, "Türk Boğazları Sistemi modeli ve Karadeniz doğu parçası modeli (Zenodo 12795659, 5607591)", "Zenodo", "https://doi.org/10.5281/zenodo.12795659 ; .5607591", zl(12795659), "Boğazlar / DB Karadeniz 2008-2009", "Model çıktısı", "28 MB-", "Üstveri açıldı (tur 3)", "ELENDİ", "Model çıktısı; gözlem ve etiket dönemleri dışında.")
@@ -102,7 +102,7 @@ ekle(E_, "Girişli veya ulaşılamayan altyapılar: Copernicus Marine (BLK/MED r
 json.dump({"erisim": ERIS, "kayit_sayisi": len(K), "kayitlar": K}, open(os.path.join(VERI, "veri_katalogu.json"), "w"), ensure_ascii=False, indent=1)
 sayim = {}
 for k in K: sayim[k["karar"]] = sayim.get(k["karar"], 0) + 1
-md = ["# Veri paketleri kataloğu (tur 4)", "", f"Erişim tarihi: {ERIS}. {len(K)} kaynak/kayıt grubu gerçekten açıldı veya indirilmesi denendi; kararlar: " + ", ".join(f"{k} {v}" for k, v in sayim.items()) + ". Zenodo/PANGAEA lisans ve kapsamları `data/veri_katalogu_ustveri.json` anlık görüntüsünden alınmıştır. Her satırda 'indirme' sütunu ne yapıldığını ve sonucunu söyler.", ""]
+md = ["# Veri paketleri kataloğu (tur 4)", "", f"Erişim tarihi: {ERIS} (önceki turlarda 2026-11-30…12-02 arasında erişilen kayıtlar 'tur 1-3' diye işaretlidir). {len(K)} kaynak/kayıt grubu gerçekten açıldı veya indirilmesi denendi; kararlar: " + ", ".join(f"{k} {v}" for k, v in sayim.items()) + ". Zenodo/PANGAEA lisans ve kapsamları `data/veri_katalogu_ustveri.json` anlık görüntüsünden alınmıştır. Her satırda 'indirme' sütunu ne yapıldığını ve sonucunu söyler.", ""]
 for aile in dict.fromkeys(k["aile"] for k in K):
     md += [f"## {aile}", "", "| # | Ad | Yayıncı | Lisans | Kapsam | Değişkenler | Çözünürlük | İndirme | Karar | Neden |", "|---|---|---|---|---|---|---|---|---|---|"]
     for i, k in enumerate(K, 1):

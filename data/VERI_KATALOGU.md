@@ -1,6 +1,6 @@
 # Veri paketleri kataloğu (tur 4)
 
-Erişim tarihi: 2026-12-03. 72 kaynak/kayıt grubu gerçekten açıldı veya indirilmesi denendi; kararlar: KULLANILDI 17, BAĞLAM 7, ELENDİ 39, ERİŞİLEMEDİ 9. Zenodo/PANGAEA lisans ve kapsamları `data/veri_katalogu_ustveri.json` anlık görüntüsünden alınmıştır. Her satırda 'indirme' sütunu ne yapıldığını ve sonucunu söyler.
+Erişim tarihi: 2026-12-03 (önceki turlarda 2026-11-30…12-02 arasında erişilen kayıtlar 'tur 1-3' diye işaretlidir). 72 kaynak/kayıt grubu gerçekten açıldı veya indirilmesi denendi; kararlar: KULLANILDI 17, BAĞLAM 7, ELENDİ 39, ERİŞİLEMEDİ 9. Zenodo/PANGAEA lisans ve kapsamları `data/veri_katalogu_ustveri.json` anlık görüntüsünden alınmıştır. Her satırda 'indirme' sütunu ne yapıldığını ve sonucunu söyler.
 
 ## Müsilaj etiketi / olay
 
@@ -87,7 +87,7 @@ Erişim tarihi: 2026-12-03. 72 kaynak/kayıt grubu gerçekten açıldı veya ind
 
 | # | Ad | Yayıncı | Lisans | Kapsam | Değişkenler | Çözünürlük | İndirme | Karar | Neden |
 |---|---|---|---|---|---|---|---|---|---|
-| 62 | GRDR küresel nehir debisi yeniden analizi (Zenodo 13951712)<br><small>https://doi.org/10.5281/zenodo.13951712</small> | Feng & Gleason 2024 | CC BY 4.0 | Küresel 1984-2018 | Günlük debi | 98 GB (6 bölge dosyası) | Üstveri açıldı | **ELENDİ** | 2018'de bitiyor: 2021 ve 2024'ü kapsamaz; boyut sınırı. |
+| 62 | GRDR küresel nehir debisi yeniden analizi (Zenodo 13951712)<br><small>https://doi.org/10.5281/zenodo.13951712</small> | Feng & Gleason 2024 | CC BY 4.0 | Küresel 1984-2018 | Günlük debi | 98 GB (8 dosya) | Üstveri açıldı | **ELENDİ** | 2018'de bitiyor: 2021 ve 2024'ü kapsamaz; boyut sınırı. |
 | 63 | DOORS Karadeniz havzası nehir akıları (Zenodo 15675414)<br><small>https://doi.org/10.5281/zenodo.15675414</small> | Deltares / DOORS | CC BY-SA 4.0 | Karadeniz havzası, referans 1986-2015, senaryolar 2070-2100 | Simüle günlük akı | 26 MB | Üstveri açıldı | **ELENDİ** | Model çıktısı, gözlem değil; 2021/2024'ü kapsamaz; Marmara/Adriyatik havzası yok. |
 | 64 | Karadeniz NEMO-TURSEM ekosistem modeli (Zenodo 15537197)<br><small>https://doi.org/10.5281/zenodo.15537197</small> | METU-IMS | CC BY 4.0 | Karadeniz yıllık 1995-2014, 2080-2099 | T, S, O₂, besin, klorofil (model) | 330 MB | Üstveri açıldı | **ELENDİ** | Model, yıllık ortalama, Karadeniz. |
 | 65 | Türk Boğazları Sistemi modeli ve Karadeniz doğu parçası modeli (Zenodo 12795659, 5607591)<br><small>https://doi.org/10.5281/zenodo.12795659 ; .5607591</small> | Zenodo | CC BY 4.0 | Boğazlar / DB Karadeniz 2008-2009 | Model çıktısı | 28 MB- | Üstveri açıldı (tur 3) | **ELENDİ** | Model çıktısı; gözlem ve etiket dönemleri dışında. |
