@@ -15,6 +15,9 @@ Model kanıtlanmış bir tahmin sistemi değildir: aynı gün AUC 0,59 (%95: 0,4
 ## Tur 2 (ICOADS, altimetri, resmî CalCOFI)
 NOAA PSL ICOADS (aylık 1°), NOAA altimetri (SLA ve ondan hesaplanan girdap kinetik enerjisi; girdap atlası değil) ve resmî CalCOFI eklendi; dört aday özellik kümesi önceden kayıtlı kuralla denendi. Sonuç: iyileşme gösterilemedi (en iyi aday ΔLL 0,008 < 0,01; iç içe AUC 0,55), model tur 1 girdileriyle kaldı. Marmara 2021 kimya verisi (WOD 2020-2022 dâhil) ve ek müsilaj etiketi bulunamadı. Ayrıntı: `docs/RAPOR.md` bölüm 9-12.
 
+## Tur 3 (CCMP rüzgâr, MODIS klorofil, CPC yağış, kimya taraması)
+Marmara 2021 pH/nitrat/fosfat/oksijen serisi ve ek müsilaj etiketi yine bulunamadı (EMODnet yalnız konum verir; SeaDataNet CDI'da 2021 için 74 Marmara kaydı görünür ama indirme giriş ister, kullanılmadı). Bulunan tek 2021 Marmara ölçümü Nisan 2021 Kapıdağ oksijenidir (Karadurmuş & Sarı 2022) ve sayfada gösterilir. Yeni uydu/analiz girdileri önceden kayıtlı kuralla denendi: aynı gün için iyileşme gösterilemedi (iç içe ΔAUC +0,03, aralık sıfırı kapsıyor), model tur 1 girdileriyle kaldı (AUC 0,59). Ayrıntı: `docs/RAPOR.md` bölüm 13-16, künye: `data/KAYNAKLAR.md` bölüm 12-17.
+
 ## Kaynaklar
 Kullanılan: NOAA OISST v2.1, NOAA GSOD, NOAA WOD (tarihsel bağlam), PrattSAVI/Musilaj etiketleri, CalCOFI (yalnızca oksijen ilişkisi, Türk denizlerine aktarılamadı). Tur 2: ICOADS, NOAA altimetri, resmî CalCOFI alındı; Ocean Eddy atlası 2021'i kapsamadığı için kullanılamadı. Künye: `data/KAYNAKLAR.md`.
 

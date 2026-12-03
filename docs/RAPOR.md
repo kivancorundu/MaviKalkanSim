@@ -148,3 +148,40 @@ Seçilemez, yalnız bilgi için (JS'e aktarılmaz): C₂ (tur 2'nin altimetri k�
 8. Sonuç iyileşmezse mevcut model (A) korunur ve bu açıkça yazılır.
 
 **Karşılaştırma.** Eski sayılar `data/model_metrikleri_v2.json` ve tur 2 (`docs/RAPOR.md` bölüm 11): aynı gün AUC 0,590 [0,480-0,705], Brier beceri +0,043.
+
+## 14. Tur 3: elde edilenler ve hâlâ engelli olanlar (erişim 2026-12-02 / 03)
+Yeni açılan sunucular (pangaea.de, doi.pangaea.de, zenodo.org, erddap.emodnet.eu, cdi.seadatanet.org, data.mendeley.com, doi.org, psl.noaa.gov, coastwatch.pfeg.noaa.gov) kullanıldı. Künye, SHA-256 ve lisanslar `data/KAYNAKLAR.md` bölüm 12-17.
+
+| İstenen | Sonuç |
+|---|---|
+| 1. Marmara 2015-2023 kimya (pH, nitrat, fosfat, O₂, klorofil) | **Etiket dönemi için bulunamadı.** Bulunanlar (hepsi CC BY 4.0): Karadurmuş & Sarı 2022 Tablo 4 (22-25 Nisan 2021, Kapıdağ, 4 istasyon, O₂ 2,39-4,6 mg/L, %24-45); PANGAEA 991564 ASTRA (Marmara KD, Eylül 2025, 8 istasyon: pH, nitrat, fosfat, klorofil, Winkler O₂); Karadeniz: PHYCOB Eylül 2021 (PANGAEA 964633/963988), BRIDGE-BS Temmuz 2022-2024 (Zenodo 15100739). Hiçbiri Oca-Tem 2021'i fosfat/nitrat/pH ile kapsamaz; eğitime girmedi, sayfada bağlam tablosu olarak gösterilir. EMODnet Chemistry (ERDDAP) birleşik gözlem listeleri yalnız konum/zaman verir (değer yok): Marmara 2015-2023 nitrat/fosfat/klorofil 5 konum, oksijen 533 (2021: 287). SeaDataNet CDI SPARQL üstverisi Marmara'da 2015-2023 352 kayıt, 2021'de 74 (O₂ 62, nitrat 59, silikat 59, toplam P 59; hepsi EDMO 802) gösterir; **değerler indirilemedi**: kayıt sayfaları tarayıcı doğrulaması ister ve indirme SeaDataNet girişi gerektirir (kimlik bilgisi kullanılmadı, doğrulama aşılmadı). PANGAEA'da başka Marmara 2015-2023 kimya verisi yok. Mendeley Data aranamadı (arama arayüzü sonuç filtrelemedi), figshare API'sine erişilemedi. Yayıncı siteleri (TÜBİTAK dergileri, ScienceDirect, MDPI) engelli; ek dosyalar yalnız Zenodo/PANGAEA üzerinden. |
+| 2. Ek müsilaj etiketi | **Bulunamadı.** Zenodo/PANGAEA/EMODnet'te hücre düzeyi veya tablo hâlinde etiket yok. Zenodo'daki makaleler (2008 olayı zooplankton, tek istasyon aylık; Önce & Yılmaz 2024 ağır metal; ICOPEC 2022) tarih/alan tablosu vermez. Tek bağımsız bulgu: Karadurmuş & Sarı 2022, 22 Nisan 2021 Kapıdağ'da kıyı toplu balık ölümü ve düşük oksijen; aynı hücrede (40,375K 27,625D) o günkü Sentinel-2 etiketi 0 km² (yanlış-negatif olasılığı; makale mücilaj alanı vermediği için kanıt değil). Kendi eşiğimizle etiket üretilmedi. Yani tek olay, 19 tarih, 59 pozitif; olay-bloklu doğrulama yapılamaz. |
+| 3. 2021'i kapsayan girdap/akıntı | **Bulunamadı** (atlas yok). Altimetri (tur 2) kaldı. `miamicurrents` 0,2° (Marmara çözülmez), ERDDAP nesdis DINEOF ürünleri coastwatch.noaa.gov'a yönlenir (engelli), Zenodo 5607591 NEMO modeli 2008-09. |
+| 4. Ek açıklayıcı veri | **Alındı:** RSS CCMP V3.1 uydu rüzgâr analizi (0,25°, 6 saatlik), Aqua MODIS günlük klorofil-a 4 km (ERDDAP), NOAA CPC günlük yağış 0,5°. **Bulunamadı:** nehir debisi/besin yükü (GRDR 1984-2018, Zenodo'daki Karadeniz nehir akıları model çıktısı), karışık tabaka derinliği, yüzey akıntısı. CHIRPS pentad (ERDDAP) CPC ile uyuşmadığı için (r=-0,05) çıkarıldı. |
+
+## 15. Tur 3 sonuçları (bölüm 13'teki önceden kayıtlı kurala göre)
+Satırlar aynı: 297 hücre-gün, 59 pozitif, 19 tarih. Aynı gün ufku, ay-bloğu dışarıda bırakma, tarih-bootstrap %95 (A ve C₂ tur 2 değerlerini aynen yeniden üretti):
+
+| Küme | AUC [%95] | Brier beceri | Log kaybı |
+|---|---|---|---|
+| A (tur 1-2, 8 girdi) | 0,590 [0,480-0,705] | +0,043 | 0,5116 |
+| W (CCMP rüzgâr, GSOD yerine) | 0,566 [0,457-0,713] | −0,075 | 0,5793 |
+| V (A + CCMP) | 0,653 [0,558-0,776] | +0,028 | 0,5414 |
+| K (A + klorofil) | 0,598 [0,483-0,713] | +0,046 | 0,5108 |
+| Y (A + yağış) | 0,621 [0,515-0,744] | +0,042 | 0,5105 |
+| Z (A + CCMP + klorofil + yağış) | 0,650 [0,551-0,767] | +0,095 | 0,5035 |
+| Bilgi C₂ (altimetri) / E (hepsi, 21) | 0,548 / 0,534 | +0,048 / −0,030 | 0,5034 / 0,5302 |
+| Seçim süreci (iç içe) | 0,620 [0,511-0,726] | +0,069 | 0,535 |
+| Yalnız GSOD / yalnız CCMP rüzgâr (bilgi) | 0,628 / 0,658 | +0,085 / +0,056 | |
+| Rastgele orman (E, bilgi) | 0,675 [0,594-0,759] | +0,082 | |
+
+**Karar (h=0 kuralı): A korundu.** En iyi aday Z: ΔLL = 0,0082 (< 0,01); eşleşik bootstrap %1'inci yüzdelik −0,093 (< 0). Z'nin kendi ΔAUC'si +0,059 [+0,007; +0,132], ΔBrier beceri +0,052 [+0,011; +0,118] (iyimser; seçim kuralı geçilmediği için iyileşme iddiası yapılmaz). İç içe süreç − A: ΔAUC +0,030 [−0,013; +0,079], ΔBrier beceri +0,026 [−0,009; +0,084]: sıfırı kapsıyor → aynı gün için **iyileşme gösterilemedi**. Dağıtılan model tur 1-2 ile katsayı düzeyinde aynıdır (fark 0,0); `data/model.json` sürüm 4 yalnız meta alanları günceller. JS = Python farkı 5e-13 (`node scripts/test_model.js`).
+
+Ufuklar (A, dağıtılan): aynı gün 0,590; +24 sa 0,575; +48 sa 0,462; +72 sa 0,432 (tur 2 ile aynı). **Keşifsel (ön kayıtta h=0'a bağlı olduğu için dağıtılmadı, düzeltilmemiş çoklu karşılaştırma, tek olay):** +24 sa ufkunda iç içe süreç AUC 0,648 [0,544-0,774], Brier beceri +0,087; A'dan ΔAUC +0,073 [+0,016; +0,129], ΔBrier beceri +0,054 [+0,013; +0,120]; bu, bölüm 13 madde 5'in sayısal ölçütünü karşılar ama aynı gün sonucu ve ufuklar arası tutarsız seçimler (h=2'de Y, h=3'te Z) nedeniyle kanıt sayılmaz; bağımsız bir olayla sınanacak hipotezdir. +48/+72 sa'te hiçbir küme şansın üstüne çıkmadı (iç içe AUC 0,47; 0,42). Etiket eşiği duyarlılığı (A, AUC): 0,1 km² 0,54; 0,25 km² 0,47; 0,5 km² 0,59; 1 km² 0,40 (kırılgan).
+
+## 16. Tur 3 sınırlar ve doğrulanmayanlar
+- Tek olay/tek yıl/tek deniz değişmedi; eğitim yılı sayısı artmadı (etiketsiz yıllar etiket vermez). Marmara kimyası eğitime girmedi.
+- CCMP analiz ürünüdür (ERA5 arka planlı), MODIS klorofili %7,2 geçerli piksel ve mücilaj tarafından etkilenebilir (karıştırıcı; t-1…t-7 kullanıldı ama mücilaj günlerce kalır), CPC nehir debisi değildir ve gün sınırı UTC 00-24 değildir.
+- Doğrulanmadı: Sentinel-2 etiketlerinin gerçek mücilaja örtüşmesi (22 Nisan 2021 yanlış-negatif işareti), CCMP'nin kıyı rüzgârıyla uyumu, CPC'nin havza ölçeğinde doğruluğu, SeaDataNet CDI kayıtlarının içeriği ve lisansı (indirilemedi).
+- Hiçbir kimlik bilgisi kullanılmadı; bot doğrulaması aşılmadı. Sayfa yalnızca ekiplere haber verir; denize madde bırakmaz; önleme iddiası yoktur.
+- Yeniden üretim: `scripts/15_indir_tur3.sh`, `16`…`22`, `21_ozellikler_tur3.py`, `egit_v4.py`, `08_replay.py`, `09_kaynak.py`; `HAM3` ham klasörü gösterir (EMODnet/CDI betikleri doğrudan ağdan okur).
