@@ -1,0 +1,189 @@
+{
+ "onkayit": "docs/RAPOR.md bölüm 28",
+ "ozellikler": [
+  "B02",
+  "B03",
+  "B04",
+  "B08",
+  "B11",
+  "B12",
+  "NDVI",
+  "FAI",
+  "NDWI",
+  "B04/B03",
+  "B03/B02"
+ ],
+ "egitim_doseme_tarih": [
+  [
+   "35TPF",
+   "2021-05-12"
+  ],
+  [
+   "35TPE",
+   "2021-05-14"
+  ],
+  [
+   "35TPF",
+   "2021-05-14"
+  ],
+  [
+   "35TPE",
+   "2021-05-19"
+  ],
+  [
+   "35TPF",
+   "2021-05-19"
+  ]
+ ],
+ "egitim_satirlari": [
+  {
+   "doseme": "35TPF",
+   "tarih": "2021-05-12",
+   "sahne": "S2A_35TPF_20210512_1_L2A",
+   "gecerli_piksel": 1563197,
+   "pozitif": 731
+  },
+  {
+   "doseme": "35TPE",
+   "tarih": "2021-05-14",
+   "sahne": "S2B_35TPE_20210514_3_L2A",
+   "gecerli_piksel": 482460,
+   "pozitif": 10005
+  },
+  {
+   "doseme": "35TPF",
+   "tarih": "2021-05-14",
+   "sahne": "S2B_35TPF_20210514_3_L2A",
+   "gecerli_piksel": 1519727,
+   "pozitif": 1166
+  },
+  {
+   "doseme": "35TPE",
+   "tarih": "2021-05-19",
+   "sahne": "S2A_35TPE_20210519_1_L2A",
+   "gecerli_piksel": 478972,
+   "pozitif": 8785
+  },
+  {
+   "doseme": "35TPF",
+   "tarih": "2021-05-19",
+   "sahne": "S2A_35TPF_20210519_1_L2A",
+   "gecerli_piksel": 1550501,
+   "pozitif": 1877
+  }
+ ],
+ "theta": 0.95,
+ "cv_bir_sahne_disarida": {
+  "tp": 18592,
+  "fp": 32196,
+  "fn": 3972,
+  "kesinlik": 0.36607072536819724,
+  "duyarlilik": 0.8239673816699167,
+  "f1": 0.5069255098702149,
+  "iou": 0.339517896274653
+ },
+ "dogrulama": {
+  "V-L7": {
+   "puanlanan_piksel": 1824123,
+   "tp": 14506,
+   "fp": 36615,
+   "fn": 18871,
+   "kesinlik": 0.2837581424463528,
+   "duyarlilik": 0.4346106600353537,
+   "f1": 0.34334540462496155,
+   "iou": 0.20725225740084582,
+   "f1_ci95": [
+    0.2522462457150053,
+    0.4175855971109887
+   ],
+   "kesinlik_ci95": [
+    0.20054019651952687,
+    0.354953335315985
+   ],
+   "duyarlilik_ci95": [
+    0.32369939780377505,
+    0.5361172721339866
+   ],
+   "el_maskesi_pozitif_piksel": 36704,
+   "gecerli_pozitif_piksel": 33377,
+   "disarida_kalan_pozitif_payi": 0.09064407149084563,
+   "sahneler": [
+    {
+     "id": "LE07_L2SP_180031_20210509_02_T1",
+     "platform": "landsat-7",
+     "tarih": "2021-05-09",
+     "bulut": 9.0,
+     "epsg": 32635,
+     "okuma_sn": 21.6,
+     "gecerli_qa_orani": 0.4336335566236836
+    },
+    {
+     "id": "LE07_L2SP_180032_20210509_02_T1",
+     "platform": "landsat-7",
+     "tarih": "2021-05-09",
+     "bulut": 8.0,
+     "epsg": 32635,
+     "okuma_sn": 37.0,
+     "gecerli_qa_orani": 0.43667858883048755
+    }
+   ],
+   "kapi": {
+    "f1_>=0.60": false,
+    "disarida_<=0.30": true,
+    "gecti": false
+   }
+  },
+  "V-L8": {
+   "puanlanan_piksel": 470970,
+   "tp": 1885,
+   "fp": 3019,
+   "fn": 4039,
+   "kesinlik": 0.38438009787928223,
+   "duyarlilik": 0.31819716407832543,
+   "f1": 0.3481714074621352,
+   "iou": 0.21077938052107795,
+   "f1_ci95": [
+    0.22941937941147977,
+    0.4249408257802551
+   ],
+   "kesinlik_ci95": [
+    0.24845748178355814,
+    0.4780237507298653
+   ],
+   "duyarlilik_ci95": [
+    0.21111052179616868,
+    0.40034978751173356
+   ],
+   "el_maskesi_pozitif_piksel": 7290,
+   "gecerli_pozitif_piksel": 5924,
+   "disarida_kalan_pozitif_payi": 0.1873799725651577,
+   "sahneler": [
+    {
+     "id": "LC08_L2SP_180031_20210517_02_T1",
+     "platform": "landsat-8",
+     "tarih": "2021-05-17",
+     "bulut": 4.66,
+     "epsg": 32635,
+     "okuma_sn": 34.1,
+     "gecerli_qa_orani": 0.622530631471808
+    },
+    {
+     "id": "LC08_L2SP_180032_20210517_02_T1",
+     "platform": "landsat-8",
+     "tarih": "2021-05-17",
+     "bulut": 21.09,
+     "epsg": 32635,
+     "okuma_sn": 103.2,
+     "gecerli_qa_orani": 0.4599025418325089
+    }
+   ],
+   "kapi": {
+    "f1_>=0.60": false,
+    "disarida_<=0.30": true,
+    "gecti": false
+   }
+  }
+ },
+ "kapi_L7_gecti": false,
+ "kapi_L8_gecti": false
+}
