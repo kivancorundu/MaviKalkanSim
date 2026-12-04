@@ -1,0 +1,314 @@
+{
+ "degerlendiren": "Claude (model tabanlı yazar) gözle, RGB B04/B03/B02 kesitleri üzerinde; bağımsız insan denetimi DEĞİLDİR, öznel ve küçük örnektir",
+ "tarih": "2026-12-03",
+ "kesit": "scripts/39_denetim_montaj.py (işaretli pikseller kırmızı çerçeve)",
+ "ornek_secimi": "scripts/44_etiket_denetim.py, tabakalı rastgele, tohum 12345",
+ "pozitif_pencere_disi": {
+  "n": 16,
+  "gercek_benzeri": 0,
+  "yanlis_pozitif": 12,
+  "belirsiz": 4
+ },
+ "pozitif_pencere_ici": {
+  "n": 8,
+  "gercek_benzeri": 5,
+  "yanlis_pozitif": 2,
+  "belirsiz": 1
+ },
+ "negatif": {
+  "n": 8,
+  "gercek_benzeri": 0,
+  "yanlis_pozitif": 0,
+  "belirsiz": 0
+ },
+ "kesitler": [
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2018-09-05",
+   "hucre_no": 9,
+   "doseme": "35TNF",
+   "alan_km2": 1.9404,
+   "kapsama": 0.94448,
+   "karar": "YP bulut kenarı/parlama"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2018-09-07",
+   "hucre_no": 20,
+   "doseme": "35TPF",
+   "alan_km2": 16.326,
+   "kapsama": 0.99199,
+   "karar": "YP kıyı şeridi"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2018-09-20",
+   "hucre_no": 4,
+   "doseme": "35TPE",
+   "alan_km2": 2.5776,
+   "kapsama": 1.0,
+   "karar": "YP lagün"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2018-10-10",
+   "hucre_no": 4,
+   "doseme": "35TPE",
+   "alan_km2": 2.592,
+   "kapsama": 0.98674,
+   "karar": "YP lagün"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2019-06-12",
+   "hucre_no": 16,
+   "doseme": "35TNF",
+   "alan_km2": 1.9512,
+   "kapsama": 0.87306,
+   "karar": "belirsiz (parlama/yüzey filmi çizgileri)"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2019-08-18",
+   "hucre_no": 14,
+   "doseme": "35TPF",
+   "alan_km2": 14.274,
+   "kapsama": 0.1535,
+   "karar": "YP yoğun bulut"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2019-10-20",
+   "hucre_no": 16,
+   "doseme": "35TNF",
+   "alan_km2": 1.6236,
+   "kapsama": 0.82605,
+   "karar": "YP kıyı şeridi ve bulut"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2021-09-11",
+   "hucre_no": 20,
+   "doseme": "35TPF",
+   "alan_km2": 17.5032,
+   "kapsama": 0.6862,
+   "karar": "YP bulut kenarı"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2022-05-14",
+   "hucre_no": 3,
+   "doseme": "35TPE",
+   "alan_km2": 7.1604,
+   "kapsama": 0.73569,
+   "karar": "belirsiz (turkuaz bulanık su, bulut yakını)"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2022-07-03",
+   "hucre_no": 14,
+   "doseme": "35TPF",
+   "alan_km2": 13.1436,
+   "kapsama": 0.95021,
+   "karar": "YP kıyı şeridi, bulut kenarı"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2022-08-12",
+   "hucre_no": 14,
+   "doseme": "35TPF",
+   "alan_km2": 7.5744,
+   "kapsama": 0.83213,
+   "karar": "YP bulut kenarı"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2022-09-11",
+   "hucre_no": 20,
+   "doseme": "35TPF",
+   "alan_km2": 28.7316,
+   "kapsama": 0.98128,
+   "karar": "YP kıyı şeridi"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2023-09-01",
+   "hucre_no": 14,
+   "doseme": "35TPF",
+   "alan_km2": 7.5168,
+   "kapsama": 0.21257,
+   "karar": "YP yoğun bulut"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2023-10-04",
+   "hucre_no": 1,
+   "doseme": "35TNE",
+   "alan_km2": 67.2516,
+   "kapsama": 0.96707,
+   "karar": "belirsiz (bulanık körfez/tortu)"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2024-04-13",
+   "hucre_no": 14,
+   "doseme": "35TPF",
+   "alan_km2": 1.9188,
+   "kapsama": 1.0,
+   "karar": "belirsiz (turkuaz su yaması)"
+  },
+  {
+   "katman": "pozitif_pencere_disi",
+   "tarih": "2025-08-19",
+   "hucre_no": 7,
+   "doseme": "35TNF",
+   "alan_km2": 8.0172,
+   "kapsama": 0.99387,
+   "karar": "YP kıyı şeridi"
+  },
+  {
+   "katman": "pozitif_pencere_ici",
+   "tarih": "2021-04-22",
+   "hucre_no": 6,
+   "doseme": "35TNE",
+   "alan_km2": 0.5004,
+   "kapsama": 1.0,
+   "karar": "YP kıyı şeridi (A sınırda 0,50)"
+  },
+  {
+   "katman": "pozitif_pencere_ici",
+   "tarih": "2021-05-07",
+   "hucre_no": 1,
+   "doseme": "35TNE",
+   "alan_km2": 22.6692,
+   "kapsama": 0.69743,
+   "karar": "müsilaj benzeri (rüzgâr yönünde parlak şeritler)"
+  },
+  {
+   "katman": "pozitif_pencere_ici",
+   "tarih": "2021-05-09",
+   "hucre_no": 4,
+   "doseme": "35TPE",
+   "alan_km2": 75.402,
+   "kapsama": 1.0,
+   "karar": "müsilaj benzeri"
+  },
+  {
+   "katman": "pozitif_pencere_ici",
+   "tarih": "2021-05-17",
+   "hucre_no": 0,
+   "doseme": "35TNE",
+   "alan_km2": 0.6408,
+   "kapsama": 1.0,
+   "karar": "YP kıyı şeridi"
+  },
+  {
+   "katman": "pozitif_pencere_ici",
+   "tarih": "2021-05-24",
+   "hucre_no": 19,
+   "doseme": "35TPF",
+   "alan_km2": 4.0464,
+   "kapsama": 0.96801,
+   "karar": "müsilaj benzeri"
+  },
+  {
+   "katman": "pozitif_pencere_ici",
+   "tarih": "2021-06-06",
+   "hucre_no": 6,
+   "doseme": "35TNE",
+   "alan_km2": 4.3956,
+   "kapsama": 0.99999,
+   "karar": "müsilaj benzeri"
+  },
+  {
+   "katman": "pozitif_pencere_ici",
+   "tarih": "2021-06-11",
+   "hucre_no": 13,
+   "doseme": "35TPF",
+   "alan_km2": 0.9936,
+   "kapsama": 0.99916,
+   "karar": "belirsiz (parlama, dağınık)"
+  },
+  {
+   "katman": "pozitif_pencere_ici",
+   "tarih": "2021-06-18",
+   "hucre_no": 5,
+   "doseme": "35TPE",
+   "alan_km2": 10.5444,
+   "kapsama": 0.95793,
+   "karar": "müsilaj benzeri (yaması bulut yakını)"
+  },
+  {
+   "katman": "negatif",
+   "tarih": "2019-07-12",
+   "hucre_no": 3,
+   "doseme": "35TPE",
+   "alan_km2": 0.0,
+   "kapsama": 1.0,
+   "karar": "müsilaj benzeri yok"
+  },
+  {
+   "katman": "negatif",
+   "tarih": "2020-04-27",
+   "hucre_no": 15,
+   "doseme": "35TNF",
+   "alan_km2": 0.2736,
+   "kapsama": 1.0,
+   "karar": "müsilaj benzeri yok"
+  },
+  {
+   "katman": "negatif",
+   "tarih": "2021-10-04",
+   "hucre_no": 14,
+   "doseme": "35TPF",
+   "alan_km2": 0.0072,
+   "kapsama": 0.79119,
+   "karar": "müsilaj benzeri yok"
+  },
+  {
+   "katman": "negatif",
+   "tarih": "2021-10-26",
+   "hucre_no": 5,
+   "doseme": "35TPE",
+   "alan_km2": 0.054,
+   "kapsama": 1.0,
+   "karar": "müsilaj benzeri yok"
+  },
+  {
+   "katman": "negatif",
+   "tarih": "2021-10-31",
+   "hucre_no": 14,
+   "doseme": "35TPF",
+   "alan_km2": 0.0072,
+   "kapsama": 1.0,
+   "karar": "müsilaj benzeri yok"
+  },
+  {
+   "katman": "negatif",
+   "tarih": "2022-05-09",
+   "hucre_no": 4,
+   "doseme": "35TPE",
+   "alan_km2": 0.0,
+   "kapsama": 0.60773,
+   "karar": "müsilaj benzeri yok"
+  },
+  {
+   "katman": "negatif",
+   "tarih": "2022-08-22",
+   "hucre_no": 12,
+   "doseme": "35TPE",
+   "alan_km2": 0.0,
+   "kapsama": 1.0,
+   "karar": "müsilaj benzeri yok"
+  },
+  {
+   "katman": "negatif",
+   "tarih": "2024-09-13",
+   "hucre_no": 8,
+   "doseme": "35TNE",
+   "alan_km2": 0.018,
+   "kapsama": 0.70066,
+   "karar": "müsilaj benzeri yok"
+  }
+ ]
+}
