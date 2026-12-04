@@ -1,6 +1,6 @@
 {
  "erisim": "2026-12-03",
- "kayit_sayisi": 80,
+ "kayit_sayisi": 82,
  "kayitlar": [
   {
    "aile": "Müsilaj etiketi / olay",
@@ -1031,16 +1031,42 @@
   },
   {
    "aile": "Tur 5: Sentinel-2 taraması, çok yıllı özellikler, literatür olayları",
-   "ad": "Planetary Computer STAC ve coastwatch.noaa.gov",
-   "yayinci": "Microsoft; NOAA",
-   "url": "https://planetarycomputer.microsoft.com ; https://coastwatch.noaa.gov",
+   "ad": "coastwatch.noaa.gov (ERDDAP yönlendirme hedefi)",
+   "yayinci": "NOAA",
+   "url": "https://coastwatch.noaa.gov",
    "lisans": "Açık",
    "kapsam": "-",
    "degisken": "-",
    "cozunurluk": "-",
-   "indirme": "Erişilebilir olduğu görüldü (ağ kontrolü); Sentinel-2 için Earth Search yeterli olduğundan ek veri alınmadı",
+   "indirme": "Erişilebilir olduğu görüldü (ağ kontrolü); ERDDAP için coastwatch.pfeg.noaa.gov yeterli olduğundan ek veri alınmadı",
    "karar": "ELENDİ",
    "neden": "Gereksiz yineleme; ek veri yok."
+  },
+  {
+   "aile": "Tur 6: Landsat ile tarihsel olay etiketleme denemesi",
+   "ad": "Landsat Collection 2 Level-2 yüzey yansıması (Planetary Computer STAC 'landsat-c2-l2'; veri landsateuwest.blob.core.windows.net)",
+   "yayinci": "USGS / NASA (Landsat); Microsoft Planetary Computer (STAC ve barındırma)",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1 (koleksiyon landsat-c2-l2); anonim salt-okuma SAS jetonu https://planetarycomputer.microsoft.com/api/sas/v1/token/landsateuwest/landsat-c2",
+   "lisans": "Landsat verisi açık ve ücretsiz (USGS/NASA politikası)",
+   "kapsam": "Marmara yol 180/181 satır 31/32; çapraz-sensör doğrulama için 2021-05-09 (Landsat 7) ve 2021-05-17 (Landsat 8); tarihsel pencereler 2006-2011 yalnız sahne SAYIMI",
+   "degisken": "blue, green, red, nir08, swir16, swir22, qa_pixel",
+   "cozunurluk": "30 m; 60 m overview okundu",
+   "indirme": "Tam sahne indirilmedi, ham dizi depoya konmadı; yalnız 4 sahne okundu (LE07_L2SP_180031/180032_20210509, LC08_L2SP_180031/180032_20210517). Sonuç data/landsat_capraz_dogrulama.json (git içeriği SHA-256 ile izlenir). Tarihsel pencereler için yalnız STAC üstverisi sayıldı (data/landsat_sahne_sayilari.json): olay pencerelerinde 10 ve 7 sahne",
+   "karar": "KULLANILDI",
+   "neden": "Yalnız çapraz-sensör doğrulama: Landsat 7 F1 0.34 [0.25; 0.42], Landsat 8 F1 0.35 [0.23; 0.42]; önceden yazılmış kapı F1 >= 0,60 GEÇİLMEDİ, bu yüzden tarihsel yıllara uygulanmadı (bölüm 28-29)."
+  },
+  {
+   "aile": "Tur 6: Landsat ile tarihsel olay etiketleme denemesi",
+   "ad": "MODIS 250 m (Planetary Computer: modis-09GQ-061 ve modis-09Q1-061)",
+   "yayinci": "NASA LP DAAC; Microsoft Planetary Computer",
+   "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/modis-09Q1-061",
+   "lisans": "NASA açık veri",
+   "kapsam": "-",
+   "degisken": "Kırmızı ve NIR (yalnız 2 bant)",
+   "cozunurluk": "250 m, 8 günlük birleşik (09Q1)",
+   "indirme": "Koleksiyon sorgusu: modis-09GQ-061 HTTP 404 (yok); modis-09Q1-061 var ama 8 günlük birleşik ve iki bant; piksel indirilmedi",
+   "karar": "ELENDİ",
+   "neden": "11 özellikli sınıflandırıcıyı kuramaz (iki bant) ve günlük değildir (birleşik tarih karışımı); bölüm 28.1."
   }
  ]
 }

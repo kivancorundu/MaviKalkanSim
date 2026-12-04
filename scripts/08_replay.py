@@ -73,7 +73,7 @@ json.dump(yeni, open(os.path.join(VERI, "yeni_bloklar.json"), "w"), separators=(
 # index.html'deki veri bloklarını güncelle
 def oku(f): return json.load(open(os.path.join(VERI, f)))
 bloklar = {"v-replay": out, "v-model": oku("model.json"), "v-metrik": oku("model_metrikleri.json"), "v-ozet": oku("ozet_tablolar.json"),
-           "v-calcofi": oku("calcofi_oksijen.json"), "v-yeni": yeni, "v-tur4": oku("tur4_sayfa.json"), "v-tur5": oku("tur5_sayfa.json"), "v-katalog": oku("katalog_sayfa.json"), "v-kaynak": oku("KAYNAKLAR.json") if os.path.exists(os.path.join(VERI, "KAYNAKLAR.json")) else {}}
+           "v-calcofi": oku("calcofi_oksijen.json"), "v-yeni": yeni, "v-tur4": oku("tur4_sayfa.json"), "v-tur5": oku("tur5_sayfa.json"), "v-tur6": oku("tur6_sayfa.json"), "v-katalog": oku("katalog_sayfa.json"), "v-kaynak": oku("KAYNAKLAR.json") if os.path.exists(os.path.join(VERI, "KAYNAKLAR.json")) else {}}
 yol = os.path.join(DEPO, "index.html"); s = open(yol, encoding="utf-8").read()
 for ad, v in bloklar.items():
     js = json.dumps(v, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
