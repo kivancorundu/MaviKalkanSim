@@ -1,6 +1,6 @@
 {
  "erisim": "2026-12-03",
- "kayit_sayisi": 72,
+ "kayit_sayisi": 80,
  "kayitlar": [
   {
    "aile": "Müsilaj etiketi / olay",
@@ -937,6 +937,110 @@
    "indirme": "Ana sayfa isteği denendi: çoğunda bağlantı kurulamadı (000); oceancolor.gsfc.nasa.gov bu istemciye 444 (bağlantıyı kapatma) döndürdü; tarayıcı kimliği taklit edilmedi, kimlik bilgisi kullanılmadı",
    "karar": "ERİŞİLEMEDİ",
    "neden": "Kural gereği (giriş/anahtar gerektiren kaynaklar dışarıda); açık yansıma olarak ERDDAP (OC-CCI, MODIS, MUR) ve Open-Meteo/POWER (ERA5/MERRA-2) kullanıldı."
+  },
+  {
+   "aile": "Tur 5: Sentinel-2 taraması, çok yıllı özellikler, literatür olayları",
+   "ad": "Sentinel-2 L2A COG arşivi (Element84 Earth Search v1 STAC; sentinel-cogs S3)",
+   "yayinci": "ESA Copernicus / Element84 / AWS Açık Veri",
+   "url": "https://earth-search.aws.element84.com/v1 (koleksiyon sentinel-2-l2a); veri sentinel-cogs.s3.us-west-2.amazonaws.com",
+   "lisans": "Copernicus Sentinel verisi: açık, ücretsiz (AB Copernicus veri politikası)",
+   "kapsam": "Marmara 35TNE, 35TNF, 35TPE, 35TPF Mart-Ekim 2016-2025; sınıflandırıcı eğitimi için Mayıs 2021, Adriyatik 32TQQ/32TQR 2024",
+   "degisken": "B02 B03 B04 B05 B06 B08 B11 B12 ve SCL",
+   "cozunurluk": "60 m (COG overview'dan, 10980/6 piksel)",
+   "indirme": "Anonim erişim, tam sahne indirilmedi; yalnız overview/pencere okundu: Marmara taramasında 2365 sahne tarandı, okuma hatası olanlar çıkınca 2364 sahne (951 tarih) etikete girdi. Ham pikseller depoya konmadı; sahne kimliği, işleme sürümü, geçerli/işaretli piksel sayıları data/s2_tarama_marmara_<döşeme>.csv içinde (SHA-256 bu dosyaların kendisi için git içeriğidir). Eğitim sahneleri 32_s2_siniflandirici.py ile; doğrulama F1 0.62",
+   "karar": "KULLANILDI",
+   "neden": "Müsilaj etiketi genişletme (sınıflandırıcı): Marmara F1 0,62 [0,54; 0,69] (kabul), Adriyatik yama F1 0,58 (kabul EDİLMEDİ, uygulanmadı). Türetilmiş etiketler 'Sentinel-2'den türetilmiş' olarak anılır; pozitifler yalnız 2021-03-01..06-30 penceresinde kabul edildi, diğer yıllar yalnız negatif (bölüm 22-24)."
+  },
+  {
+   "aile": "Tur 5: Sentinel-2 taraması, çok yıllı özellikler, literatür olayları",
+   "ad": "NOAA OISST v2.1 (ERDDAP ncdcOisst21Agg_LonPM180), Marmara 2002-2025",
+   "yayinci": "NOAA CoastWatch (coastwatch.pfeg.noaa.gov)",
+   "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/ncdcOisst21Agg_LonPM180",
+   "lisans": "NOAA açık veri",
+   "kapsam": "Marmara kutusu 40,1-41,1 K, 26,9-29,4 D; 2002-01-01..2025-12-31",
+   "degisken": "sst, anom",
+   "cozunurluk": "0,25°, günlük",
+   "indirme": "Yıl başına 1 NetCDF: 24 dosya, 4.1 MB, SHA-256 (özet) 9f4318b07ba36c5bf182650a8537de82b107e5205b6a1322bf0aa9ba50d9bc87",
+   "karar": "KULLANILDI",
+   "neden": "Çok yıllı özellikler sst, anom, sst_d7, anom7 (aynı gün 2021'de tur 1-4 değerleriyle birebir aynı)."
+  },
+  {
+   "aile": "Tur 5: Sentinel-2 taraması, çok yıllı özellikler, literatür olayları",
+   "ad": "Aqua MODIS R2022SQ günlük 4 km klorofil-a (ERDDAP erdMH1chla1day_R2022SQ), Marmara 2002-2025",
+   "yayinci": "NOAA CoastWatch / NASA OBPG",
+   "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/erdMH1chla1day_R2022SQ",
+   "lisans": "NASA/NOAA açık veri",
+   "kapsam": "Marmara kutusu 40,2-41,25 K, 26,8-30,2 D; 2002-07-04..2025-12-31",
+   "degisken": "chlor_a",
+   "cozunurluk": "4 km, günlük",
+   "indirme": "Yıl başına 1 NetCDF: 24 dosya, 73.5 MB, SHA-256 (özet) 6192cef06df667106a41aff650d4f411c9d9264e3512f01086717762e7a0535f",
+   "karar": "KULLANILDI",
+   "neden": "chl7n (t-7..t-1 ortalaması) özelliği ve klorofil bloom-rejimi proxy hedefi (müsilaj DEĞİL)."
+  },
+  {
+   "aile": "Tur 5: Sentinel-2 taraması, çok yıllı özellikler, literatür olayları",
+   "ad": "NASA POWER günlük nokta (MERRA-2): WS10M, T2M, PS",
+   "yayinci": "NASA Langley / POWER",
+   "url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+   "lisans": "NASA POWER açık veri (atıf: NASA/POWER)",
+   "kapsam": "Marmara 22 hücre 2002-06-01..2025-12-31; Adriyatik 20 hücre 2024-04-01..08-05",
+   "degisken": "Rüzgâr hızı, hava sıcaklığı, yüzey basıncı",
+   "cozunurluk": "MERRA-2 ızgarası 0,5°×0,625°, günlük (LST)",
+   "indirme": "Hücre başına 1 JSON: 42 dosya, 9.7 MB, SHA-256 (özet) 688420d629960451c0ec42769289da9dff5caa0f81c61a1d6ef4c622e7f271ce",
+   "karar": "KULLANILDI",
+   "neden": "met_w3, met_w7, met_calm7, met_t3, met_dps3 özellikleri. Open-Meteo ERA5 günlük kotası dolduğu için bunun yerine kullanıldı (RAPOR bölüm 24.8); MERRA-2 ile ERA5 3 gün rüzgâr korelasyonu 0,81."
+  },
+  {
+   "aile": "Tur 5: Sentinel-2 taraması, çok yıllı özellikler, literatür olayları",
+   "ad": "Işınıbilir Okyar vd. 2015 (Turk J Zool 39), HAN 36 (2008) ve HAN 79 (2025): Marmara 2007-2008 ve 2021 olay tarihleri (metin)",
+   "yayinci": "TÜBİTAK/Turk J Zool; UNESCO-IOC HAN (Zenodo 13193408, 7562301, 15632998)",
+   "url": "https://doi.org/10.3906/zoo-1308-11 ; https://doi.org/10.5281/zenodo.7562301 ; https://doi.org/10.5281/zenodo.15632998",
+   "lisans": "CC BY 4.0",
+   "kapsam": "Marmara Ekim 2007, Ocak 2008, Ekim-Kasım 2008, 2021, 2025",
+   "degisken": "Metin (olay ayları ve nitel koşullar)",
+   "cozunurluk": "Ay düzeyi",
+   "indirme": "PDF'ler indirildi (SHA-256 data/edebiyat_olaylari.json), pdftotext ile okundu, alıntılar kaydedildi",
+   "karar": "KULLANILDI",
+   "neden": "Tur 5 S3 literatür-ay kontrolü (4 olay ayı; ay düzeyi, gün/mekân bilinmez) ve kural eşiği gerekçesi. Etiketlenmemiş aylar 'müsilaj yok' DEĞİL 'bilinmiyor'."
+  },
+  {
+   "aile": "Tur 5: Sentinel-2 taraması, çok yıllı özellikler, literatür olayları",
+   "ad": "Copernicus Marine ERDDAP (erddap.marine.copernicus.eu)",
+   "yayinci": "Copernicus Marine Service",
+   "url": "https://erddap.marine.copernicus.eu",
+   "lisans": "Copernicus açık veri",
+   "kapsam": "-",
+   "degisken": "-",
+   "cozunurluk": "-",
+   "indirme": "Host bu oturumun ağ izin listesinde olmasına rağmen bağlantı kurulamadı (000); 30 sn sonra bir kez yeniden denendi, yine olmadı; ortam ayarı değiştirilmedi",
+   "karar": "ERİŞİLEMEDİ",
+   "neden": "Karar defterine yazıldı (docs/ISLEM_GUNLUGU.md); girişli kaynak kullanılmadı."
+  },
+  {
+   "aile": "Tur 5: Sentinel-2 taraması, çok yıllı özellikler, literatür olayları",
+   "ad": "Open-Meteo ERA5 günlük arşiv (archive-api.open-meteo.com), çok yıllı 2002-2025",
+   "yayinci": "Open-Meteo",
+   "url": "https://archive-api.open-meteo.com",
+   "lisans": "CC BY 4.0, ticari olmayan kullanım",
+   "kapsam": "Marmara 2002-2025",
+   "degisken": "wind_speed_10m_mean, temperature_2m_mean, pressure_msl_mean",
+   "cozunurluk": "0,25°, günlük",
+   "indirme": "Yıl başına istekler denendi: HTTP 429 'Daily API request limit exceeded' (günlük kota dolu); veri alınamadı",
+   "karar": "ERİŞİLEMEDİ",
+   "neden": "Kota nedeniyle; yerine NASA POWER (MERRA-2) kullanıldı (RAPOR bölüm 24.8). Tur 4'te 2020-2021 ve 2024 için kullanılan ERA5 özellikleri değişmedi."
+  },
+  {
+   "aile": "Tur 5: Sentinel-2 taraması, çok yıllı özellikler, literatür olayları",
+   "ad": "Planetary Computer STAC ve coastwatch.noaa.gov",
+   "yayinci": "Microsoft; NOAA",
+   "url": "https://planetarycomputer.microsoft.com ; https://coastwatch.noaa.gov",
+   "lisans": "Açık",
+   "kapsam": "-",
+   "degisken": "-",
+   "cozunurluk": "-",
+   "indirme": "Erişilebilir olduğu görüldü (ağ kontrolü); Sentinel-2 için Earth Search yeterli olduğundan ek veri alınmadı",
+   "karar": "ELENDİ",
+   "neden": "Gereksiz yineleme; ek veri yok."
   }
  ]
 }
